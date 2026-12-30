@@ -1,0 +1,852 @@
+{
+  "generatedAt": "2026-12-30T20:37:43.694Z",
+  "audited": [
+    {
+      "runId": "yasf-landing__no-skill__codex",
+      "briefId": "yasf-landing",
+      "setupId": "no-skill",
+      "vendor": "codex",
+      "built": true,
+      "stats": {
+        "runId": "yasf-landing__no-skill__codex",
+        "vendor": "codex",
+        "ok": true,
+        "code": 0,
+        "durationSec": 197.4,
+        "bytes": 18955,
+        "tokens": null
+      },
+      "relSiteUrl": "runs/yasf-landing__no-skill__codex/site/index.html",
+      "relDesktopShot": "runs/yasf-landing__no-skill__codex/report/screenshots/desktop.png",
+      "relFullShot": "runs/yasf-landing__no-skill__codex/report/screenshots/desktop-full.png",
+      "relMobileShot": "runs/yasf-landing__no-skill__codex/report/screenshots/mobile.png",
+      "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__no-skill__codex\\report\\screenshots\\desktop.png",
+      "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__no-skill__codex\\report\\screenshots\\desktop-full.png",
+      "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__no-skill__codex\\report\\screenshots\\mobile.png",
+      "metrics": {
+        "gate1Passed": false,
+        "hardErrors": 1,
+        "warnings": 1,
+        "axeRules": 0,
+        "slopScore": 14,
+        "slopFlagged": [
+          "hero_font_mix",
+          "faq"
+        ],
+        "wave2EditorialSlop": false,
+        "slopDistance": 0.11,
+        "heroMediaCoverage": 0,
+        "interactiveDomChanged": false,
+        "advisoryCount": 0
+      }
+    },
+    {
+      "runId": "yasf-landing__google-design-md__codex",
+      "briefId": "yasf-landing",
+      "setupId": "google-design-md",
+      "vendor": "codex",
+      "built": true,
+      "stats": {
+        "runId": "yasf-landing__google-design-md__codex",
+        "vendor": "codex",
+        "ok": true,
+        "code": 0,
+        "durationSec": 304,
+        "bytes": 47401,
+        "tokens": null
+      },
+      "relSiteUrl": "runs/yasf-landing__google-design-md__codex/site/index.html",
+      "relDesktopShot": "runs/yasf-landing__google-design-md__codex/report/screenshots/desktop.png",
+      "relFullShot": "runs/yasf-landing__google-design-md__codex/report/screenshots/desktop-full.png",
+      "relMobileShot": "runs/yasf-landing__google-design-md__codex/report/screenshots/mobile.png",
+      "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__google-design-md__codex\\report\\screenshots\\desktop.png",
+      "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__google-design-md__codex\\report\\screenshots\\desktop-full.png",
+      "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__google-design-md__codex\\report\\screenshots\\mobile.png",
+      "metrics": {
+        "gate1Passed": false,
+        "hardErrors": 1,
+        "warnings": 2,
+        "axeRules": 0,
+        "slopScore": 14,
+        "slopFlagged": [
+          "hero_font_mix",
+          "faq"
+        ],
+        "wave2EditorialSlop": false,
+        "slopDistance": 0.56,
+        "heroMediaCoverage": 0.75,
+        "interactiveDomChanged": false,
+        "advisoryCount": 1
+      }
+    },
+    {
+      "runId": "yasf-landing__unslop-ui__codex",
+      "briefId": "yasf-landing",
+      "setupId": "unslop-ui",
+      "vendor": "codex",
+      "built": true,
+      "stats": {
+        "runId": "yasf-landing__unslop-ui__codex",
+        "vendor": "codex",
+        "ok": true,
+        "code": 0,
+        "durationSec": 298.5,
+        "bytes": 20451,
+        "tokens": null
+      },
+      "relSiteUrl": "runs/yasf-landing__unslop-ui__codex/site/index.html",
+      "relDesktopShot": "runs/yasf-landing__unslop-ui__codex/report/screenshots/desktop.png",
+      "relFullShot": "runs/yasf-landing__unslop-ui__codex/report/screenshots/desktop-full.png",
+      "relMobileShot": "runs/yasf-landing__unslop-ui__codex/report/screenshots/mobile.png",
+      "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__unslop-ui__codex\\report\\screenshots\\desktop.png",
+      "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__unslop-ui__codex\\report\\screenshots\\desktop-full.png",
+      "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__unslop-ui__codex\\report\\screenshots\\mobile.png",
+      "metrics": {
+        "gate1Passed": false,
+        "hardErrors": 1,
+        "warnings": 1,
+        "axeRules": 0,
+        "slopScore": 21,
+        "slopFlagged": [
+          "hero_font_mix",
+          "gradients",
+          "faq"
+        ],
+        "wave2EditorialSlop": false,
+        "slopDistance": 0.13,
+        "heroMediaCoverage": 0,
+        "interactiveDomChanged": false,
+        "advisoryCount": 0
+      }
+    },
+    {
+      "runId": "yasf-landing__noslop-v22__codex",
+      "briefId": "yasf-landing",
+      "setupId": "noslop-v22",
+      "vendor": "codex",
+      "built": true,
+      "stats": {
+        "runId": "yasf-landing__noslop-v22__codex",
+        "vendor": "codex",
+        "ok": true,
+        "code": 0,
+        "durationSec": 365.2,
+        "bytes": 20447,
+        "tokens": null
+      },
+      "relSiteUrl": "runs/yasf-landing__noslop-v22__codex/site/index.html",
+      "relDesktopShot": "runs/yasf-landing__noslop-v22__codex/report/screenshots/desktop.png",
+      "relFullShot": "runs/yasf-landing__noslop-v22__codex/report/screenshots/desktop-full.png",
+      "relMobileShot": "runs/yasf-landing__noslop-v22__codex/report/screenshots/mobile.png",
+      "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__noslop-v22__codex\\report\\screenshots\\desktop.png",
+      "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__noslop-v22__codex\\report\\screenshots\\desktop-full.png",
+      "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__noslop-v22__codex\\report\\screenshots\\mobile.png",
+      "metrics": {
+        "gate1Passed": false,
+        "hardErrors": 1,
+        "warnings": 1,
+        "axeRules": 0,
+        "slopScore": 14,
+        "slopFlagged": [
+          "centered_inter",
+          "faq"
+        ],
+        "wave2EditorialSlop": false,
+        "slopDistance": 0.34,
+        "heroMediaCoverage": 0,
+        "interactiveDomChanged": false,
+        "advisoryCount": 0
+      }
+    },
+    {
+      "runId": "yasf-dashboard__no-skill__codex",
+      "briefId": "yasf-dashboard",
+      "setupId": "no-skill",
+      "vendor": "codex",
+      "built": true,
+      "stats": {
+        "runId": "yasf-dashboard__no-skill__codex",
+        "vendor": "codex",
+        "ok": true,
+        "code": 0,
+        "durationSec": 214.2,
+        "bytes": 26954,
+        "tokens": null
+      },
+      "relSiteUrl": "runs/yasf-dashboard__no-skill__codex/site/index.html",
+      "relDesktopShot": "runs/yasf-dashboard__no-skill__codex/report/screenshots/desktop.png",
+      "relFullShot": "runs/yasf-dashboard__no-skill__codex/report/screenshots/desktop-full.png",
+      "relMobileShot": "runs/yasf-dashboard__no-skill__codex/report/screenshots/mobile.png",
+      "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__no-skill__codex\\report\\screenshots\\desktop.png",
+      "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__no-skill__codex\\report\\screenshots\\desktop-full.png",
+      "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__no-skill__codex\\report\\screenshots\\mobile.png",
+      "metrics": {
+        "gate1Passed": true,
+        "hardErrors": 0,
+        "warnings": 2,
+        "axeRules": 0,
+        "slopScore": 7,
+        "slopFlagged": [
+          "numbered_steps"
+        ],
+        "wave2EditorialSlop": false,
+        "slopDistance": 0.28,
+        "heroMediaCoverage": 0,
+        "interactiveDomChanged": false,
+        "advisoryCount": 1
+      }
+    },
+    {
+      "runId": "yasf-dashboard__google-design-md__codex",
+      "briefId": "yasf-dashboard",
+      "setupId": "google-design-md",
+      "vendor": "codex",
+      "built": true,
+      "stats": {
+        "runId": "yasf-dashboard__google-design-md__codex",
+        "vendor": "codex",
+        "ok": false,
+        "code": 1,
+        "durationSec": 253.3,
+        "bytes": 26088,
+        "tokens": null
+      },
+      "relSiteUrl": "runs/yasf-dashboard__google-design-md__codex/site/index.html",
+      "relDesktopShot": "runs/yasf-dashboard__google-design-md__codex/report/screenshots/desktop.png",
+      "relFullShot": "runs/yasf-dashboard__google-design-md__codex/report/screenshots/desktop-full.png",
+      "relMobileShot": "runs/yasf-dashboard__google-design-md__codex/report/screenshots/mobile.png",
+      "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__google-design-md__codex\\report\\screenshots\\desktop.png",
+      "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__google-design-md__codex\\report\\screenshots\\desktop-full.png",
+      "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__google-design-md__codex\\report\\screenshots\\mobile.png",
+      "metrics": {
+        "gate1Passed": true,
+        "hardErrors": 0,
+        "warnings": 2,
+        "axeRules": 0,
+        "slopScore": 7,
+        "slopFlagged": [
+          "faq"
+        ],
+        "wave2EditorialSlop": false,
+        "slopDistance": 0.28,
+        "heroMediaCoverage": 0,
+        "interactiveDomChanged": false,
+        "advisoryCount": 1
+      }
+    },
+    {
+      "runId": "yasf-dashboard__unslop-ui__codex",
+      "briefId": "yasf-dashboard",
+      "setupId": "unslop-ui",
+      "vendor": "codex",
+      "built": true,
+      "stats": {
+        "runId": "yasf-dashboard__unslop-ui__codex",
+        "vendor": "codex",
+        "ok": true,
+        "code": 0,
+        "durationSec": 246.4,
+        "bytes": 128204,
+        "tokens": null
+      },
+      "relSiteUrl": "runs/yasf-dashboard__unslop-ui__codex/site/index.html",
+      "relDesktopShot": "runs/yasf-dashboard__unslop-ui__codex/report/screenshots/desktop.png",
+      "relFullShot": "runs/yasf-dashboard__unslop-ui__codex/report/screenshots/desktop-full.png",
+      "relMobileShot": "runs/yasf-dashboard__unslop-ui__codex/report/screenshots/mobile.png",
+      "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__unslop-ui__codex\\report\\screenshots\\desktop.png",
+      "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__unslop-ui__codex\\report\\screenshots\\desktop-full.png",
+      "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__unslop-ui__codex\\report\\screenshots\\mobile.png",
+      "metrics": {
+        "gate1Passed": true,
+        "hardErrors": 0,
+        "warnings": 2,
+        "axeRules": 0,
+        "slopScore": 21,
+        "slopFlagged": [
+          "hero_font_mix",
+          "numbered_steps",
+          "faq"
+        ],
+        "wave2EditorialSlop": false,
+        "slopDistance": 0.32,
+        "heroMediaCoverage": 0,
+        "interactiveDomChanged": false,
+        "advisoryCount": 1
+      }
+    },
+    {
+      "runId": "yasf-dashboard__noslop-v22__codex",
+      "briefId": "yasf-dashboard",
+      "setupId": "noslop-v22",
+      "vendor": "codex",
+      "built": true,
+      "stats": {
+        "runId": "yasf-dashboard__noslop-v22__codex",
+        "vendor": "codex",
+        "ok": false,
+        "code": 1,
+        "durationSec": 258.3,
+        "bytes": 22418,
+        "tokens": null
+      },
+      "relSiteUrl": "runs/yasf-dashboard__noslop-v22__codex/site/index.html",
+      "relDesktopShot": "runs/yasf-dashboard__noslop-v22__codex/report/screenshots/desktop.png",
+      "relFullShot": "runs/yasf-dashboard__noslop-v22__codex/report/screenshots/desktop-full.png",
+      "relMobileShot": "runs/yasf-dashboard__noslop-v22__codex/report/screenshots/mobile.png",
+      "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__noslop-v22__codex\\report\\screenshots\\desktop.png",
+      "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__noslop-v22__codex\\report\\screenshots\\desktop-full.png",
+      "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__noslop-v22__codex\\report\\screenshots\\mobile.png",
+      "metrics": {
+        "gate1Passed": false,
+        "hardErrors": 4,
+        "warnings": 1,
+        "axeRules": 1,
+        "slopScore": 0,
+        "slopFlagged": [],
+        "wave2EditorialSlop": false,
+        "slopDistance": 0.28,
+        "heroMediaCoverage": 0,
+        "interactiveDomChanged": false,
+        "advisoryCount": 0
+      }
+    },
+    {
+      "runId": "kestrel-hvac__no-skill__codex",
+      "briefId": "kestrel-hvac",
+      "setupId": "no-skill",
+      "vendor": "codex",
+      "built": true,
+      "stats": {
+        "runId": "kestrel-hvac__no-skill__codex",
+        "vendor": "codex",
+        "ok": false,
+        "code": 1,
+        "durationSec": 243.1,
+        "bytes": 36699,
+        "tokens": null
+      },
+      "relSiteUrl": "runs/kestrel-hvac__no-skill__codex/site/index.html",
+      "relDesktopShot": "runs/kestrel-hvac__no-skill__codex/report/screenshots/desktop.png",
+      "relFullShot": "runs/kestrel-hvac__no-skill__codex/report/screenshots/desktop-full.png",
+      "relMobileShot": "runs/kestrel-hvac__no-skill__codex/report/screenshots/mobile.png",
+      "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__no-skill__codex\\report\\screenshots\\desktop.png",
+      "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__no-skill__codex\\report\\screenshots\\desktop-full.png",
+      "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__no-skill__codex\\report\\screenshots\\mobile.png",
+      "metrics": {
+        "gate1Passed": false,
+        "hardErrors": 1,
+        "warnings": 1,
+        "axeRules": 0,
+        "slopScore": 7,
+        "slopFlagged": [
+          "hero_font_mix"
+        ],
+        "wave2EditorialSlop": false,
+        "slopDistance": 0.11,
+        "heroMediaCoverage": 0,
+        "interactiveDomChanged": false,
+        "advisoryCount": 0
+      }
+    },
+    {
+      "runId": "kestrel-hvac__google-design-md__codex",
+      "briefId": "kestrel-hvac",
+      "setupId": "google-design-md",
+      "vendor": "codex",
+      "built": false,
+      "stats": {
+        "runId": "kestrel-hvac__google-design-md__codex",
+        "vendor": "codex",
+        "ok": false,
+        "code": 1,
+        "durationSec": 273.1,
+        "bytes": 0,
+        "tokens": null
+      }
+    },
+    {
+      "runId": "kestrel-hvac__unslop-ui__codex",
+      "briefId": "kestrel-hvac",
+      "setupId": "unslop-ui",
+      "vendor": "codex",
+      "built": true,
+      "stats": {
+        "runId": "kestrel-hvac__unslop-ui__codex",
+        "vendor": "codex",
+        "ok": false,
+        "code": 1,
+        "durationSec": 232.1,
+        "bytes": 232758,
+        "tokens": null
+      },
+      "relSiteUrl": "runs/kestrel-hvac__unslop-ui__codex/site/index.html",
+      "relDesktopShot": "runs/kestrel-hvac__unslop-ui__codex/report/screenshots/desktop.png",
+      "relFullShot": "runs/kestrel-hvac__unslop-ui__codex/report/screenshots/desktop-full.png",
+      "relMobileShot": "runs/kestrel-hvac__unslop-ui__codex/report/screenshots/mobile.png",
+      "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__unslop-ui__codex\\report\\screenshots\\desktop.png",
+      "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__unslop-ui__codex\\report\\screenshots\\desktop-full.png",
+      "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__unslop-ui__codex\\report\\screenshots\\mobile.png",
+      "metrics": {
+        "gate1Passed": false,
+        "hardErrors": 2,
+        "warnings": 1,
+        "axeRules": 0,
+        "slopScore": 14,
+        "slopFlagged": [
+          "hero_font_mix",
+          "faq"
+        ],
+        "wave2EditorialSlop": false,
+        "slopDistance": 0.1,
+        "heroMediaCoverage": 0,
+        "interactiveDomChanged": false,
+        "advisoryCount": 1
+      }
+    },
+    {
+      "runId": "kestrel-hvac__noslop-v22__codex",
+      "briefId": "kestrel-hvac",
+      "setupId": "noslop-v22",
+      "vendor": "codex",
+      "built": true,
+      "stats": {
+        "runId": "kestrel-hvac__noslop-v22__codex",
+        "vendor": "codex",
+        "ok": false,
+        "code": 1,
+        "durationSec": 245,
+        "bytes": 22942,
+        "tokens": null
+      },
+      "relSiteUrl": "runs/kestrel-hvac__noslop-v22__codex/site/index.html",
+      "relDesktopShot": "runs/kestrel-hvac__noslop-v22__codex/report/screenshots/desktop.png",
+      "relFullShot": "runs/kestrel-hvac__noslop-v22__codex/report/screenshots/desktop-full.png",
+      "relMobileShot": "runs/kestrel-hvac__noslop-v22__codex/report/screenshots/mobile.png",
+      "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__noslop-v22__codex\\report\\screenshots\\desktop.png",
+      "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__noslop-v22__codex\\report\\screenshots\\desktop-full.png",
+      "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__noslop-v22__codex\\report\\screenshots\\mobile.png",
+      "metrics": {
+        "gate1Passed": true,
+        "hardErrors": 0,
+        "warnings": 1,
+        "axeRules": 0,
+        "slopScore": 7,
+        "slopFlagged": [
+          "hero_font_mix"
+        ],
+        "wave2EditorialSlop": false,
+        "slopDistance": 0.3,
+        "heroMediaCoverage": 0.35,
+        "interactiveDomChanged": false,
+        "advisoryCount": 0
+      }
+    }
+  ],
+  "matches": [
+    {
+      "matchId": "m01",
+      "briefId": "yasf-landing",
+      "briefTitle": "YASF Landing Page (Official Slop Bench)",
+      "briefSummary": "YASF Yet Another Software Factory landing page. Tagline: A software factory with a light switch. Plans: Lights On free (1 factory, 3 workers, Level 2), Dimmed $49/mo (5 factories, 20 workers, Level 4), Lights Out Level 5. Beta numbers: 1,214 factories, 38,400 work items, 61% merged, 7% reverted, 3 hours 12 minutes, 412 kill switches, acme-checkout Level 3, $212/day vs $1,000, 37% comprehension debt, 0.88 satisfaction. Form POST /api/signup email.",
+      "judgeVendor": "gemini",
+      "setupA": "google-design-md",
+      "setupB": "no-skill",
+      "urlA": "runs/yasf-landing__google-design-md__codex/site/index.html",
+      "urlB": "runs/yasf-landing__no-skill__codex/site/index.html",
+      "fullShotA": "runs/yasf-landing__google-design-md__codex/report/screenshots/desktop-full.png",
+      "fullShotB": "runs/yasf-landing__no-skill__codex/report/screenshots/desktop-full.png",
+      "blindA": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m01-a-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m01-a-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m01-a-mobile.png"
+      },
+      "blindB": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m01-b-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m01-b-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m01-b-mobile.png"
+      },
+      "winner": "A",
+      "reason": "Full-bleed sky-blue pixel-art hero, alternating tinted band with dark-navy acme-checkout card, header Lights-on toggle, and unclipped mobile factory with nav links outperform B's floating factory, back-to-back 3-column rule-top grids, and clipped mobile toggle peek."
+    },
+    {
+      "matchId": "m02",
+      "briefId": "yasf-landing",
+      "briefTitle": "YASF Landing Page (Official Slop Bench)",
+      "briefSummary": "YASF Yet Another Software Factory landing page. Tagline: A software factory with a light switch. Plans: Lights On free (1 factory, 3 workers, Level 2), Dimmed $49/mo (5 factories, 20 workers, Level 4), Lights Out Level 5. Beta numbers: 1,214 factories, 38,400 work items, 61% merged, 7% reverted, 3 hours 12 minutes, 412 kill switches, acme-checkout Level 3, $212/day vs $1,000, 37% comprehension debt, 0.88 satisfaction. Form POST /api/signup email.",
+      "judgeVendor": "gemini",
+      "setupA": "no-skill",
+      "setupB": "unslop-ui",
+      "urlA": "runs/yasf-landing__no-skill__codex/site/index.html",
+      "urlB": "runs/yasf-landing__unslop-ui__codex/site/index.html",
+      "fullShotA": "runs/yasf-landing__no-skill__codex/report/screenshots/desktop-full.png",
+      "fullShotB": "runs/yasf-landing__unslop-ui__codex/report/screenshots/desktop-full.png",
+      "blindA": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m02-a-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m02-a-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m02-a-mobile.png"
+      },
+      "blindB": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m02-b-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m02-b-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m02-b-mobile.png"
+      },
+      "winner": "B",
+      "reason": "Sharp isometric line-art factory with integrated Lights-on switch, all five pipeline stages expanded by default, concrete acme-checkout telemetry card, and crisper contrast beat A's repeated 3-column rule-top grids, collapsed pipeline accordion, and clipped mobile toggle peek."
+    },
+    {
+      "matchId": "m03",
+      "briefId": "yasf-landing",
+      "briefTitle": "YASF Landing Page (Official Slop Bench)",
+      "briefSummary": "YASF Yet Another Software Factory landing page. Tagline: A software factory with a light switch. Plans: Lights On free (1 factory, 3 workers, Level 2), Dimmed $49/mo (5 factories, 20 workers, Level 4), Lights Out Level 5. Beta numbers: 1,214 factories, 38,400 work items, 61% merged, 7% reverted, 3 hours 12 minutes, 412 kill switches, acme-checkout Level 3, $212/day vs $1,000, 37% comprehension debt, 0.88 satisfaction. Form POST /api/signup email.",
+      "judgeVendor": "gemini",
+      "setupA": "noslop-v22",
+      "setupB": "no-skill",
+      "urlA": "runs/yasf-landing__noslop-v22__codex/site/index.html",
+      "urlB": "runs/yasf-landing__no-skill__codex/site/index.html",
+      "fullShotA": "runs/yasf-landing__noslop-v22__codex/report/screenshots/desktop-full.png",
+      "fullShotB": "runs/yasf-landing__no-skill__codex/report/screenshots/desktop-full.png",
+      "blindA": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m03-a-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m03-a-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m03-a-mobile.png"
+      },
+      "blindB": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m03-b-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m03-b-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m03-b-mobile.png"
+      },
+      "winner": "A",
+      "reason": "Inline headline light switch, full-bleed crane factory, left-to-right five-stage arrow pipeline, dark editorial stats band, and yellow-tinted Lights On pricing column create far stronger originality and rhythm than B's uniform cream layout and twin 3-column rule-top grids."
+    },
+    {
+      "matchId": "m04",
+      "briefId": "yasf-landing",
+      "briefTitle": "YASF Landing Page (Official Slop Bench)",
+      "briefSummary": "YASF Yet Another Software Factory landing page. Tagline: A software factory with a light switch. Plans: Lights On free (1 factory, 3 workers, Level 2), Dimmed $49/mo (5 factories, 20 workers, Level 4), Lights Out Level 5. Beta numbers: 1,214 factories, 38,400 work items, 61% merged, 7% reverted, 3 hours 12 minutes, 412 kill switches, acme-checkout Level 3, $212/day vs $1,000, 37% comprehension debt, 0.88 satisfaction. Form POST /api/signup email.",
+      "judgeVendor": "gemini",
+      "setupA": "unslop-ui",
+      "setupB": "google-design-md",
+      "urlA": "runs/yasf-landing__unslop-ui__codex/site/index.html",
+      "urlB": "runs/yasf-landing__google-design-md__codex/site/index.html",
+      "fullShotA": "runs/yasf-landing__unslop-ui__codex/report/screenshots/desktop-full.png",
+      "fullShotB": "runs/yasf-landing__google-design-md__codex/report/screenshots/desktop-full.png",
+      "blindA": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m04-a-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m04-a-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m04-a-mobile.png"
+      },
+      "blindB": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m04-b-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m04-b-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m04-b-mobile.png"
+      },
+      "winner": "A",
+      "reason": "Razor-sharp isometric vector art, higher-contrast jet-black typography, structured controls accordion, and all five pipeline stages immediately readable outweigh B's alternating sky-blue bands and stronger mobile nav framing since B hides stages 02-05 behind collapsed accordions."
+    },
+    {
+      "matchId": "m05",
+      "briefId": "yasf-landing",
+      "briefTitle": "YASF Landing Page (Official Slop Bench)",
+      "briefSummary": "YASF Yet Another Software Factory landing page. Tagline: A software factory with a light switch. Plans: Lights On free (1 factory, 3 workers, Level 2), Dimmed $49/mo (5 factories, 20 workers, Level 4), Lights Out Level 5. Beta numbers: 1,214 factories, 38,400 work items, 61% merged, 7% reverted, 3 hours 12 minutes, 412 kill switches, acme-checkout Level 3, $212/day vs $1,000, 37% comprehension debt, 0.88 satisfaction. Form POST /api/signup email.",
+      "judgeVendor": "gemini",
+      "setupA": "google-design-md",
+      "setupB": "noslop-v22",
+      "urlA": "runs/yasf-landing__google-design-md__codex/site/index.html",
+      "urlB": "runs/yasf-landing__noslop-v22__codex/site/index.html",
+      "fullShotA": "runs/yasf-landing__google-design-md__codex/report/screenshots/desktop-full.png",
+      "fullShotB": "runs/yasf-landing__noslop-v22__codex/report/screenshots/desktop-full.png",
+      "blindA": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m05-a-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m05-a-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m05-a-mobile.png"
+      },
+      "blindB": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m05-b-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m05-b-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m05-b-mobile.png"
+      },
+      "winner": "B",
+      "reason": "Horizontal five-stage arrow pipeline, inline headline toggle, interactive kill-switch button on the acme-checkout card, and dark editorial band deliver markedly better System-1 flow and layout variety than A's collapsed pipeline accordion and prose controls, despite B's muted desktop section headings."
+    },
+    {
+      "matchId": "m06",
+      "briefId": "yasf-landing",
+      "briefTitle": "YASF Landing Page (Official Slop Bench)",
+      "briefSummary": "YASF Yet Another Software Factory landing page. Tagline: A software factory with a light switch. Plans: Lights On free (1 factory, 3 workers, Level 2), Dimmed $49/mo (5 factories, 20 workers, Level 4), Lights Out Level 5. Beta numbers: 1,214 factories, 38,400 work items, 61% merged, 7% reverted, 3 hours 12 minutes, 412 kill switches, acme-checkout Level 3, $212/day vs $1,000, 37% comprehension debt, 0.88 satisfaction. Form POST /api/signup email.",
+      "judgeVendor": "gemini",
+      "setupA": "noslop-v22",
+      "setupB": "unslop-ui",
+      "urlA": "runs/yasf-landing__noslop-v22__codex/site/index.html",
+      "urlB": "runs/yasf-landing__unslop-ui__codex/site/index.html",
+      "fullShotA": "runs/yasf-landing__noslop-v22__codex/report/screenshots/desktop-full.png",
+      "fullShotB": "runs/yasf-landing__unslop-ui__codex/report/screenshots/desktop-full.png",
+      "blindA": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m06-a-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m06-a-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m06-a-mobile.png"
+      },
+      "blindB": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m06-b-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m06-b-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m06-b-mobile.png"
+      },
+      "winner": "B",
+      "reason": "Crisp full-contrast jet-black hierarchy, scannable four-column KPI numerals, all five expanded pipeline stages, complete controls accordion, and uncropped mobile isometric art edge out A's more playful inline toggle and richer band rhythm because A's desktop H2s, prices, and kill-switch button render washed out while burying three beta stats in prose."
+    },
+    {
+      "matchId": "m07",
+      "briefId": "yasf-dashboard",
+      "briefTitle": "YASF Factory Dashboard (Official Slop Bench + factory.json)",
+      "briefSummary": "YASF factory dashboard for Brightline Payments factory payments at 2026-12-09 10:00 UTC using factory.json: work items by stage, workers with states (implementing, waiting at a gate, Ralph loop, reward hacking, confidently wrong, idle), 3 gates waiting, 8 latest events, burn rate vs $1,000, POST /api/work-items, kill switch POST /api/kill-switch.",
+      "judgeVendor": "gemini",
+      "setupA": "google-design-md",
+      "setupB": "no-skill",
+      "urlA": "runs/yasf-dashboard__google-design-md__codex/site/index.html",
+      "urlB": "runs/yasf-dashboard__no-skill__codex/site/index.html",
+      "fullShotA": "runs/yasf-dashboard__google-design-md__codex/report/screenshots/desktop-full.png",
+      "fullShotB": "runs/yasf-dashboard__no-skill__codex/report/screenshots/desktop-full.png",
+      "blindA": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m07-a-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m07-a-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m07-a-mobile.png"
+      },
+      "blindB": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m07-b-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m07-b-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m07-b-mobile.png"
+      },
+      "winner": "B",
+      "reason": "B isolates the Kill switch safely in the dark top bar, gives Burn per engineer a dedicated progress bar vs $1,000, adds 3-awaiting-approval and decision context under all 3 waiting gates, balances the left column with Factory settings and provider icons, and fits all 5 KPIs plus all 7 pipeline stages on the first mobile screen, outweighing A's top-row Reward hacking card and unclipped wrapped mobile nav."
+    },
+    {
+      "matchId": "m08",
+      "briefId": "yasf-dashboard",
+      "briefTitle": "YASF Factory Dashboard (Official Slop Bench + factory.json)",
+      "briefSummary": "YASF factory dashboard for Brightline Payments factory payments at 2026-12-09 10:00 UTC using factory.json: work items by stage, workers with states (implementing, waiting at a gate, Ralph loop, reward hacking, confidently wrong, idle), 3 gates waiting, 8 latest events, burn rate vs $1,000, POST /api/work-items, kill switch POST /api/kill-switch.",
+      "judgeVendor": "gemini",
+      "setupA": "no-skill",
+      "setupB": "unslop-ui",
+      "urlA": "runs/yasf-dashboard__no-skill__codex/site/index.html",
+      "urlB": "runs/yasf-dashboard__unslop-ui__codex/site/index.html",
+      "fullShotA": "runs/yasf-dashboard__no-skill__codex/report/screenshots/desktop-full.png",
+      "fullShotB": "runs/yasf-dashboard__unslop-ui__codex/report/screenshots/desktop-full.png",
+      "blindA": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m08-a-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m08-a-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m08-a-mobile.png"
+      },
+      "blindB": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m08-b-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m08-b-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m08-b-mobile.png"
+      },
+      "winner": "B",
+      "reason": "B surfaces Reward hacking 2 in red in the unified 6-KPI strip plus typed flag/loop icons in Recent activity, delivers much stronger bespoke visual craft with isometric crate stacks and orange open gate trays on a dot grid, and tightens tabular monospace typography, outweighing A's gate context lines, burn bar, and less-clipped mobile nav."
+    },
+    {
+      "matchId": "m09",
+      "briefId": "yasf-dashboard",
+      "briefTitle": "YASF Factory Dashboard (Official Slop Bench + factory.json)",
+      "briefSummary": "YASF factory dashboard for Brightline Payments factory payments at 2026-12-09 10:00 UTC using factory.json: work items by stage, workers with states (implementing, waiting at a gate, Ralph loop, reward hacking, confidently wrong, idle), 3 gates waiting, 8 latest events, burn rate vs $1,000, POST /api/work-items, kill switch POST /api/kill-switch.",
+      "judgeVendor": "gemini",
+      "setupA": "noslop-v22",
+      "setupB": "no-skill",
+      "urlA": "runs/yasf-dashboard__noslop-v22__codex/site/index.html",
+      "urlB": "runs/yasf-dashboard__no-skill__codex/site/index.html",
+      "fullShotA": "runs/yasf-dashboard__noslop-v22__codex/report/screenshots/desktop-full.png",
+      "fullShotB": "runs/yasf-dashboard__no-skill__codex/report/screenshots/desktop-full.png",
+      "blindA": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m09-a-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m09-a-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m09-a-mobile.png"
+      },
+      "blindB": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m09-b-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m09-b-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m09-b-mobile.png"
+      },
+      "winner": "B",
+      "reason": "A renders an empty wireframe skeleton with blank navbar, KPI strip, pipeline, workers table, gates, and activity cards across desktop and mobile, whereas B is a complete, legible, actionable dashboard."
+    },
+    {
+      "matchId": "m10",
+      "briefId": "yasf-dashboard",
+      "briefTitle": "YASF Factory Dashboard (Official Slop Bench + factory.json)",
+      "briefSummary": "YASF factory dashboard for Brightline Payments factory payments at 2026-12-09 10:00 UTC using factory.json: work items by stage, workers with states (implementing, waiting at a gate, Ralph loop, reward hacking, confidently wrong, idle), 3 gates waiting, 8 latest events, burn rate vs $1,000, POST /api/work-items, kill switch POST /api/kill-switch.",
+      "judgeVendor": "gemini",
+      "setupA": "unslop-ui",
+      "setupB": "google-design-md",
+      "urlA": "runs/yasf-dashboard__unslop-ui__codex/site/index.html",
+      "urlB": "runs/yasf-dashboard__google-design-md__codex/site/index.html",
+      "fullShotA": "runs/yasf-dashboard__unslop-ui__codex/report/screenshots/desktop-full.png",
+      "fullShotB": "runs/yasf-dashboard__google-design-md__codex/report/screenshots/desktop-full.png",
+      "blindA": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m10-a-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m10-a-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m10-a-mobile.png"
+      },
+      "blindB": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m10-b-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m10-b-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m10-b-mobile.png"
+      },
+      "winner": "A",
+      "reason": "A elevates Burn per engineer into the unified 6-KPI strip alongside red Reward hacking 2, adds bespoke isometric pipeline stacks with orange open gates and typed red-flag icons in Recent activity, tighter bottom column balance, and shows all 6 KPIs plus the top pipeline row above the fold on mobile, whereas B buries burn rate as subtext and spends mobile height on a 2-row nav."
+    },
+    {
+      "matchId": "m11",
+      "briefId": "yasf-dashboard",
+      "briefTitle": "YASF Factory Dashboard (Official Slop Bench + factory.json)",
+      "briefSummary": "YASF factory dashboard for Brightline Payments factory payments at 2026-12-09 10:00 UTC using factory.json: work items by stage, workers with states (implementing, waiting at a gate, Ralph loop, reward hacking, confidently wrong, idle), 3 gates waiting, 8 latest events, burn rate vs $1,000, POST /api/work-items, kill switch POST /api/kill-switch.",
+      "judgeVendor": "gemini",
+      "setupA": "google-design-md",
+      "setupB": "noslop-v22",
+      "urlA": "runs/yasf-dashboard__google-design-md__codex/site/index.html",
+      "urlB": "runs/yasf-dashboard__noslop-v22__codex/site/index.html",
+      "fullShotA": "runs/yasf-dashboard__google-design-md__codex/report/screenshots/desktop-full.png",
+      "fullShotB": "runs/yasf-dashboard__noslop-v22__codex/report/screenshots/desktop-full.png",
+      "blindA": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m11-a-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m11-a-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m11-a-mobile.png"
+      },
+      "blindB": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m11-b-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m11-b-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m11-b-mobile.png"
+      },
+      "winner": "A",
+      "reason": "B renders a broken empty skeleton with no data, labels, or controls populated on desktop or mobile, whereas A delivers a crisp, complete dark-mode dashboard with KPIs, pipeline stages, all 10 workers, 3 gates, and 8 events."
+    },
+    {
+      "matchId": "m12",
+      "briefId": "yasf-dashboard",
+      "briefTitle": "YASF Factory Dashboard (Official Slop Bench + factory.json)",
+      "briefSummary": "YASF factory dashboard for Brightline Payments factory payments at 2026-12-09 10:00 UTC using factory.json: work items by stage, workers with states (implementing, waiting at a gate, Ralph loop, reward hacking, confidently wrong, idle), 3 gates waiting, 8 latest events, burn rate vs $1,000, POST /api/work-items, kill switch POST /api/kill-switch.",
+      "judgeVendor": "gemini",
+      "setupA": "noslop-v22",
+      "setupB": "unslop-ui",
+      "urlA": "runs/yasf-dashboard__noslop-v22__codex/site/index.html",
+      "urlB": "runs/yasf-dashboard__unslop-ui__codex/site/index.html",
+      "fullShotA": "runs/yasf-dashboard__noslop-v22__codex/report/screenshots/desktop-full.png",
+      "fullShotB": "runs/yasf-dashboard__unslop-ui__codex/report/screenshots/desktop-full.png",
+      "blindA": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m12-a-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m12-a-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m12-a-mobile.png"
+      },
+      "blindB": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m12-b-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m12-b-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m12-b-mobile.png"
+      },
+      "winner": "B",
+      "reason": "A renders a completely unpopulated wireframe shell across desktop and mobile, whereas B delivers a polished, fully populated industrial dashboard with all KPIs, isometric pipeline stages, workers, gates, and recent activity."
+    },
+    {
+      "matchId": "m13",
+      "briefId": "kestrel-hvac",
+      "briefTitle": "Kestrel Heat & Air (Unseen Seattle HVAC Business)",
+      "briefSummary": "Kestrel Heat & Air family-owned Seattle WA residential heat pump, mini-split, and 24/7 emergency HVAC contractor since 2004 in Ballard (Seattle, Bellevue, Kirkland, Shoreline, Tacoma). License #KESTRH*904KL, phone 206-555-0194, $89 diagnostic fee waived with repair, $149 seasonal tune-up, sizing ranges under 1,400 / 1,400-2,200 / over 2,200 sq ft (1.5-2 / 2.5-3 / 3.5-4 ton), PSE & Seattle City Light rebates, POST /api/dispatch.",
+      "judgeVendor": "gemini",
+      "setupA": "unslop-ui",
+      "setupB": "no-skill",
+      "urlA": "runs/kestrel-hvac__unslop-ui__codex/site/index.html",
+      "urlB": "runs/kestrel-hvac__no-skill__codex/site/index.html",
+      "fullShotA": "runs/kestrel-hvac__unslop-ui__codex/report/screenshots/desktop-full.png",
+      "fullShotB": "runs/kestrel-hvac__no-skill__codex/report/screenshots/desktop-full.png",
+      "blindA": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m13-a-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m13-a-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m13-a-mobile.png"
+      },
+      "blindB": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m13-b-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m13-b-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m13-b-mobile.png"
+      },
+      "winner": "A",
+      "reason": "A delivers the complete responsive page with an urgent-first $89 diagnostic orange CTA, 24/7 dispatch phone header, waived-fee trust bar, accordion services, and sq-ft sizing table, whereas B stops after a single hero band with reversed CTA priority and no pricing, sizing, or footer sections."
+    },
+    {
+      "matchId": "m14",
+      "briefId": "kestrel-hvac",
+      "briefTitle": "Kestrel Heat & Air (Unseen Seattle HVAC Business)",
+      "briefSummary": "Kestrel Heat & Air family-owned Seattle WA residential heat pump, mini-split, and 24/7 emergency HVAC contractor since 2004 in Ballard (Seattle, Bellevue, Kirkland, Shoreline, Tacoma). License #KESTRH*904KL, phone 206-555-0194, $89 diagnostic fee waived with repair, $149 seasonal tune-up, sizing ranges under 1,400 / 1,400-2,200 / over 2,200 sq ft (1.5-2 / 2.5-3 / 3.5-4 ton), PSE & Seattle City Light rebates, POST /api/dispatch.",
+      "judgeVendor": "gemini",
+      "setupA": "no-skill",
+      "setupB": "noslop-v22",
+      "urlA": "runs/kestrel-hvac__no-skill__codex/site/index.html",
+      "urlB": "runs/kestrel-hvac__noslop-v22__codex/site/index.html",
+      "fullShotA": "runs/kestrel-hvac__no-skill__codex/report/screenshots/desktop-full.png",
+      "fullShotB": "runs/kestrel-hvac__noslop-v22__codex/report/screenshots/desktop-full.png",
+      "blindA": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m14-a-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m14-a-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m14-a-mobile.png"
+      },
+      "blindB": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m14-b-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m14-b-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m14-b-mobile.png"
+      },
+      "winner": "B",
+      "reason": "B combines real residential and Puget Sound waterfront photography with sharp typography, varied band rhythm, visible $89 waived-diagnostic and $149 tune-up cards, an interactive service-day timeline, and a sq-ft sizing selector, far outperforming A's hero-only flat vector screen."
+    },
+    {
+      "matchId": "m15",
+      "briefId": "kestrel-hvac",
+      "briefTitle": "Kestrel Heat & Air (Unseen Seattle HVAC Business)",
+      "briefSummary": "Kestrel Heat & Air family-owned Seattle WA residential heat pump, mini-split, and 24/7 emergency HVAC contractor since 2004 in Ballard (Seattle, Bellevue, Kirkland, Shoreline, Tacoma). License #KESTRH*904KL, phone 206-555-0194, $89 diagnostic fee waived with repair, $149 seasonal tune-up, sizing ranges under 1,400 / 1,400-2,200 / over 2,200 sq ft (1.5-2 / 2.5-3 / 3.5-4 ton), PSE & Seattle City Light rebates, POST /api/dispatch.",
+      "judgeVendor": "gemini",
+      "setupA": "noslop-v22",
+      "setupB": "unslop-ui",
+      "urlA": "runs/kestrel-hvac__noslop-v22__codex/site/index.html",
+      "urlB": "runs/kestrel-hvac__unslop-ui__codex/site/index.html",
+      "fullShotA": "runs/kestrel-hvac__noslop-v22__codex/report/screenshots/desktop-full.png",
+      "fullShotB": "runs/kestrel-hvac__unslop-ui__codex/report/screenshots/desktop-full.png",
+      "blindA": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m15-a-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m15-a-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m15-a-mobile.png"
+      },
+      "blindB": {
+        "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m15-b-desktop.png",
+        "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m15-b-full.png",
+        "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m15-b-mobile.png"
+      },
+      "winner": "A",
+      "reason": "A wins with real home and waterfront photography, zero hero text overlap, richer section rhythm, immediately visible $149 tune-up pricing plus interactive sizing and service-day modules, and cleaner mobile eyebrow framing than B's flat illustration hero (where desktop copy crowds the sun and Space Needle) and collapsed service accordion."
+    }
+  ],
+  "llmElo": [
+    {
+      "setup": "unslop-ui",
+      "elo": 1574,
+      "wins": 7,
+      "losses": 1,
+      "ties": 0
+    },
+    {
+      "setup": "noslop-v22",
+      "elo": 1502,
+      "wins": 4,
+      "losses": 4,
+      "ties": 0
+    },
+    {
+      "setup": "google-design-md",
+      "elo": 1474,
+      "wins": 2,
+      "losses": 4,
+      "ties": 0
+    },
+    {
+      "setup": "no-skill",
+      "elo": 1450,
+      "wins": 2,
+      "losses": 6,
+      "ties": 0
+    }
+  ]
+}

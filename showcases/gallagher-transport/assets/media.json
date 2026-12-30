@@ -1,0 +1,62 @@
+[
+  {
+    "localPath": "hero-port.jpg",
+    "role": "atmospheric",
+    "provider": "unsplash",
+    "author": "Andy Li",
+    "license": "Unsplash License",
+    "sourceUrl": "https://unsplash.com/photos/CpsTAUPoScw",
+    "description": "Container ships docked at maritime port pier",
+    "bytes": 617535
+  },
+  {
+    "localPath": "vessel-ocean.jpg",
+    "role": "atmospheric",
+    "provider": "unsplash",
+    "author": "Nathan Cima",
+    "license": "Unsplash License",
+    "sourceUrl": "https://unsplash.com/photos/2JNNpq4nGls",
+    "description": "Ocean container vessel at sea",
+    "bytes": 458848
+  },
+  {
+    "localPath": "containers-stack.jpg",
+    "role": "atmospheric",
+    "provider": "unsplash",
+    "author": "Ali Mkumbwa",
+    "license": "Unsplash License",
+    "sourceUrl": "https://unsplash.com/photos/Annl9CjEaEs",
+    "description": "Stacked intermodal shipping containers",
+    "bytes": 738131
+  },
+  {
+    "localPath": "air-cargo.jpg",
+    "role": "atmospheric",
+    "provider": "unsplash",
+    "author": "Rocker Sta",
+    "license": "Unsplash License",
+    "sourceUrl": "https://unsplash.com/photos/RSYBi_1fhfM",
+    "description": "Cargo aircraft on airport apron",
+    "bytes": 389450
+  },
+  {
+    "localPath": "terminal-crane.jpg",
+    "role": "atmospheric",
+    "provider": "unsplash",
+    "author": "Dominik Lückmann",
+    "license": "Unsplash License",
+    "sourceUrl": "https://unsplash.com/photos/SInhLTQouEk",
+    "description": "Cargo ship and dock cranes",
+    "bytes": 592872
+  },
+  {
+    "localPath": "intermodal.jpg",
+    "role": "atmospheric",
+    "provider": "unsplash",
+    "author": "Bernd Dittrich",
+    "license": "Unsplash License",
+    "sourceUrl": "https://unsplash.com/photos/eCc7FjMoR74",
+    "description": "Intermodal freight yard",
+    "bytes": 367764
+  }
+]

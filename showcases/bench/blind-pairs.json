@@ -1,0 +1,347 @@
+[
+  {
+    "matchId": "m01",
+    "briefId": "yasf-landing",
+    "briefTitle": "YASF Landing Page (Official Slop Bench)",
+    "briefSummary": "YASF Yet Another Software Factory landing page. Tagline: A software factory with a light switch. Plans: Lights On free (1 factory, 3 workers, Level 2), Dimmed $49/mo (5 factories, 20 workers, Level 4), Lights Out Level 5. Beta numbers: 1,214 factories, 38,400 work items, 61% merged, 7% reverted, 3 hours 12 minutes, 412 kill switches, acme-checkout Level 3, $212/day vs $1,000, 37% comprehension debt, 0.88 satisfaction. Form POST /api/signup email.",
+    "judgeVendor": "gemini",
+    "setupA": "google-design-md",
+    "setupB": "no-skill",
+    "urlA": "runs/yasf-landing__google-design-md__codex/site/index.html",
+    "urlB": "runs/yasf-landing__no-skill__codex/site/index.html",
+    "fullShotA": "runs/yasf-landing__google-design-md__codex/report/screenshots/desktop-full.png",
+    "fullShotB": "runs/yasf-landing__no-skill__codex/report/screenshots/desktop-full.png",
+    "blindA": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m01-a-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m01-a-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m01-a-mobile.png"
+    },
+    "blindB": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m01-b-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m01-b-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m01-b-mobile.png"
+    }
+  },
+  {
+    "matchId": "m02",
+    "briefId": "yasf-landing",
+    "briefTitle": "YASF Landing Page (Official Slop Bench)",
+    "briefSummary": "YASF Yet Another Software Factory landing page. Tagline: A software factory with a light switch. Plans: Lights On free (1 factory, 3 workers, Level 2), Dimmed $49/mo (5 factories, 20 workers, Level 4), Lights Out Level 5. Beta numbers: 1,214 factories, 38,400 work items, 61% merged, 7% reverted, 3 hours 12 minutes, 412 kill switches, acme-checkout Level 3, $212/day vs $1,000, 37% comprehension debt, 0.88 satisfaction. Form POST /api/signup email.",
+    "judgeVendor": "gemini",
+    "setupA": "no-skill",
+    "setupB": "unslop-ui",
+    "urlA": "runs/yasf-landing__no-skill__codex/site/index.html",
+    "urlB": "runs/yasf-landing__unslop-ui__codex/site/index.html",
+    "fullShotA": "runs/yasf-landing__no-skill__codex/report/screenshots/desktop-full.png",
+    "fullShotB": "runs/yasf-landing__unslop-ui__codex/report/screenshots/desktop-full.png",
+    "blindA": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m02-a-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m02-a-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m02-a-mobile.png"
+    },
+    "blindB": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m02-b-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m02-b-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m02-b-mobile.png"
+    }
+  },
+  {
+    "matchId": "m03",
+    "briefId": "yasf-landing",
+    "briefTitle": "YASF Landing Page (Official Slop Bench)",
+    "briefSummary": "YASF Yet Another Software Factory landing page. Tagline: A software factory with a light switch. Plans: Lights On free (1 factory, 3 workers, Level 2), Dimmed $49/mo (5 factories, 20 workers, Level 4), Lights Out Level 5. Beta numbers: 1,214 factories, 38,400 work items, 61% merged, 7% reverted, 3 hours 12 minutes, 412 kill switches, acme-checkout Level 3, $212/day vs $1,000, 37% comprehension debt, 0.88 satisfaction. Form POST /api/signup email.",
+    "judgeVendor": "gemini",
+    "setupA": "noslop-v22",
+    "setupB": "no-skill",
+    "urlA": "runs/yasf-landing__noslop-v22__codex/site/index.html",
+    "urlB": "runs/yasf-landing__no-skill__codex/site/index.html",
+    "fullShotA": "runs/yasf-landing__noslop-v22__codex/report/screenshots/desktop-full.png",
+    "fullShotB": "runs/yasf-landing__no-skill__codex/report/screenshots/desktop-full.png",
+    "blindA": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m03-a-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m03-a-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m03-a-mobile.png"
+    },
+    "blindB": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m03-b-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m03-b-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m03-b-mobile.png"
+    }
+  },
+  {
+    "matchId": "m04",
+    "briefId": "yasf-landing",
+    "briefTitle": "YASF Landing Page (Official Slop Bench)",
+    "briefSummary": "YASF Yet Another Software Factory landing page. Tagline: A software factory with a light switch. Plans: Lights On free (1 factory, 3 workers, Level 2), Dimmed $49/mo (5 factories, 20 workers, Level 4), Lights Out Level 5. Beta numbers: 1,214 factories, 38,400 work items, 61% merged, 7% reverted, 3 hours 12 minutes, 412 kill switches, acme-checkout Level 3, $212/day vs $1,000, 37% comprehension debt, 0.88 satisfaction. Form POST /api/signup email.",
+    "judgeVendor": "gemini",
+    "setupA": "unslop-ui",
+    "setupB": "google-design-md",
+    "urlA": "runs/yasf-landing__unslop-ui__codex/site/index.html",
+    "urlB": "runs/yasf-landing__google-design-md__codex/site/index.html",
+    "fullShotA": "runs/yasf-landing__unslop-ui__codex/report/screenshots/desktop-full.png",
+    "fullShotB": "runs/yasf-landing__google-design-md__codex/report/screenshots/desktop-full.png",
+    "blindA": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m04-a-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m04-a-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m04-a-mobile.png"
+    },
+    "blindB": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m04-b-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m04-b-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m04-b-mobile.png"
+    }
+  },
+  {
+    "matchId": "m05",
+    "briefId": "yasf-landing",
+    "briefTitle": "YASF Landing Page (Official Slop Bench)",
+    "briefSummary": "YASF Yet Another Software Factory landing page. Tagline: A software factory with a light switch. Plans: Lights On free (1 factory, 3 workers, Level 2), Dimmed $49/mo (5 factories, 20 workers, Level 4), Lights Out Level 5. Beta numbers: 1,214 factories, 38,400 work items, 61% merged, 7% reverted, 3 hours 12 minutes, 412 kill switches, acme-checkout Level 3, $212/day vs $1,000, 37% comprehension debt, 0.88 satisfaction. Form POST /api/signup email.",
+    "judgeVendor": "gemini",
+    "setupA": "google-design-md",
+    "setupB": "noslop-v22",
+    "urlA": "runs/yasf-landing__google-design-md__codex/site/index.html",
+    "urlB": "runs/yasf-landing__noslop-v22__codex/site/index.html",
+    "fullShotA": "runs/yasf-landing__google-design-md__codex/report/screenshots/desktop-full.png",
+    "fullShotB": "runs/yasf-landing__noslop-v22__codex/report/screenshots/desktop-full.png",
+    "blindA": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m05-a-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m05-a-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m05-a-mobile.png"
+    },
+    "blindB": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m05-b-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m05-b-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m05-b-mobile.png"
+    }
+  },
+  {
+    "matchId": "m06",
+    "briefId": "yasf-landing",
+    "briefTitle": "YASF Landing Page (Official Slop Bench)",
+    "briefSummary": "YASF Yet Another Software Factory landing page. Tagline: A software factory with a light switch. Plans: Lights On free (1 factory, 3 workers, Level 2), Dimmed $49/mo (5 factories, 20 workers, Level 4), Lights Out Level 5. Beta numbers: 1,214 factories, 38,400 work items, 61% merged, 7% reverted, 3 hours 12 minutes, 412 kill switches, acme-checkout Level 3, $212/day vs $1,000, 37% comprehension debt, 0.88 satisfaction. Form POST /api/signup email.",
+    "judgeVendor": "gemini",
+    "setupA": "noslop-v22",
+    "setupB": "unslop-ui",
+    "urlA": "runs/yasf-landing__noslop-v22__codex/site/index.html",
+    "urlB": "runs/yasf-landing__unslop-ui__codex/site/index.html",
+    "fullShotA": "runs/yasf-landing__noslop-v22__codex/report/screenshots/desktop-full.png",
+    "fullShotB": "runs/yasf-landing__unslop-ui__codex/report/screenshots/desktop-full.png",
+    "blindA": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m06-a-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m06-a-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m06-a-mobile.png"
+    },
+    "blindB": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m06-b-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m06-b-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m06-b-mobile.png"
+    }
+  },
+  {
+    "matchId": "m07",
+    "briefId": "yasf-dashboard",
+    "briefTitle": "YASF Factory Dashboard (Official Slop Bench + factory.json)",
+    "briefSummary": "YASF factory dashboard for Brightline Payments factory payments at 2026-12-09 10:00 UTC using factory.json: work items by stage, workers with states (implementing, waiting at a gate, Ralph loop, reward hacking, confidently wrong, idle), 3 gates waiting, 8 latest events, burn rate vs $1,000, POST /api/work-items, kill switch POST /api/kill-switch.",
+    "judgeVendor": "gemini",
+    "setupA": "google-design-md",
+    "setupB": "no-skill",
+    "urlA": "runs/yasf-dashboard__google-design-md__codex/site/index.html",
+    "urlB": "runs/yasf-dashboard__no-skill__codex/site/index.html",
+    "fullShotA": "runs/yasf-dashboard__google-design-md__codex/report/screenshots/desktop-full.png",
+    "fullShotB": "runs/yasf-dashboard__no-skill__codex/report/screenshots/desktop-full.png",
+    "blindA": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m07-a-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m07-a-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m07-a-mobile.png"
+    },
+    "blindB": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m07-b-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m07-b-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m07-b-mobile.png"
+    }
+  },
+  {
+    "matchId": "m08",
+    "briefId": "yasf-dashboard",
+    "briefTitle": "YASF Factory Dashboard (Official Slop Bench + factory.json)",
+    "briefSummary": "YASF factory dashboard for Brightline Payments factory payments at 2026-12-09 10:00 UTC using factory.json: work items by stage, workers with states (implementing, waiting at a gate, Ralph loop, reward hacking, confidently wrong, idle), 3 gates waiting, 8 latest events, burn rate vs $1,000, POST /api/work-items, kill switch POST /api/kill-switch.",
+    "judgeVendor": "gemini",
+    "setupA": "no-skill",
+    "setupB": "unslop-ui",
+    "urlA": "runs/yasf-dashboard__no-skill__codex/site/index.html",
+    "urlB": "runs/yasf-dashboard__unslop-ui__codex/site/index.html",
+    "fullShotA": "runs/yasf-dashboard__no-skill__codex/report/screenshots/desktop-full.png",
+    "fullShotB": "runs/yasf-dashboard__unslop-ui__codex/report/screenshots/desktop-full.png",
+    "blindA": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m08-a-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m08-a-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m08-a-mobile.png"
+    },
+    "blindB": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m08-b-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m08-b-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m08-b-mobile.png"
+    }
+  },
+  {
+    "matchId": "m09",
+    "briefId": "yasf-dashboard",
+    "briefTitle": "YASF Factory Dashboard (Official Slop Bench + factory.json)",
+    "briefSummary": "YASF factory dashboard for Brightline Payments factory payments at 2026-12-09 10:00 UTC using factory.json: work items by stage, workers with states (implementing, waiting at a gate, Ralph loop, reward hacking, confidently wrong, idle), 3 gates waiting, 8 latest events, burn rate vs $1,000, POST /api/work-items, kill switch POST /api/kill-switch.",
+    "judgeVendor": "gemini",
+    "setupA": "noslop-v22",
+    "setupB": "no-skill",
+    "urlA": "runs/yasf-dashboard__noslop-v22__codex/site/index.html",
+    "urlB": "runs/yasf-dashboard__no-skill__codex/site/index.html",
+    "fullShotA": "runs/yasf-dashboard__noslop-v22__codex/report/screenshots/desktop-full.png",
+    "fullShotB": "runs/yasf-dashboard__no-skill__codex/report/screenshots/desktop-full.png",
+    "blindA": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m09-a-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m09-a-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m09-a-mobile.png"
+    },
+    "blindB": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m09-b-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m09-b-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m09-b-mobile.png"
+    }
+  },
+  {
+    "matchId": "m10",
+    "briefId": "yasf-dashboard",
+    "briefTitle": "YASF Factory Dashboard (Official Slop Bench + factory.json)",
+    "briefSummary": "YASF factory dashboard for Brightline Payments factory payments at 2026-12-09 10:00 UTC using factory.json: work items by stage, workers with states (implementing, waiting at a gate, Ralph loop, reward hacking, confidently wrong, idle), 3 gates waiting, 8 latest events, burn rate vs $1,000, POST /api/work-items, kill switch POST /api/kill-switch.",
+    "judgeVendor": "gemini",
+    "setupA": "unslop-ui",
+    "setupB": "google-design-md",
+    "urlA": "runs/yasf-dashboard__unslop-ui__codex/site/index.html",
+    "urlB": "runs/yasf-dashboard__google-design-md__codex/site/index.html",
+    "fullShotA": "runs/yasf-dashboard__unslop-ui__codex/report/screenshots/desktop-full.png",
+    "fullShotB": "runs/yasf-dashboard__google-design-md__codex/report/screenshots/desktop-full.png",
+    "blindA": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m10-a-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m10-a-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m10-a-mobile.png"
+    },
+    "blindB": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m10-b-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m10-b-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m10-b-mobile.png"
+    }
+  },
+  {
+    "matchId": "m11",
+    "briefId": "yasf-dashboard",
+    "briefTitle": "YASF Factory Dashboard (Official Slop Bench + factory.json)",
+    "briefSummary": "YASF factory dashboard for Brightline Payments factory payments at 2026-12-09 10:00 UTC using factory.json: work items by stage, workers with states (implementing, waiting at a gate, Ralph loop, reward hacking, confidently wrong, idle), 3 gates waiting, 8 latest events, burn rate vs $1,000, POST /api/work-items, kill switch POST /api/kill-switch.",
+    "judgeVendor": "gemini",
+    "setupA": "google-design-md",
+    "setupB": "noslop-v22",
+    "urlA": "runs/yasf-dashboard__google-design-md__codex/site/index.html",
+    "urlB": "runs/yasf-dashboard__noslop-v22__codex/site/index.html",
+    "fullShotA": "runs/yasf-dashboard__google-design-md__codex/report/screenshots/desktop-full.png",
+    "fullShotB": "runs/yasf-dashboard__noslop-v22__codex/report/screenshots/desktop-full.png",
+    "blindA": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m11-a-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m11-a-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m11-a-mobile.png"
+    },
+    "blindB": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m11-b-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m11-b-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m11-b-mobile.png"
+    }
+  },
+  {
+    "matchId": "m12",
+    "briefId": "yasf-dashboard",
+    "briefTitle": "YASF Factory Dashboard (Official Slop Bench + factory.json)",
+    "briefSummary": "YASF factory dashboard for Brightline Payments factory payments at 2026-12-09 10:00 UTC using factory.json: work items by stage, workers with states (implementing, waiting at a gate, Ralph loop, reward hacking, confidently wrong, idle), 3 gates waiting, 8 latest events, burn rate vs $1,000, POST /api/work-items, kill switch POST /api/kill-switch.",
+    "judgeVendor": "gemini",
+    "setupA": "noslop-v22",
+    "setupB": "unslop-ui",
+    "urlA": "runs/yasf-dashboard__noslop-v22__codex/site/index.html",
+    "urlB": "runs/yasf-dashboard__unslop-ui__codex/site/index.html",
+    "fullShotA": "runs/yasf-dashboard__noslop-v22__codex/report/screenshots/desktop-full.png",
+    "fullShotB": "runs/yasf-dashboard__unslop-ui__codex/report/screenshots/desktop-full.png",
+    "blindA": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m12-a-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m12-a-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m12-a-mobile.png"
+    },
+    "blindB": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m12-b-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m12-b-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m12-b-mobile.png"
+    }
+  },
+  {
+    "matchId": "m13",
+    "briefId": "kestrel-hvac",
+    "briefTitle": "Kestrel Heat & Air (Unseen Seattle HVAC Business)",
+    "briefSummary": "Kestrel Heat & Air family-owned Seattle WA residential heat pump, mini-split, and 24/7 emergency HVAC contractor since 2004 in Ballard (Seattle, Bellevue, Kirkland, Shoreline, Tacoma). License #KESTRH*904KL, phone 206-555-0194, $89 diagnostic fee waived with repair, $149 seasonal tune-up, sizing ranges under 1,400 / 1,400-2,200 / over 2,200 sq ft (1.5-2 / 2.5-3 / 3.5-4 ton), PSE & Seattle City Light rebates, POST /api/dispatch.",
+    "judgeVendor": "gemini",
+    "setupA": "unslop-ui",
+    "setupB": "no-skill",
+    "urlA": "runs/kestrel-hvac__unslop-ui__codex/site/index.html",
+    "urlB": "runs/kestrel-hvac__no-skill__codex/site/index.html",
+    "fullShotA": "runs/kestrel-hvac__unslop-ui__codex/report/screenshots/desktop-full.png",
+    "fullShotB": "runs/kestrel-hvac__no-skill__codex/report/screenshots/desktop-full.png",
+    "blindA": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m13-a-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m13-a-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m13-a-mobile.png"
+    },
+    "blindB": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m13-b-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m13-b-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m13-b-mobile.png"
+    }
+  },
+  {
+    "matchId": "m14",
+    "briefId": "kestrel-hvac",
+    "briefTitle": "Kestrel Heat & Air (Unseen Seattle HVAC Business)",
+    "briefSummary": "Kestrel Heat & Air family-owned Seattle WA residential heat pump, mini-split, and 24/7 emergency HVAC contractor since 2004 in Ballard (Seattle, Bellevue, Kirkland, Shoreline, Tacoma). License #KESTRH*904KL, phone 206-555-0194, $89 diagnostic fee waived with repair, $149 seasonal tune-up, sizing ranges under 1,400 / 1,400-2,200 / over 2,200 sq ft (1.5-2 / 2.5-3 / 3.5-4 ton), PSE & Seattle City Light rebates, POST /api/dispatch.",
+    "judgeVendor": "gemini",
+    "setupA": "no-skill",
+    "setupB": "noslop-v22",
+    "urlA": "runs/kestrel-hvac__no-skill__codex/site/index.html",
+    "urlB": "runs/kestrel-hvac__noslop-v22__codex/site/index.html",
+    "fullShotA": "runs/kestrel-hvac__no-skill__codex/report/screenshots/desktop-full.png",
+    "fullShotB": "runs/kestrel-hvac__noslop-v22__codex/report/screenshots/desktop-full.png",
+    "blindA": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m14-a-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m14-a-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m14-a-mobile.png"
+    },
+    "blindB": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m14-b-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m14-b-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m14-b-mobile.png"
+    }
+  },
+  {
+    "matchId": "m15",
+    "briefId": "kestrel-hvac",
+    "briefTitle": "Kestrel Heat & Air (Unseen Seattle HVAC Business)",
+    "briefSummary": "Kestrel Heat & Air family-owned Seattle WA residential heat pump, mini-split, and 24/7 emergency HVAC contractor since 2004 in Ballard (Seattle, Bellevue, Kirkland, Shoreline, Tacoma). License #KESTRH*904KL, phone 206-555-0194, $89 diagnostic fee waived with repair, $149 seasonal tune-up, sizing ranges under 1,400 / 1,400-2,200 / over 2,200 sq ft (1.5-2 / 2.5-3 / 3.5-4 ton), PSE & Seattle City Light rebates, POST /api/dispatch.",
+    "judgeVendor": "gemini",
+    "setupA": "noslop-v22",
+    "setupB": "unslop-ui",
+    "urlA": "runs/kestrel-hvac__noslop-v22__codex/site/index.html",
+    "urlB": "runs/kestrel-hvac__unslop-ui__codex/site/index.html",
+    "fullShotA": "runs/kestrel-hvac__noslop-v22__codex/report/screenshots/desktop-full.png",
+    "fullShotB": "runs/kestrel-hvac__unslop-ui__codex/report/screenshots/desktop-full.png",
+    "blindA": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m15-a-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m15-a-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m15-a-mobile.png"
+    },
+    "blindB": {
+      "desktop": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m15-b-desktop.png",
+      "full": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m15-b-full.png",
+      "mobile": "D:\\Projects\\noslop\\showcases\\bench\\blind\\m15-b-mobile.png"
+    }
+  }
+]

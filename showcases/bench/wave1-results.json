@@ -1,0 +1,38 @@
+[
+  {
+    "runId": "yasf-landing__no-skill__codex",
+    "vendor": "codex",
+    "ok": true,
+    "code": 0,
+    "durationSec": 197.4,
+    "bytes": 18955,
+    "tokens": null
+  },
+  {
+    "runId": "yasf-landing__google-design-md__codex",
+    "vendor": "codex",
+    "ok": true,
+    "code": 0,
+    "durationSec": 304,
+    "bytes": 47401,
+    "tokens": null
+  },
+  {
+    "runId": "yasf-landing__unslop-ui__codex",
+    "vendor": "codex",
+    "ok": true,
+    "code": 0,
+    "durationSec": 298.5,
+    "bytes": 20451,
+    "tokens": null
+  },
+  {
+    "runId": "yasf-landing__noslop-v22__codex",
+    "vendor": "codex",
+    "ok": true,
+    "code": 0,
+    "durationSec": 365.2,
+    "bytes": 20447,
+    "tokens": null
+  }
+]

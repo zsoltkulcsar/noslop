@@ -1,0 +1,38 @@
+[
+  {
+    "runId": "yasf-dashboard__no-skill__codex",
+    "vendor": "codex",
+    "ok": true,
+    "code": 0,
+    "durationSec": 214.2,
+    "bytes": 26954,
+    "tokens": null
+  },
+  {
+    "runId": "yasf-dashboard__google-design-md__codex",
+    "vendor": "codex",
+    "ok": false,
+    "code": 1,
+    "durationSec": 253.3,
+    "bytes": 26088,
+    "tokens": null
+  },
+  {
+    "runId": "yasf-dashboard__unslop-ui__codex",
+    "vendor": "codex",
+    "ok": true,
+    "code": 0,
+    "durationSec": 246.4,
+    "bytes": 128204,
+    "tokens": null
+  },
+  {
+    "runId": "yasf-dashboard__noslop-v22__codex",
+    "vendor": "codex",
+    "ok": false,
+    "code": 1,
+    "durationSec": 258.3,
+    "bytes": 22418,
+    "tokens": null
+  }
+]

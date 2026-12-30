@@ -1,0 +1,23 @@
+[
+  {
+    "localPath": "seattle-home.jpg",
+    "author": "Alex Stone",
+    "license": "Unsplash License",
+    "sourceUrl": "https://unsplash.com/photos/waterfront-homes-nestled-among-evergreen-trees-on-a-sunny-day-oph7weIzLMk",
+    "bytes": 675444
+  },
+  {
+    "localPath": "living-comfort.jpg",
+    "author": "Spacejoy",
+    "license": "Unsplash License",
+    "sourceUrl": "https://unsplash.com/photos/white-and-gray-sofa-chair-near-window-Kh4tedFdHz4",
+    "bytes": 640994
+  },
+  {
+    "localPath": "thermostat-tech.jpg",
+    "author": "Prydumano Design",
+    "license": "Unsplash License",
+    "sourceUrl": "https://unsplash.com/photos/a-modern-living-room-with-a-large-window-vIbxvHj9m9g",
+    "bytes": 290543
+  }
+]

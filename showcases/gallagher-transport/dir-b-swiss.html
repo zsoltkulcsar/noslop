@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallagher Transport International · Swiss Architectural Grid</title>
+<link rel="stylesheet" href="assets/fonts/sans-fonts.css">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{
+  --bg-main:#ffffff;
+  --ink-main:#09090b;
+  --ink-sec:#27272a;
+  --rule:#18181b;
+  --rule-soft:#d4d8df;
+  --brand-accent:#006838;
+  --brand-accent-hover:#00522c;
+  --type-scale:1;
+  --sans:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+  --ease:cubic-bezier(0.16, 1, 0.3, 1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg-main);color:var(--ink-main);
+  font:400 16px/1.58 var(--sans);font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,ul,figure,blockquote,dl,dd{margin:0}
+h1,h2,h3{text-wrap:balance}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand-accent);outline-offset:2px}
+.skip-link{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip-link:focus{position:fixed;top:12px;left:12px;width:auto;height:auto;clip-path:none;padding:12px 16px;background:var(--brand-accent);color:#fff;z-index:100;text-decoration:none}
+
+/* Strict Swiss Top Bar */
+.swiss-head{
+  position:sticky;top:0;z-index:40;background:var(--bg-main);
+  border-bottom:2px solid var(--rule);
+}
+.head-grid{
+  max-width:1360px;margin-inline:auto;padding:0 clamp(18px,3vw,40px);
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;min-height:70px;
+}
+.wordmark{
+  font:700 16px/1 var(--sans);letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;
+}
+.wordmark-dot{width:12px;height:12px;background:var(--brand-accent);display:inline-block}
+.swiss-nav{display:flex;justify-content:center;gap:28px}
+.swiss-nav a{text-decoration:none;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;min-height:44px;display:inline-flex;align-items:center}
+.swiss-nav a:hover{color:var(--brand-accent)}
+.swiss-cta{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;
+  background:var(--brand-accent);color:#fff;text-decoration:none;font:600 14px/1 var(--sans);
+  text-transform:uppercase;letter-spacing:0.06em;border:0;cursor:pointer;
+  transition:background 150ms var(--ease),transform 150ms var(--ease);
+}
+.swiss-cta:hover{background:var(--brand-accent-hover)}
+.swiss-cta:active{transform:scale(0.97)}
+.swiss-cta-outline{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;
+  background:transparent;color:var(--ink-main);border:1.5px solid var(--rule);
+  text-decoration:none;font:600 14px/1 var(--sans);text-transform:uppercase;letter-spacing:0.06em;cursor:pointer;
+}
+.swiss-cta-outline:hover{background:var(--ink-main);color:#fff}
+
+.shell{max-width:1360px;margin-inline:auto;padding:0 clamp(18px,3vw,40px)}
+
+/* Monumental Swiss Typographic Hero ABOVE Bright Un-Scrimmed Panoramic Photo */
+.swiss-hero{padding:clamp(36px,5vw,68px) 0 0}
+.hero-top{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;
+  padding-bottom:32px;border-bottom:1px solid var(--rule-soft);
+}
+.hero-h1{
+  grid-column:1 / 9;
+  font-size:calc(clamp(2.8rem,6.1vw,5.4rem) * var(--type-scale));
+  font-weight:700;line-height:0.98;letter-spacing:-0.04em;color:var(--ink-main);
+}
+.hero-aside{grid-column:9 / 13;display:flex;flex-direction:column;gap:16px}
+.hero-aside p{font-size:16px;line-height:1.55;color:var(--ink-sec)}
+.hero-aside-actions{display:flex;flex-wrap:wrap;gap:10px}
+.hero-facts{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-bottom:2px solid var(--rule);
+}
+.hero-fact{
+  padding:16px 16px 16px 0;border-right:1px solid var(--rule-soft);padding-left:16px;
+}
+.hero-fact:first-child{padding-left:0}
+.hero-fact:last-child{border-right:0}
+.hero-fact span{display:block;font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:0.08em;color:var(--brand-accent)}
+.hero-fact strong{display:block;margin-top:4px;font-size:15px;font-weight:600;color:var(--ink-main)}
+
+.hero-panorama{
+  margin-top:24px;width:100%;aspect-ratio:21 / 8.5;overflow:hidden;border:1px solid var(--rule);
+}
+.hero-panorama img{width:100%;height:100%;object-fit:cover;object-position:50% 56%}
+
+/* Section 2: 12-Col Swiss Modular Service Matrix */
+.matrix-band{padding:clamp(60px,7vw,96px) 0}
+.matrix-head{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:baseline;
+  padding-bottom:20px;border-bottom:2px solid var(--rule);
+}
+.matrix-head h2{grid-column:1 / 8;font-size:calc(clamp(1.9rem,3.4vw,3rem) * var(--type-scale));font-weight:700;letter-spacing:-0.03em}
+.matrix-head p{grid-column:8 / 13;font-size:16px;color:var(--ink-sec)}
+.matrix-row{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:center;
+  padding:24px 0;border-bottom:1px solid var(--rule-soft);
+}
+.m-code{grid-column:1 / 2;font:600 13px/1 var(--mono);color:var(--brand-accent)}
+.m-title{grid-column:2 / 6;font-size:21px;font-weight:700;letter-spacing:-0.02em}
+.m-desc{grid-column:6 / 10;font-size:16px;color:var(--ink-sec)}
+.m-thumb{grid-column:10 / 13;aspect-ratio:16 / 9;overflow:hidden;border:1px solid var(--rule-soft)}
+.m-thumb img{width:100%;height:100%;object-fit:cover}
+
+/* Section 3: Stark Black Interactive Clearance Readiness Matrix */
+.black-band{background:#09090b;color:#fff;padding:clamp(64px,7.5vw,100px) 0}
+.black-band h2{font-size:calc(clamp(1.9rem,3.4vw,2.9rem) * var(--type-scale));font-weight:700;letter-spacing:-0.03em}
+.black-sub{margin-top:10px;font-size:17px;color:#d4d4d8;max-width:60ch}
+.swiss-controls{
+  margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;
+  border-top:1px solid #27272a;border-bottom:1px solid #27272a;padding:24px 0;
+}
+.sc-col label{display:block;font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:0.08em;color:#a1a1aa;margin-bottom:12px}
+.sc-btns{display:flex;flex-wrap:wrap;gap:8px}
+.sc-btn{
+  min-height:44px;padding:8px 14px;background:#18181b;color:#fff;border:1px solid #3f3f46;
+  font-size:14px;font-weight:600;cursor:pointer;
+}
+.sc-btn[aria-pressed="true"]{background:var(--brand-accent);border-color:var(--brand-accent);color:#fff}
+.swiss-ledger{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#27272a;border:1px solid #27272a}
+.sl-cell{background:#09090b;padding:24px}
+.sl-cell span{font:600 12px/1 var(--mono);color:#6ee7b7;text-transform:uppercase;letter-spacing:0.08em}
+.sl-cell h3{margin-top:8px;font-size:19px;font-weight:600;color:#fff}
+.sl-cell p{margin-top:6px;font-size:15px;color:#d4d4d8}
+.swiss-ledger-foot{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+
+/* Section 4: Asymmetric Swiss 4/8 Client Proof + Six Offices + Quote */
+.index-band{padding:clamp(64px,7.5vw,100px) 0;background:var(--bg-main)}
+.index-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px;align-items:start}
+.index-left{grid-column:1 / 5;border-top:2px solid var(--rule);padding-top:24px;display:flex;flex-direction:column;gap:28px}
+.index-left h2{font-size:28px;font-weight:700;letter-spacing:-0.025em}
+.s-quote{padding-top:20px;border-top:1px solid var(--rule-soft)}
+.s-quote blockquote{font-size:18px;font-weight:500;line-height:1.48;color:var(--ink-main)}
+.s-quote figcaption{margin-top:8px;font:600 13px/1 var(--mono);color:var(--brand-accent)}
+
+.index-right{grid-column:5 / 13;border-top:2px solid var(--rule);padding-top:24px}
+.index-right h2{font-size:28px;font-weight:700;letter-spacing:-0.025em;margin-bottom:20px}
+.dir-table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:36px}
+.dir-table th,.dir-table td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--rule-soft)}
+.dir-table th{font:600 11px/1 var(--mono);text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-sec)}
+.dir-table a{font:600 14px/1 var(--mono);color:var(--brand-accent);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.dir-table a:hover{text-decoration:underline}
+
+.swiss-form{border:2px solid var(--rule);padding:28px;background:var(--bg-main)}
+.swiss-form h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.swiss-form p{font-size:15px;color:var(--ink-sec);margin-bottom:18px}
+.sf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sf-field{display:flex;flex-direction:column;gap:6px}
+.sf-field.full{grid-column:1 / -1}
+.sf-field label{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:0.06em}
+.sf-field input,.sf-field textarea{min-height:46px;padding:10px 12px;border:1.5px solid var(--rule);background:#fff;font-size:15px}
+.sf-field textarea{min-height:92px}
+.sf-actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px}
+.sf-out{margin-top:16px;padding:14px;background:#09090b;color:#fff;font:13px/1.5 var(--mono);white-space:pre-wrap}
+
+.swiss-foot{border-top:2px solid var(--rule);padding:28px 0;font-size:14px;color:var(--ink-sec)}
+.foot-flex{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+
+@media (max-width: 960px){
+  .head-grid{display:flex;justify-content:space-between;gap:10px}
+  .wordmark{font-size:14px;letter-spacing:0.04em}
+  .swiss-head .swiss-cta{padding:0 12px;font-size:12px}
+  .swiss-nav{display:none}
+  .hero-h1,.hero-aside,.matrix-head h2,.matrix-head p,.m-code,.m-title,.m-desc,.m-thumb,.index-left,.index-right{grid-column:1 / -1}
+  .hero-top,.matrix-head,.matrix-row,.index-grid,.hero-facts,.swiss-controls,.swiss-ledger,.sf-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .hero-fact{border-right:0;border-bottom:1px solid var(--rule-soft);padding-left:0}
+  .hero-panorama{aspect-ratio:16 / 10}
+  .dir-table thead{display:none}
+  .dir-table tr,.dir-table td{display:block;width:100%}
+  .dir-table td{border-bottom:0;padding:4px 0}
+  .dir-table tr{padding:12px 0;border-bottom:1px solid var(--rule-soft)}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="swiss-head">
+  <div class="head-grid">
+    <a class="wordmark" href="#top"><span class="wordmark-dot"></span>Gallagher Transport</a>
+    <nav class="swiss-nav" aria-label="Primary navigation">
+      <a href="#services">Services</a>
+      <a href="#readiness">Readiness</a>
+      <a href="#offices">Offices &amp; Quote</a>
+    </nav>
+    <a class="swiss-cta" href="#quote">Request Quote</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="swiss-hero" id="top" data-hero>
+    <div class="shell">
+      <div class="hero-top">
+        <h1 class="hero-h1">Clear every U.S. port without surprises.</h1>
+        <div class="hero-aside">
+          <p>Licensed U.S. customs brokers and international freight forwarders since 1990. Dedicated specialists across six U.S. offices.</p>
+          <div class="hero-aside-actions">
+            <a class="swiss-cta" href="#quote" data-primary-cta>Request a Quote</a>
+            <a class="swiss-cta-outline" href="tel:303-365-1000">303-365-1000</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-facts">
+        <div class="hero-fact"><span>Accreditations</span><strong>C-TPAT · NCBFAA · IAM · GFA</strong></div>
+        <div class="hero-fact"><span>Jurisdiction</span><strong>All U.S. Ports of Entry</strong></div>
+        <div class="hero-fact"><span>Agencies</span><strong>FDA · EPA · DOT · USDA</strong></div>
+        <div class="hero-fact"><span>Operating Since</span><strong>Portland, OR · 1990</strong></div>
+      </div>
+      <div class="hero-panorama">
+        <img src="assets/hero-port.jpg" alt="Panoramic view of container vessels and U.S. port gantry cranes" width="2200" height="1467">
+      </div>
+    </div>
+  </section>
+
+  <section class="matrix-band" id="services">
+    <div class="shell">
+      <div class="matrix-head">
+        <h2>Brokerage &amp; Freight Scope</h2>
+        <p>Direct customs entry, regulatory review, and ocean, air, and intermodal freight managed by one named desk.</p>
+      </div>
+      <div class="matrix-row">
+        <span class="m-code">CBP / PGA</span>
+        <h3 class="m-title">U.S. Customs Clearance</h3>
+        <p class="m-desc">Electronic release at every U.S. port of entry. Double-checked filings for FDA perishables, medical devices, EPA/DOT equipment, and apparel.</p>
+        <div class="m-thumb"><img src="assets/intermodal.jpg" alt="Port intermodal container lanes" width="1800" height="1200"></div>
+      </div>
+      <div class="matrix-row">
+        <span class="m-code">AIR / SEA</span>
+        <h3 class="m-title">International Freight Forwarding</h3>
+        <p class="m-desc">Import and export ocean FCL/LCL, time-critical air cargo, and domestic truck and rail intermodal connections from origin to door.</p>
+        <div class="m-thumb"><img src="assets/air-cargo.jpg" alt="Cargo aircraft on tarmac at sunrise" width="1800" height="1200"></div>
+      </div>
+      <div class="matrix-row">
+        <span class="m-code">ISF / 99%</span>
+        <h3 class="m-title">ISF, Bonds &amp; Duty Drawback</h3>
+        <p class="m-desc">Pre-departure ocean Importer Security Filings, single-entry and continuous customs bonds (over $2,500), cargo insurance, and up to 99% export duty drawback.</p>
+        <div class="m-thumb"><img src="assets/vessel-ocean.jpg" alt="Container ship approaching cranes" width="1800" height="1200"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="black-band" id="readiness">
+    <div class="shell">
+      <h2>Import Clearance Readiness Matrix</h2>
+      <p class="black-sub">Select shipment mode, federal agency trigger, and declared value to inspect required U.S. Customs filings.</p>
+      <div class="swiss-controls">
+        <div class="sc-col">
+          <label>Mode</label>
+          <div class="sc-btns">
+            <button type="button" class="sc-btn" data-filter="mode" data-val="ocean" aria-pressed="true">Ocean</button>
+            <button type="button" class="sc-btn" data-filter="mode" data-val="air" aria-pressed="false">Air</button>
+            <button type="button" class="sc-btn" data-filter="mode" data-val="export" aria-pressed="false">Export / Drawback</button>
+          </div>
+        </div>
+        <div class="sc-col">
+          <label>Commodity</label>
+          <div class="sc-btns">
+            <button type="button" class="sc-btn" data-filter="commodity" data-val="general" aria-pressed="true">General</button>
+            <button type="button" class="sc-btn" data-filter="commodity" data-val="fda" aria-pressed="false">FDA / Medical</button>
+            <button type="button" class="sc-btn" data-filter="commodity" data-val="epadot" aria-pressed="false">EPA / DOT</button>
+          </div>
+        </div>
+        <div class="sc-col">
+          <label>Value</label>
+          <div class="sc-btns">
+            <button type="button" class="sc-btn" data-filter="value" data-val="over2500" aria-pressed="true">Over $2,500</button>
+            <button type="button" class="sc-btn" data-filter="value" data-val="under2500" aria-pressed="false">Under $2,500</button>
+          </div>
+        </div>
+      </div>
+      <div class="swiss-ledger" id="swissLedger" aria-live="polite"></div>
+      <div class="swiss-ledger-foot">
+        <span id="swissSummary">Ocean Formal Entry · General Commercial</span>
+        <button type="button" class="swiss-cta" id="copyToQuote">Load Into Quote Form</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="index-band" id="offices">
+    <div class="shell index-grid">
+      <div class="index-left">
+        <h2>Client Record</h2>
+        <figure class="s-quote">
+          <blockquote>“All shipments Gallagher Transport has handled have been positive experiences. Even the difficult shipments.”</blockquote>
+          <figcaption>FRANCO Y. · THE PASHA GROUP</figcaption>
+        </figure>
+        <figure class="s-quote">
+          <blockquote>“All my experiences are great! Always get the information and help I need. Thank you.”</blockquote>
+          <figcaption>GWEN M. · DYNIC USA</figcaption>
+        </figure>
+        <figure class="s-quote">
+          <blockquote>“Always top notch service.”</blockquote>
+          <figcaption>DAN K. · NEW WORLD</figcaption>
+        </figure>
+      </div>
+
+      <div class="index-right">
+        <h2>Six U.S. Offices</h2>
+        <table class="dir-table">
+          <thead><tr><th>Office</th><th>Address</th><th>Phone</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Denver (HQ)</strong></td><td>4700 Oakland St, Suite 140, Denver, CO 80239</td><td><a href="tel:303-365-1000">303-365-1000</a></td></tr>
+            <tr><td><strong>Houston</strong></td><td>3838 N Sam Houston Pkwy E, Suite 110, Houston, TX 77032</td><td><a href="tel:281-445-9779">281-445-9779</a></td></tr>
+            <tr><td><strong>Los Angeles</strong></td><td>385 Van Ness Ave, Suite 120, Torrance, CA 90501</td><td><a href="tel:310-322-3228">310-322-3228</a></td></tr>
+            <tr><td><strong>Portland / Vancouver</strong></td><td>11719 NE 95th St, Suite K, Vancouver, WA 98682</td><td><a href="tel:360-750-8830">360-750-8830</a></td></tr>
+            <tr><td><strong>San Francisco</strong></td><td>433 Airport Blvd, Suite 225, Burlingame, CA 94010</td><td><a href="tel:650-952-3803">650-952-3803</a></td></tr>
+            <tr><td><strong>St. Louis</strong></td><td>1330 Riverdale Cir, Chesterfield, MO 63005</td><td><a href="tel:314-987-2211">314-987-2211</a></td></tr>
+          </tbody>
+        </table>
+
+        <div class="swiss-form" id="quote">
+          <h3>Prepare a Shipment Quote Brief</h3>
+          <p>Formats an email brief for info@gallaghertransport.com, or call Denver HQ at 303-365-1000.</p>
+          <form id="qForm" novalidate>
+            <div class="sf-grid">
+              <div class="sf-field"><label for="sName">Name</label><input id="sName" required placeholder="Morgan Lee"></div>
+              <div class="sf-field"><label for="sEmail">Email</label><input id="sEmail" type="email" required placeholder="morgan@company.com"></div>
+              <div class="sf-field full"><label for="sDetails">Shipment Details</label><textarea id="sDetails" required placeholder="Origin, destination U.S. port, commodity, value, timeline"></textarea></div>
+            </div>
+            <div class="sf-actions">
+              <button type="submit" class="swiss-cta">Prepare Brief</button>
+              <a class="swiss-cta-outline" href="mailto:info@gallaghertransport.com">Email Desk Directly</a>
+            </div>
+            <div class="sf-out" id="sfOut" hidden></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="swiss-foot">
+  <div class="shell foot-flex">
+    <span>Gallagher Transport International · Licensed U.S. Customs Broker · Est. 1990</span>
+    <span>Denver HQ: 303-365-1000 · info@gallaghertransport.com</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const st = { mode: 'ocean', commodity: 'general', value: 'over2500' };
+  function render() {
+    const formal = st.value === 'over2500' || st.commodity !== 'general';
+    const items = st.mode === 'export'
+      ? [
+          ['EXPORT ROUTING', 'Ocean & Air Forwarding', 'Coordinated export transport, commercial documentation, and letter-of-credit guidance.'],
+          ['DUTY DRAWBACK', 'Up to 99% Duty Refund', 'U.S. Customs drawback program for qualifying exported goods.'],
+          ['CARGO INSURANCE', 'Transit Loss Protection', 'Physical loss and damage coverage for international freight.'],
+          ['COMPLIANCE', 'Incoterms & Terms of Sale', 'Pre-dispatch brokerage verification across destination requirements.']
+        ]
+      : [
+          [st.mode === 'ocean' ? 'ISF 10+2' : 'AIR PRE-CLEAR', st.mode === 'ocean' ? 'File Before Vessel Sailing' : 'Pre-Arrival Electronic Entry', st.mode === 'ocean' ? 'Mandatory Importer Security Filing prior to export from the last foreign port.' : 'Filed ahead of arrival to keep airport storage charges off your invoice.'],
+          ['CUSTOMS BOND', formal ? 'Customs Bond Mandatory' : 'Verify Informal Threshold', formal ? 'Required for commercial imports over $2,500 or federally regulated commodities.' : 'Under $2,500 non-PGA cargo may qualify for simplified release.'],
+          ['AGENCY CLEARANCE', st.commodity === 'fda' ? 'FDA / USDA Prior Notice' : st.commodity === 'epadot' ? 'EPA / DOT Compliance' : 'Electronic CBP Release', st.commodity === 'fda' ? 'Perishables and medical devices cleared under FDA/USDA rules.' : st.commodity === 'epadot' ? 'Specialty equipment emissions, safety, and title validations.' : 'Double-checked tariff classification and entry package at any U.S. port.'],
+          ['INLAND DELIVERY', 'Truck, Rail & Insurance', 'Door delivery after port release plus optional physical loss coverage.']
+        ];
+    swissSummary.textContent = (st.mode === 'export' ? 'Export & Duty Drawback' : st.mode.toUpperCase() + (formal ? ' Formal Entry' : ' Informal Entry')) + ' · ' + st.commodity.toUpperCase();
+    swissLedger.innerHTML = items.map(([k, t, d]) => `<div class="sl-cell"><span>${k}</span><h3>${t}</h3><p>${d}</p></div>`).join('');
+  }
+  document.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
+    st[b.dataset.filter] = b.dataset.val;
+    document.querySelectorAll(`[data-filter="${b.dataset.filter}"]`).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  render();
+  copyToQuote.onclick = () => {
+    sDetails.value = swissSummary.textContent + ' — requesting brokerage & freight quote.';
+    document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+  };
+  qForm.onsubmit = (e) => {
+    e.preventDefault();
+    sfOut.hidden = false;
+    sfOut.textContent = `Prepared locally (email to info@gallaghertransport.com):\nName: ${sName.value}\nEmail: ${sEmail.value}\nDetails: ${sDetails.value}`;
+  };
+  window.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'noslop-tweaks') {
+      const r = document.documentElement.style;
+      if (e.data.accent) r.setProperty('--brand-accent', e.data.accent);
+      if (e.data.ink) r.setProperty('--ink-main', e.data.ink);
+      if (e.data.bg) r.setProperty('--bg-main', e.data.bg);
+      if (e.data.scale) r.setProperty('--type-scale', String(e.data.scale));
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+{
+  "version": "2.1.0",
+  "target": "file:///D:/Projects/noslop/showcases/blind-test/chronodiff/index.html",
+  "mode": "operate",
+  "proofClass": "artifact-led",
+  "timestamp": "2026-12-30T18:34:02.250Z",
+  "gate1": {
+    "passed": true,
+    "hardErrorCount": 0,
+    "warningCount": 0,
+    "axeViolations": [],
+    "runtimeErrors": [],
+    "issues": []
+  },
+  "slopCop": {
+    "slopScore": 0,
+    "flaggedCount": 0,
+    "totalPatterns": 14,
+    "severityTier": "none",
+    "signals": [
+      {
+        "id": "templated_fonts",
+        "flagged": false,
+        "detail": "Common templated typeface"
+      },
+      {
+        "id": "hero_font_mix",
+        "flagged": false,
+        "detail": "Contrasting type or color within the headline"
+      },
+      {
+        "id": "purple_accent",
+        "flagged": false,
+        "detail": "Purple link or action color"
+      },
+      {
+        "id": "gradients",
+        "flagged": false,
+        "detail": "Gradient background or headline"
+      },
+      {
+        "id": "accent_stripe",
+        "flagged": false,
+        "detail": "Thin colored card edges"
+      },
+      {
+        "id": "glassmorphism",
+        "flagged": false,
+        "detail": "Translucent panels with backdrop blur"
+      },
+      {
+        "id": "colored_glow",
+        "flagged": false,
+        "detail": "Saturated shadow glow"
+      },
+      {
+        "id": "emoji_nav",
+        "flagged": false,
+        "detail": "Emoji in navigation labels"
+      },
+      {
+        "id": "centered_inter",
+        "flagged": false,
+        "detail": "Centered headline in Inter or a generic sans serif"
+      },
+      {
+        "id": "perma_dark",
+        "flagged": false,
+        "detail": "Muted grey text on a dark canvas"
+      },
+      {
+        "id": "numbered_steps",
+        "flagged": false,
+        "detail": "Numbered step sequence"
+      },
+      {
+        "id": "stat_banner",
+        "flagged": false,
+        "detail": "Prominent row of statistics"
+      },
+      {
+        "id": "headline_badge",
+        "flagged": false,
+        "detail": "Badge above the headline"
+      },
+      {
+        "id": "faq",
+        "flagged": false,
+        "detail": "Three or more accordion questions"
+      }
+    ]
+  },
+  "slopDistance": {
+    "distanceFromGeneric": 0.25,
+    "nearestCluster": "Wave-1 Purple SaaS",
+    "nearestClusterDistance": 0.25,
+    "summary": "Perceptual distance 0.25 — nearest generic cluster: \"Wave-1 Purple SaaS\" (0.25)."
+  },
+  "advisories": [],
+  "journey": {
+    "primaryCtaFound": true,
+    "clicksToPrimaryAction": 1,
+    "interactiveControlsTested": 2,
+    "domChangedOnInteraction": true,
+    "hasForm": false,
+    "formHasRealEndpoint": false,
+    "formAppearsSimulated": false,
+    "primaryCtaLabel": "Copy SQL"
+  },
+  "fingerprint": {
+    "displayFont": "Arial",
+    "bodyFont": "Segoe UI",
+    "bgHex": "#0D1012",
+    "accentHex": "#C1FA72",
+    "polarity": "dark",
+    "heroGeometry": "utility-workbench",
+    "sectionCount": 4,
+    "cardCount": 6,
+    "borderRadiusMedianPx": 0,
+    "perceptual": {
+      "meanLuminance": 0.06,
+      "heroMediaCoverage": 0,
+      "layoutBoxHash": "h(0:0:12:1)|t(1:1:5:1)|m(none)|c(9:0:1:0)",
+      "crudeSvgIllustrationCount": 0,
+      "chromeSilhouette": "compact-utility-bar"
+    },
+    "signatureHash": "60fa30d5ea93e043f00d03aed2207a2b9693d1f1749d81ef8654c53a542e59d2"
+  },
+  "metrics": {
+    "h1ToBodyRatio": 3.92,
+    "h1FontFamily": "Arial, Helvetica, sans-serif",
+    "bodyFontFamily": "\"Segoe UI\", system-ui, sans-serif",
+    "bodyFontSizePx": 16,
+    "heroMediaCoverage": 0,
+    "meanLuminance": 0.06,
+    "loadedFontFamilies": [],
+    "viewports": [
+      {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "headerWrapped": false,
+        "headerHeight": 75,
+        "h1VisibleAboveFold": true,
+        "primaryCtaVisibleAboveFold": true,
+        "mainVisibleAboveFold": true,
+        "heroAnchorVisibleAboveFold": true,
+        "smallTouchTargets": 0,
+        "tinyTouchTargets": 0,
+        "smallTouchTargetSamples": [],
+        "stuckHiddenElements": 0,
+        "screenshotPath": "D:\\Projects\\noslop\\showcases\\blind-test\\chronodiff\\report\\screenshots\\desktop.png"
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "hasHorizontalOverflow": false,
+        "headerWrapped": false,
+        "headerHeight": 65,
+        "h1VisibleAboveFold": true,
+        "primaryCtaVisibleAboveFold": false,
+        "mainVisibleAboveFold": true,
+        "heroAnchorVisibleAboveFold": true,
+        "smallTouchTargets": 0,
+        "tinyTouchTargets": 0,
+        "smallTouchTargetSamples": [],
+        "stuckHiddenElements": 0,
+        "screenshotPath": "D:\\Projects\\noslop\\showcases\\blind-test\\chronodiff\\report\\screenshots\\mobile.png"
+      }
+    ]
+  },
+  "judgePromptPath": "D:\\Projects\\noslop\\showcases\\blind-test\\chronodiff\\report\\judge-prompt.md"
+}

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>noslop v2 Audit — operate</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #F7F8FA; color: #0F172A; line-height: 1.5; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 36px 24px 72px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #DCE1E8; padding-bottom: 20px; gap: 16px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; word-break: break-all; }
+  .badge { display: inline-block; padding: 5px 12px; border-radius: 4px; color: #fff; font-size: 12px; font-weight: 700; background: #0F766E; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 24px 0; }
+  .kpi { background: #fff; border: 1px solid #DCE1E8; border-radius: 6px; padding: 14px 16px; }
+  .kpi label { display: block; font-size: 12px; color: #64748B; margin-bottom: 4px; }
+  .kpi strong { font-size: 22px; }
+  .kpi small { display: block; color: #475569; margin-top: 4px; font-size: 12px; }
+  .shots { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin: 24px 0; }
+  .shot { background: #fff; border: 1px solid #DCE1E8; border-radius: 6px; padding: 14px; }
+  .shot h3 { margin: 0 0 10px; font-size: 13px; color: #475569; }
+  .shot img { width: 100%; border: 1px solid #E2E8F0; border-radius: 4px; display: block; }
+  h2 { margin: 32px 0 12px; font-size: 18px; }
+  .item { background: #fff; border: 1px solid #DCE1E8; border-left: 4px solid #64748B; border-radius: 6px; padding: 14px 16px; margin-bottom: 10px; }
+  .item-error { border-left-color: #B91C1C; }
+  .item-warn { border-left-color: #B45309; }
+  .item-info { border-left-color: #0284C7; }
+  .item-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+  .tag { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 3px; background: #F1F5F9; color: #334155; }
+  .item-error .tag { background: #FEF2F2; color: #991B1B; }
+  .item-warn .tag { background: #FFFBEB; color: #92400E; }
+  .item p { margin: 4px 0; font-size: 14px; }
+  .mono { font-family: ui-monospace, monospace; font-size: 12px; color: #475569; }
+  .muted { color: #64748B; font-size: 12px; margin-left: auto; }
+  .ok-box { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; padding: 14px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #DCE1E8; border-radius: 6px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #E2E8F0; font-size: 13px; }
+  th { background: #F1F5F9; }
+  .bad-chip { background: #FEF2F2; color: #991B1B; padding: 2px 6px; border-radius: 3px; font-weight: 700; font-size: 11px; }
+  .ok-chip { background: #ECFDF5; color: #065F46; padding: 2px 6px; border-radius: 3px; font-weight: 700; font-size: 11px; }
+  @media (max-width: 780px) { .shots { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div style="font-size:13px;color:#475569;margin-bottom:4px">noslop v2.0 Two-Tier Verification · Mode: <strong>operate</strong></div>
+      <h1>file:///D:/Projects/noslop/showcases/bench/runs/yasf-dashboard__noslop-v3-verified/site/index.html</h1>
+    </div>
+    <span class="badge">GATE 1 PASS</span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <label>Design Slop Cop (lower is better)</label>
+      <strong>7 / 100</strong>
+      <small>1 of 14 tells flagged · tier: low</small>
+    </div>
+    <div class="kpi">
+      <label>Slop Distance (uniqueness)</label>
+      <strong>0.28</strong>
+      <small>Nearest cluster: Wave-6 Sterile Off-White Wireframe</small>
+    </div>
+    <div class="kpi">
+      <label>WCAG Axe Violations</label>
+      <strong>0</strong>
+      <small>0 runtime/asset error(s)</small>
+    </div>
+    <div class="kpi">
+      <label>Visual Quality Grade</label>
+      <strong>Blinded Judge</strong>
+      <small>Evaluate via judge-prompt.md (H, D1–D6)</small>
+    </div>
+  </div>
+
+  <div class="shots">
+          <div class="shot"><h3>Desktop Fold (1440x900)</h3><img src="screenshots/desktop.png" alt="Desktop screenshot" /></div>
+          <div class="shot"><h3>Mobile Fold (390x844)</h3><img src="screenshots/mobile.png" alt="Mobile screenshot" /></div>
+        </div>
+
+  <h2>Gate 1 — Objective Runtime, Layout &amp; WCAG Axe</h2>
+  
+      <div class="item item-warn">
+        <div class="item-head">
+          <span class="tag">WARN</span>
+          <strong>Header wraps onto another line</strong>
+          <span class="muted">layout</span>
+        </div>
+        <p>Header height is 101px.</p>
+        <p><strong>Fix:</strong> Collapse the navigation before it wraps.</p>
+        
+      </div>
+      <div class="item item-warn">
+        <div class="item-head">
+          <span class="tag">WARN</span>
+          <strong>Small touch targets</strong>
+          <span class="muted">layout</span>
+        </div>
+        <p>7 targets have a shortest side between 24px and 44px.</p>
+        <p><strong>Fix:</strong> Aim for a touch area of at least 44px by 44px.</p>
+        <p class="mono">Brightline Payments (113×38px), Kill switch (101×34px), Add work item (129×41px), Autonomy level 4 (162×30px), Plan gate1 (49×39px), Merge gate2 (59×39px)</p>
+      </div>
+
+  <h2>Design Slop Cop — 14 Deterministic Signals</h2>
+  <table>
+    <thead><tr><th>Pattern</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+    <tr>
+      <td class="mono">templated_fonts</td>
+      <td><span class="ok-chip">CLEAR</span></td>
+      <td>Common templated typeface</td>
+    </tr>
+    <tr>
+      <td class="mono">hero_font_mix</td>
+      <td><span class="ok-chip">CLEAR</span></td>
+      <td>Contrasting type or color within the headline</td>
+    </tr>
+    <tr>
+      <td class="mono">purple_accent</td>
+      <td><span class="ok-chip">CLEAR</span></td>
+      <td>Purple link or action color</td>
+    </tr>
+    <tr>
+      <td class="mono">gradients</td>
+      <td><span class="ok-chip">CLEAR</span></td>
+      <td>Gradient background or headline</td>
+    </tr>
+    <tr>
+      <td class="mono">accent_stripe</td>
+      <td><span class="ok-chip">CLEAR</span></td>
+      <td>Thin colored card edges</td>
+    </tr>
+    <tr>
+      <td class="mono">glassmorphism</td>
+      <td><span class="ok-chip">CLEAR</span></td>
+      <td>Translucent panels with backdrop blur</td>
+    </tr>
+    <tr>
+      <td class="mono">colored_glow</td>
+      <td><span class="ok-chip">CLEAR</span></td>
+      <td>Saturated shadow glow</td>
+    </tr>
+    <tr>
+      <td class="mono">emoji_nav</td>
+      <td><span class="ok-chip">CLEAR</span></td>
+      <td>Emoji in navigation labels</td>
+    </tr>
+    <tr>
+      <td class="mono">centered_inter</td>
+      <td><span class="ok-chip">CLEAR</span></td>
+      <td>Centered headline in Inter or a generic sans serif</td>
+    </tr>
+    <tr>
+      <td class="mono">perma_dark</td>
+      <td><span class="ok-chip">CLEAR</span></td>
+      <td>Muted grey text on a dark canvas</td>
+    </tr>
+    <tr>
+      <td class="mono">numbered_steps</td>
+      <td><span class="ok-chip">CLEAR</span></td>
+      <td>Numbered step sequence</td>
+    </tr>
+    <tr>
+      <td class="mono">stat_banner</td>
+      <td><span class="ok-chip">CLEAR</span></td>
+      <td>Prominent row of statistics</td>
+    </tr>
+    <tr>
+      <td class="mono">headline_badge</td>
+      <td><span class="ok-chip">CLEAR</span></td>
+      <td>Badge above the headline</td>
+    </tr>
+    <tr>
+      <td class="mono">faq</td>
+      <td><span class="bad-chip">FLAGGED</span></td>
+      <td>Three or more accordion questions <span class="mono">(3)</span></td>
+    </tr></tbody>
+  </table>
+
+  <h2>Tier 2 — Non-Blocking Advisories (0)</h2>
+  <div class="ok-box">Zero non-blocking copy or structural advisories.</div>
+</div>
+</body>
+</html>

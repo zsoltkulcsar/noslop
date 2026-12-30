@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallagher Transport · 3-Direction Visual Explorer &amp; Live Tweaks</title>
+<style>
+:root{
+  --bg:#0b1220;--bar:#111a2b;--line:#26344d;--ink:#f8fafc;--muted:#9fb0c9;--accent:#00a86b;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+.studio{display:flex;flex-direction:column;height:100%}
+.bar{
+  background:var(--bar);border-bottom:1px solid var(--line);padding:10px 16px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+}
+.bar-left,.bar-mid,.bar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.title{font-weight:700;font-size:14px;letter-spacing:0.02em;margin-right:8px;color:#fff}
+.tab{
+  padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:#162238;
+  color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;
+}
+.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#042417}
+.tab:hover{border-color:#64748b}
+.chip{
+  padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;
+  color:#e2e8f0;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;
+}
+.chip[aria-pressed="true"]{background:#1e293b;border-color:#94a3b8;color:#fff}
+.stage{flex:1;position:relative;display:flex;justify-content:center;background:#070c15;overflow:hidden}
+iframe{
+  width:100%;height:100%;border:0;background:#fff;transition:width 220ms ease;
+}
+iframe.mobile{width:390px;box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,0.6)}
+.tweaks{
+  position:absolute;top:14px;right:14px;width:276px;background:rgba(17,26,43,0.96);
+  border:1px solid var(--line);border-radius:10px;padding:16px;
+  box-shadow:0 16px 40px rgba(0,0,0,0.45);display:flex;flex-direction:column;gap:14px;
+}
+.tweaks[hidden]{display:none}
+.tweaks h3{margin:0;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.tw-row{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{
+  width:28px;height:28px;border-radius:6px;border:2px solid transparent;cursor:pointer;
+}
+.swatch.active{border-color:#fff}
+.tw-btn{
+  padding:9px 12px;border-radius:6px;border:0;background:var(--accent);color:#042417;
+  font-weight:700;font-size:13px;cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div class="studio">
+  <div class="bar">
+    <div class="bar-left">
+      <span class="title">Gallagher Transport · 3 Visual Directions</span>
+      <button class="tab" data-src="dir-a-enterprise.html" aria-pressed="true">A · Crisp Enterprise</button>
+      <button class="tab" data-src="dir-b-swiss.html" aria-pressed="false">B · Stark Swiss Grid</button>
+      <button class="tab" data-src="dir-c-maritime.html" aria-pressed="false">C · Modern Maritime</button>
+    </div>
+    <div class="bar-right">
+      <button class="chip" id="vpDesktop" aria-pressed="true">Desktop</button>
+      <button class="chip" id="vpMobile" aria-pressed="false">Mobile 390px</button>
+      <button class="chip" id="toggleTweaks" aria-pressed="true">Tweaks Bar</button>
+      <a class="chip" id="openFull" href="dir-a-enterprise.html" target="_blank">Open Fullscreen</a>
+    </div>
+  </div>
+  <div class="stage">
+    <iframe id="frame" src="dir-a-enterprise.html" title="Gallagher Transport visual direction preview"></iframe>
+    <aside class="tweaks" id="tweaksPanel">
+      <h3>Live Token Tweaks <button class="chip" id="resetTweaks" style="padding:3px 8px;font-size:11px">Reset</button></h3>
+      <div class="tw-row">
+        <span>Brand Accent</span>
+        <div class="swatches" id="accentSwatches">
+          <button class="swatch active" data-accent="#006838" style="background:#006838" title="Gallagher Emerald"></button>
+          <button class="swatch" data-accent="#005587" style="background:#005587" title="Maritime Cobalt"></button>
+          <button class="swatch" data-accent="#0F766E" style="background:#0F766E" title="Harbor Teal"></button>
+          <button class="swatch" data-accent="#1D4ED8" style="background:#1D4ED8" title="Freight Blue"></button>
+          <button class="swatch" data-accent="#09090B" style="background:#09090B" title="Stark Ink"></button>
+        </div>
+      </div>
+      <div class="tw-row">
+        <span>Primary Text Contrast</span>
+        <div class="swatches" id="inkSwatches">
+          <button class="swatch active" data-ink="#0B1320" style="background:#0B1320" title="Jet Navy"></button>
+          <button class="swatch" data-ink="#09090B" style="background:#09090B" title="Pure Black"></button>
+          <button class="swatch" data-ink="#1E293B" style="background:#1E293B" title="Deep Slate"></button>
+        </div>
+      </div>
+      <div class="tw-row">
+        <span>Page Background</span>
+        <div class="swatches" id="bgSwatches">
+          <button class="swatch active" data-bg="#FFFFFF" style="background:#FFFFFF" title="Pure White"></button>
+          <button class="swatch" data-bg="#F8FAFC" style="background:#F8FAFC" title="Cool Ice"></button>
+          <button class="swatch" data-bg="#F4F6F8" style="background:#F4F6F8" title="Steel White"></button>
+        </div>
+      </div>
+      <div class="tw-row">
+        <span>Display Type Scale (<strong id="scaleVal">1.00×</strong>)</span>
+        <input type="range" id="scaleRange" min="0.88" max="1.15" step="0.01" value="1">
+      </div>
+      <button class="tw-btn" id="copyTokens">Copy CSS Tokens</button>
+    </aside>
+  </div>
+</div>
+<script>
+(() => {
+  const frame = document.getElementById('frame');
+  const openFull = document.getElementById('openFull');
+  const state = { accent: '#006838', ink: '#0B1320', bg: '#FFFFFF', scale: 1 };
+
+  function pushTweaks() {
+    frame.contentWindow?.postMessage({ type: 'noslop-tweaks', ...state }, '*');
+  }
+  frame.addEventListener('load', pushTweaks);
+
+  document.querySelectorAll('[data-src]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-src]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    frame.src = btn.dataset.src;
+    openFull.href = btn.dataset.src;
+  }));
+
+  vpDesktop.onclick = () => { frame.classList.remove('mobile'); vpDesktop.setAttribute('aria-pressed','true'); vpMobile.setAttribute('aria-pressed','false'); };
+  vpMobile.onclick = () => { frame.classList.add('mobile'); vpMobile.setAttribute('aria-pressed','true'); vpDesktop.setAttribute('aria-pressed','false'); };
+  toggleTweaks.onclick = () => {
+    tweaksPanel.hidden = !tweaksPanel.hidden;
+    toggleTweaks.setAttribute('aria-pressed', String(!tweaksPanel.hidden));
+  };
+
+  function bindSwatches(containerId, key) {
+    const box = document.getElementById(containerId);
+    box.querySelectorAll('.swatch').forEach(s => s.addEventListener('click', () => {
+      box.querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
+      s.classList.add('active');
+      state[key] = s.dataset[key];
+      pushTweaks();
+    }));
+  }
+  bindSwatches('accentSwatches', 'accent');
+  bindSwatches('inkSwatches', 'ink');
+  bindSwatches('bgSwatches', 'bg');
+
+  scaleRange.oninput = () => {
+    state.scale = Number(scaleRange.value);
+    scaleVal.textContent = state.scale.toFixed(2) + '×';
+    pushTweaks();
+  };
+  resetTweaks.onclick = () => {
+    Object.assign(state, { accent: '#006838', ink: '#0B1320', bg: '#FFFFFF', scale: 1 });
+    scaleRange.value = '1'; scaleVal.textContent = '1.00×';
+    pushTweaks();
+  };
+  copyTokens.onclick = async () => {
+    const css = `:root {\n  --brand-accent: ${state.accent};\n  --ink-main: ${state.ink};\n  --bg-main: ${state.bg};\n  --type-scale: ${state.scale};\n}`;
+    try { await navigator.clipboard.writeText(css); copyTokens.textContent = 'Copied!'; setTimeout(() => copyTokens.textContent = 'Copy CSS Tokens', 1500); } catch {}
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.noslop-report/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+
+# Internal multi-agent debate logs & early v1 rejected prototypes
+active/
+showcases/b2b-case-study/
+showcases/businesses/
+showcases/kova-lighting/
+showcases/portfolio/
+
+# Redundant intermediate audit reports & duplicated blind-judge image pools
+showcases/gallagher-transport/compare-report/
+showcases/gallagher-transport/report-a/
+showcases/gallagher-transport/report-b/
+showcases/gallagher-transport/report-c/
+showcases/bench/blind/
+showcases/bench/runs/*
+!showcases/bench/runs/yasf-dashboard__noslop-v3-verified/

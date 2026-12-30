@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slop Bench Side-by-Side · Google DESIGN.md vs Unslop UI vs Impeccable vs noslop</title>
+<style>
+:root{
+  --bg:#0b111b;--surface:#131c2b;--surface2:#192438;--line:#283750;
+  --ink:#f8fafc;--muted:#a8b8cf;--green:#34d399;--amber:#fbbf24;--red:#f87171;--blue:#60a5fa;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1440px;margin:0 auto;padding:24px clamp(16px,2.5vw,32px) 64px}
+header{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;
+  padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px;
+}
+h1{margin:0;font-size:clamp(1.4rem,2.4vw,2rem);letter-spacing:-0.02em}
+.sub{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:74ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{
+  padding:9px 14px;border-radius:6px;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);font-weight:600;font-size:13.5px;cursor:pointer;
+}
+.tab[aria-pressed="true"]{background:#fff;color:#0b111b;border-color:#fff}
+
+/* 3-column Slop Bench comparison grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.card-head{padding:16px 18px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.rank-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.badge{
+  font-size:12px;font-weight:700;padding:3px 9px;border-radius:4px;letter-spacing:0.04em;text-transform:uppercase;
+}
+.b-win{background:rgba(52,211,153,0.16);color:var(--green)}
+.b-mid{background:rgba(251,191,36,0.16);color:var(--amber)}
+.b-low{background:rgba(248,113,113,0.16);color:var(--red)}
+.b-ours{background:rgba(96,165,250,0.18);color:var(--blue)}
+.card-head h2{margin:8px 0 4px;font-size:18px}
+.metrics{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;
+  font-size:12px;color:var(--muted);
+}
+.metrics div{background:var(--bg);padding:8px 10px;border-radius:6px;border:1px solid var(--line)}
+.metrics strong{display:block;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.shot-box{
+  background:#070b12;padding:12px;border-bottom:1px solid var(--line);
+}
+.shot-box img{
+  width:100%;height:auto;border-radius:6px;border:1px solid var(--line);display:block;
+}
+.analysis{padding:16px 18px;display:flex;flex-direction:column;gap:10px;font-size:14px;flex:1}
+.analysis strong{color:#fff}
+.pro{color:#a7f3d0}
+.con{color:#fecaca}
+.analysis ul{margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:#d6e1f0}
+
+/* Our noslop row */
+.section-title{margin:38px 0 14px;font-size:19px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.section-title span{font-size:13.5px;color:var(--muted);font-weight:400}
+.shot-link{color:var(--blue);font-size:13px;font-weight:600;text-decoration:none}
+.shot-link:hover{text-decoration:underline}
+
+/* Growth Blueprint */
+.growth{
+  margin-top:38px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;
+}
+.growth h2{margin:0 0 14px;font-size:20px}
+.growth-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.g-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px}
+.g-box small{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--green)}
+.g-box h3{margin:6px 0 8px;font-size:16px}
+.g-box p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
+
+@media (max-width: 1024px){
+  .grid-3,.growth-grid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Slop Bench Side-by-Side: Google DESIGN.md vs Unslop UI vs Impeccable vs noslop</h1>
+      <p class="sub">Real Opus 5.6 benchmark outputs pulled directly from <code>dailydotdev/slop-bench</code> (<code>reports/opus56-1</code>, 25 pages per setup) alongside our live <code>noslop v2.2</code> builds — showing exactly what wins and how <code>noslop</code> can leapfrog all three.</p>
+    </div>
+    <div class="tabs" role="group" aria-label="Switch Slop Bench page view">
+      <button class="tab" data-view="landing__r1" aria-pressed="true">Landing (Run 1)</button>
+      <button class="tab" data-view="landing__r2" aria-pressed="false">Landing (Run 2)</button>
+      <button class="tab" data-view="pricing__r1" aria-pressed="false">Pricing (Run 1)</button>
+      <button class="tab" data-view="dashboard__r1" aria-pressed="false">Dashboard (Run 1)</button>
+    </div>
+  </header>
+
+  <div class="grid-3">
+    <!-- #1 Google DESIGN.md -->
+    <article class="card">
+      <div class="card-head">
+        <div class="rank-row">
+          <span class="badge b-win">Slop Bench #1</span>
+          <span style="font-size:12px;color:var(--muted)">write · lint · build</span>
+        </div>
+        <h2>Google DESIGN.md Spec</h2>
+        <div class="metrics">
+          <div><span>Slop Median</span><strong>0 / 100</strong></div>
+          <div><span>Cost / Page</span><strong>$1.28</strong></div>
+          <div><span>Tokens</span><strong>505k</strong></div>
+        </div>
+      </div>
+      <div class="shot-box">
+        <img id="img-google" src="shots/google-design-md__landing__r1.webp" alt="Google DESIGN.md Opus 5.6 benchmark output">
+      </div>
+      <div class="analysis">
+        <div><strong class="pro">What it nails:</strong></div>
+        <ul>
+          <li><strong>Machine-linted token contract first</strong> (<code>design.md lint</code> before coding) — locks palette, contrast, type scale, and radii upfront.</li>
+          <li><strong>Radical visual restraint:</strong> 1 tinted ground + 1 deep band + 1 surgical accent + 1 tactile domain object (the light switch / autonomy dial).</li>
+          <li><strong>Zero fluff:</strong> No eyebrow tags, no pill badges, no repetitive 3-card icon grids.</li>
+        </ul>
+        <div><strong class="con">Where it falls short:</strong></div>
+        <ul>
+          <li>Higher house-style sameness (<code>61</code>) across runs — tends toward safe minimal boxes if the user doesn't push art direction.</li>
+          <li>No live business/category research, no licensed photo pipeline, and no browser verification/blinded visual judge loop.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- #2 Unslop UI -->
+    <article class="card">
+      <div class="card-head">
+        <div class="rank-row">
+          <span class="badge b-mid">Slop Bench #2</span>
+          <span style="font-size:12px;color:var(--muted)">single-pass playbook</span>
+        </div>
+        <h2>Unslop UI Playbook</h2>
+        <div class="metrics">
+          <div><span>Slop Median</span><strong>7 / 100</strong></div>
+          <div><span>Cost / Page</span><strong>$0.99</strong></div>
+          <div><span>Tokens</span><strong>327k</strong></div>
+        </div>
+      </div>
+      <div class="shot-box">
+        <img id="img-unslop" src="shots/unslop-ui__landing__r1.webp" alt="Unslop UI Opus 5.6 benchmark output">
+      </div>
+      <div class="analysis">
+        <div><strong class="pro">What it nails:</strong></div>
+        <ul>
+          <li><strong>Visual explanation in the fold:</strong> Draws the actual 5-bay workflow diagram right across the bottom of the hero so visitors get it in 2 seconds.</li>
+          <li><strong>Ultra-lean token budget ($0.99):</strong> Strips botsplaining, eyebrow clutter, and decorative card chrome without multi-turn overhead.</li>
+          <li><strong>Strongest worst-case floor:</strong> Worst page was only <code>14/100</code> (tightest ceiling of all 20 setups).</li>
+        </ul>
+        <div><strong class="con">Where it falls short:</strong></div>
+        <ul>
+          <li>Static prompt rules only — no machine-linted <code>DESIGN.md</code> contract, no Playwright Gate 1 / axe-core checks, no photography pipeline.</li>
+          <li>Can feel raw or schematic on real-world physical/service businesses (hospitality, logistics, healthcare).</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- #10 Impeccable -->
+    <article class="card">
+      <div class="card-head">
+        <div class="rank-row">
+          <span class="badge b-low">Slop Bench #10–20</span>
+          <span style="font-size:12px;color:var(--muted)">init + hook + polish</span>
+        </div>
+        <h2>Impeccable</h2>
+        <div class="metrics">
+          <div><span>Slop Median</span><strong>14 / 100</strong></div>
+          <div><span>Cost / Page</span><strong>$3.56</strong></div>
+          <div><span>Tokens</span><strong>2.34M</strong></div>
+        </div>
+      </div>
+      <div class="shot-box">
+        <img id="img-impeccable" src="shots/impeccable__landing__r1.webp" alt="Impeccable Opus 5.6 benchmark output">
+      </div>
+      <div class="analysis">
+        <div><strong class="pro">What it nails:</strong></div>
+        <ul>
+          <li><strong>Boldest visual personality &amp; lowest sameness (<code>41</code>):</strong> Look at Run 2's fearless yellow/brick industrial poster — genuinely memorable art direction.</li>
+          <li><strong>Rich directional critique vocabulary:</strong> Great steering levers (<code>bolder</code>, <code>quieter</code>, <code>distill</code>, <code>polish</code>) when a human designer guides it.</li>
+        </ul>
+        <div><strong class="con">Where it falls short:</strong></div>
+        <ul>
+          <li><strong>4×–7× token bloat (2.34M tokens / $3.56 / 9.7 min)</strong> — heavy hook + multi-step ceremony actually trips <em>more</em> Slop Cop tells (<code>14</code> median) than bare models (<code>7</code>).</li>
+          <li>Too complex for non-designers; relies on the user knowing which critique command to invoke.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <!-- Our noslop v2.2 builds right below -->
+  <div class="section-title">
+    <div><strong>Where <code>noslop v2.2</code> Stands Today</strong> <span>(Zero-API-key real photography + Playwright Gate 1/Axe + Design Slop Cop 0/100 + Blinded Cross-Vendor Judge)</span></div>
+  </div>
+  <div class="grid-3">
+    <article class="card">
+      <div class="card-head">
+        <div class="rank-row">
+          <span class="badge b-ours">noslop v2.2 · Photo-Led</span>
+          <a class="shot-link" href="../gallagher-transport/index.html" target="_blank">Open Live ↗</a>
+        </div>
+        <h2>Gallagher Transport (Live Redesign)</h2>
+        <div class="metrics">
+          <div><span>Slop Cop</span><strong>0 / 100</strong></div>
+          <div><span>Gate 1 / Axe</span><strong>0 / 0</strong></div>
+          <div><span>Proof Class</span><strong>photo-led</strong></div>
+        </div>
+      </div>
+      <div class="shot-box">
+        <img src="../gallagher-transport/after-report/screenshots/desktop.png" alt="noslop Gallagher Transport redesign">
+      </div>
+      <div class="analysis">
+        <p style="margin:0;color:#d6e1f0">Crisp enterprise white/navy/emerald + System-1 plain-English flow. <strong>Growth gap caught:</strong> below the fold it still repeats 3-column grids instead of drawing a visual Origin → Port → Customs → Door route diagram like Unslop UI / Google DESIGN.md.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="rank-row">
+          <span class="badge b-ours">noslop v2.2 · Blind Test</span>
+          <a class="shot-link" href="../blind-test/soraia-hotel/index.html" target="_blank">Open Live ↗</a>
+        </div>
+        <h2>Soraia Vineyard Hotel (Zero-History)</h2>
+        <div class="metrics">
+          <div><span>Slop Cop</span><strong>0 / 100</strong></div>
+          <div><span>Gate 1 / Axe</span><strong>0 / 0</strong></div>
+          <div><span>Slop Dist.</span><strong>0.68</strong></div>
+        </div>
+      </div>
+      <div class="shot-box">
+        <img src="../blind-test/soraia-hotel/report/screenshots/desktop.png" alt="noslop Soraia Vineyard Hotel blind test">
+      </div>
+      <div class="analysis">
+        <p style="margin:0;color:#d6e1f0">Proves <code>noslop</code> crushes physical hospitality businesses (something none of the 3 Slop Bench setups handle because they don't have a real licensed media pipeline).</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="rank-row">
+          <span class="badge b-ours">noslop v2.2 · Blind Test</span>
+          <a class="shot-link" href="../blind-test/chronodiff/index.html" target="_blank">Open Live ↗</a>
+        </div>
+        <h2>ChronoDiff (Zero-History · Artifact)</h2>
+        <div class="metrics">
+          <div><span>Slop Cop</span><strong>0 / 100</strong></div>
+          <div><span>Gate 1 / Axe</span><strong>0 / 0</strong></div>
+          <div><span>Pair Dist.</span><strong>0.88</strong></div>
+        </div>
+      </div>
+      <div class="shot-box">
+        <img src="../blind-test/chronodiff/report/screenshots/desktop.png" alt="noslop ChronoDiff blind test">
+      </div>
+      <div class="analysis">
+        <p style="margin:0;color:#d6e1f0">Proves <code>noslop</code> never forces photos on software tools — and actually hits the exact tactile-artifact standard that wins on Slop Bench (interactive SQL + hatched lock timeline right in the fold!).</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- Strategic Growth Directions for noslop v3.0 -->
+  <section class="growth">
+    <h2>4 High-Leverage Directions to Grow <code>noslop</code> Beyond All Three</h2>
+    <div class="growth-grid">
+      <div class="g-box">
+        <small>Borrow from #1 Google DESIGN.md</small>
+        <h3>1. Machine-Linted <code>DESIGN.md</code> Gate</h3>
+        <p>Add <code>noslop lint DESIGN.md</code> (just like <code>@google/design.md</code>) to validate WCAG contrast pairs, token completeness, non-Wave-2 palette discipline, and font choices <em>before</em> writing a single line of HTML.</p>
+      </div>
+      <div class="g-box">
+        <small>Borrow from #2 Unslop UI</small>
+        <h3>2. Visual Process Diagrams Over Text Cards</h3>
+        <p>Stop explaining "How it works" in 3 text boxes. Require 1 domain-native <strong>visual schematic / interactive artifact</strong> (like a connected Origin → Port → Customs → Door route bar or a tactile control dial) so visitors grasp the business in 2 seconds.</p>
+      </div>
+      <div class="g-box">
+        <small>Borrow from Impeccable (Without the $3.56 Bloat)</small>
+        <h3>3. Section-Rhythm Enforcer (No Repeated Grids)</h3>
+        <p>Add a deterministic Playwright check in <code>noslop audit</code> that flags consecutive sections using the same column pattern (e.g., 3-col → 3-col → 3-col) so every page gets Impeccable's bold compositional variety at Unslop UI's token cost.</p>
+      </div>
+      <div class="g-box">
+        <small>Unique Moat None of Them Have</small>
+        <h3>4. Business-First Flow + Real Media + Cross-Vendor Judge</h3>
+        <p>None of the 20 Slop Bench setups combine <strong>System-1 business flow</strong>, <strong>licensed photography + visual sign-checking</strong>, <strong>Playwright + Axe Gate 1</strong>, and <strong>blinded cross-vendor visual judging</strong>. That is <code>noslop</code>'s real differentiator for non-designers.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const views = ['landing__r1', 'landing__r2', 'pricing__r1', 'dashboard__r1'];
+document.querySelectorAll('[data-view]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const v = btn.dataset.view;
+    document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    document.getElementById('img-google').src = `shots/google-design-md__${v}.webp`;
+    document.getElementById('img-unslop').src = `shots/unslop-ui__${v}.webp`;
+    document.getElementById('img-impeccable').src = `shots/impeccable__${v}.webp`;
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+{
+  "version": "2.1.0",
+  "target": "file:///D:/Projects/noslop/showcases/blind-test/soraia-hotel/index.html",
+  "mode": "experience",
+  "proofClass": "photo-led",
+  "timestamp": "2026-12-30T18:29:43.115Z",
+  "gate1": {
+    "passed": true,
+    "hardErrorCount": 0,
+    "warningCount": 1,
+    "axeViolations": [],
+    "runtimeErrors": [],
+    "issues": [
+      {
+        "id": "small-touch-targets-mobile",
+        "severity": "warn",
+        "source": "layout",
+        "viewport": "mobile",
+        "title": "Small touch targets",
+        "detail": "1 targets have a shortest side between 24px and 44px.",
+        "fix": "Aim for a touch area of at least 44px by 44px.",
+        "evidence": "Spring (43×48px)"
+      }
+    ]
+  },
+  "slopCop": {
+    "slopScore": 0,
+    "flaggedCount": 0,
+    "totalPatterns": 14,
+    "severityTier": "none",
+    "signals": [
+      {
+        "id": "templated_fonts",
+        "flagged": false,
+        "detail": "Common templated typeface"
+      },
+      {
+        "id": "hero_font_mix",
+        "flagged": false,
+        "detail": "Contrasting type or color within the headline"
+      },
+      {
+        "id": "purple_accent",
+        "flagged": false,
+        "detail": "Purple link or action color"
+      },
+      {
+        "id": "gradients",
+        "flagged": false,
+        "detail": "Gradient background or headline"
+      },
+      {
+        "id": "accent_stripe",
+        "flagged": false,
+        "detail": "Thin colored card edges"
+      },
+      {
+        "id": "glassmorphism",
+        "flagged": false,
+        "detail": "Translucent panels with backdrop blur"
+      },
+      {
+        "id": "colored_glow",
+        "flagged": false,
+        "detail": "Saturated shadow glow"
+      },
+      {
+        "id": "emoji_nav",
+        "flagged": false,
+        "detail": "Emoji in navigation labels"
+      },
+      {
+        "id": "centered_inter",
+        "flagged": false,
+        "detail": "Centered headline in Inter or a generic sans serif"
+      },
+      {
+        "id": "perma_dark",
+        "flagged": false,
+        "detail": "Muted grey text on a dark canvas"
+      },
+      {
+        "id": "numbered_steps",
+        "flagged": false,
+        "detail": "Numbered step sequence"
+      },
+      {
+        "id": "stat_banner",
+        "flagged": false,
+        "detail": "Prominent row of statistics"
+      },
+      {
+        "id": "headline_badge",
+        "flagged": false,
+        "detail": "Badge above the headline"
+      },
+      {
+        "id": "faq",
+        "flagged": false,
+        "detail": "Three or more accordion questions"
+      }
+    ]
+  },
+  "slopDistance": {
+    "distanceFromGeneric": 0.68,
+    "nearestCluster": "Wave-6 Sterile Off-White Wireframe",
+    "nearestClusterDistance": 0.68,
+    "summary": "Perceptual distance 0.68 — nearest generic cluster: \"Wave-6 Sterile Off-White Wireframe\" (0.68)."
+  },
+  "advisories": [
+    {
+      "id": "untraced-numerals",
+      "kind": "untraced-numerals",
+      "title": "Metrics missing from the brief",
+      "detail": "These claims need a source.",
+      "fix": "Verify the numbers before publishing or remove them.",
+      "evidence": "0103"
+    },
+    {
+      "id": "simulated-form",
+      "kind": "simulated-form",
+      "title": "Form appears to simulate submission",
+      "detail": "The handler appears to keep submissions local.",
+      "fix": "Label the form as a demo or local-only before users enter data.",
+      "evidence": "Local submit handler"
+    }
+  ],
+  "journey": {
+    "primaryCtaFound": true,
+    "clicksToPrimaryAction": 1,
+    "interactiveControlsTested": 2,
+    "domChangedOnInteraction": true,
+    "hasForm": true,
+    "formHasRealEndpoint": false,
+    "formAppearsSimulated": true,
+    "primaryCtaLabel": "Request a stay"
+  },
+  "fingerprint": {
+    "displayFont": "Newsreader",
+    "bodyFont": "IBM Plex Sans",
+    "bgHex": "#F5EFDF",
+    "accentHex": "#88462D",
+    "polarity": "color-blocked",
+    "heroGeometry": "full-bleed",
+    "sectionCount": 5,
+    "cardCount": 0,
+    "borderRadiusMedianPx": 0,
+    "perceptual": {
+      "meanLuminance": 0.48,
+      "heroMediaCoverage": 1,
+      "layoutBoxHash": "h(0:0:12:1)|t(1:4:5:3)|m(0:0:12:10)|c(10:0:2:1)",
+      "crudeSvgIllustrationCount": 0,
+      "chromeSilhouette": "transparent-overlay-nav"
+    },
+    "signatureHash": "61cd2eb28ca662c60fdb85293fca293073df55f0f7fa12323c627fb674ce7346"
+  },
+  "metrics": {
+    "h1ToBodyRatio": 8.04,
+    "h1FontFamily": "Newsreader, Georgia, serif",
+    "bodyFontFamily": "\"IBM Plex Sans\", Arial, sans-serif",
+    "bodyFontSizePx": 16.56,
+    "heroMediaCoverage": 1,
+    "meanLuminance": 0.48,
+    "loadedFontFamilies": [
+      "Newsreader",
+      "IBM Plex Sans"
+    ],
+    "viewports": [
+      {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "headerWrapped": false,
+        "headerHeight": 122,
+        "h1VisibleAboveFold": true,
+        "primaryCtaVisibleAboveFold": true,
+        "mainVisibleAboveFold": true,
+        "heroAnchorVisibleAboveFold": true,
+        "smallTouchTargets": 2,
+        "tinyTouchTargets": 0,
+        "smallTouchTargetSamples": [
+          "Suites (42×44px)",
+          "Dining (43×44px)"
+        ],
+        "stuckHiddenElements": 0,
+        "screenshotPath": "D:\\Projects\\noslop\\showcases\\blind-test\\soraia-hotel\\report\\screenshots\\desktop.png"
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "hasHorizontalOverflow": false,
+        "headerWrapped": false,
+        "headerHeight": 84,
+        "h1VisibleAboveFold": true,
+        "primaryCtaVisibleAboveFold": true,
+        "mainVisibleAboveFold": true,
+        "heroAnchorVisibleAboveFold": true,
+        "smallTouchTargets": 1,
+        "tinyTouchTargets": 0,
+        "smallTouchTargetSamples": [
+          "Spring (43×48px)"
+        ],
+        "stuckHiddenElements": 0,
+        "screenshotPath": "D:\\Projects\\noslop\\showcases\\blind-test\\soraia-hotel\\report\\screenshots\\mobile.png"
+      }
+    ]
+  },
+  "judgePromptPath": "D:\\Projects\\noslop\\showcases\\blind-test\\soraia-hotel\\report\\judge-prompt.md"
+}

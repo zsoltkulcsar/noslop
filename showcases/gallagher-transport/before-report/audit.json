@@ -1,0 +1,474 @@
+{
+  "version": "2.1.0",
+  "target": "https://gallaghertransport.com",
+  "mode": "persuade",
+  "proofClass": "auto",
+  "timestamp": "2026-12-30T18:47:04.398Z",
+  "gate1": {
+    "passed": false,
+    "hardErrorCount": 13,
+    "warningCount": 4,
+    "axeViolations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 6,
+        "sampleTargets": [
+          "h2:nth-child(1)",
+          "h2:nth-child(10)",
+          "a[aria-current=\"page\"]"
+        ],
+        "viewports": [
+          "desktop",
+          "mobile"
+        ]
+      },
+      {
+        "id": "link-in-text-block",
+        "impact": "serious",
+        "help": "Links must be distinguishable without relying on color",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-in-text-block?application=playwright",
+        "nodesCount": 14,
+        "sampleTargets": [
+          "a[data-wpil-monitor-id=\"3\"]",
+          ".wpil_keyword_link",
+          "p:nth-child(9) > a[href=\"tel:303-365-1000\"]",
+          "p:nth-child(9) > a:nth-child(2)",
+          "a[data-wpil-monitor-id=\"385\"]"
+        ],
+        "viewports": [
+          "desktop",
+          "mobile"
+        ]
+      }
+    ],
+    "runtimeErrors": [
+      {
+        "kind": "broken-image",
+        "viewport": "desktop",
+        "message": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/gto.jpg%E2%80%9D",
+        "source": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/gto.jpg%E2%80%9D"
+      },
+      {
+        "kind": "broken-image",
+        "viewport": "desktop",
+        "message": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/iam.jpg%E2%80%9D",
+        "source": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/iam.jpg%E2%80%9D"
+      },
+      {
+        "kind": "broken-image",
+        "viewport": "desktop",
+        "message": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ncbfaa.png%E2%80%9D",
+        "source": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ncbfaa.png%E2%80%9D"
+      },
+      {
+        "kind": "broken-image",
+        "viewport": "desktop",
+        "message": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ctpat.jpg%E2%80%9D",
+        "source": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ctpat.jpg%E2%80%9D"
+      },
+      {
+        "kind": "broken-image",
+        "viewport": "desktop",
+        "message": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/global-freight-alliance.jpg%E2%80%9D",
+        "source": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/global-freight-alliance.jpg%E2%80%9D"
+      },
+      {
+        "kind": "broken-image",
+        "viewport": "mobile",
+        "message": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/gto.jpg%E2%80%9D",
+        "source": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/gto.jpg%E2%80%9D"
+      },
+      {
+        "kind": "broken-image",
+        "viewport": "mobile",
+        "message": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/iam.jpg%E2%80%9D",
+        "source": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/iam.jpg%E2%80%9D"
+      },
+      {
+        "kind": "broken-image",
+        "viewport": "mobile",
+        "message": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ncbfaa.png%E2%80%9D",
+        "source": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ncbfaa.png%E2%80%9D"
+      },
+      {
+        "kind": "broken-image",
+        "viewport": "mobile",
+        "message": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ctpat.jpg%E2%80%9D",
+        "source": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ctpat.jpg%E2%80%9D"
+      },
+      {
+        "kind": "broken-image",
+        "viewport": "mobile",
+        "message": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/global-freight-alliance.jpg%E2%80%9D",
+        "source": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/global-freight-alliance.jpg%E2%80%9D"
+      }
+    ],
+    "issues": [
+      {
+        "id": "broken-image-desktop",
+        "severity": "error",
+        "viewport": "desktop",
+        "source": "asset",
+        "title": "Image failed to load",
+        "detail": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/gto.jpg%E2%80%9D",
+        "fix": "Check the image URL and serve a valid image.",
+        "evidence": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/gto.jpg%E2%80%9D"
+      },
+      {
+        "id": "broken-image-desktop",
+        "severity": "error",
+        "viewport": "desktop",
+        "source": "asset",
+        "title": "Image failed to load",
+        "detail": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/iam.jpg%E2%80%9D",
+        "fix": "Check the image URL and serve a valid image.",
+        "evidence": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/iam.jpg%E2%80%9D"
+      },
+      {
+        "id": "broken-image-desktop",
+        "severity": "error",
+        "viewport": "desktop",
+        "source": "asset",
+        "title": "Image failed to load",
+        "detail": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ncbfaa.png%E2%80%9D",
+        "fix": "Check the image URL and serve a valid image.",
+        "evidence": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ncbfaa.png%E2%80%9D"
+      },
+      {
+        "id": "broken-image-desktop",
+        "severity": "error",
+        "viewport": "desktop",
+        "source": "asset",
+        "title": "Image failed to load",
+        "detail": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ctpat.jpg%E2%80%9D",
+        "fix": "Check the image URL and serve a valid image.",
+        "evidence": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ctpat.jpg%E2%80%9D"
+      },
+      {
+        "id": "broken-image-desktop",
+        "severity": "error",
+        "viewport": "desktop",
+        "source": "asset",
+        "title": "Image failed to load",
+        "detail": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/global-freight-alliance.jpg%E2%80%9D",
+        "fix": "Check the image URL and serve a valid image.",
+        "evidence": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/global-freight-alliance.jpg%E2%80%9D"
+      },
+      {
+        "id": "broken-image-mobile",
+        "severity": "error",
+        "viewport": "mobile",
+        "source": "asset",
+        "title": "Image failed to load",
+        "detail": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/gto.jpg%E2%80%9D",
+        "fix": "Check the image URL and serve a valid image.",
+        "evidence": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/gto.jpg%E2%80%9D"
+      },
+      {
+        "id": "broken-image-mobile",
+        "severity": "error",
+        "viewport": "mobile",
+        "source": "asset",
+        "title": "Image failed to load",
+        "detail": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/iam.jpg%E2%80%9D",
+        "fix": "Check the image URL and serve a valid image.",
+        "evidence": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/iam.jpg%E2%80%9D"
+      },
+      {
+        "id": "broken-image-mobile",
+        "severity": "error",
+        "viewport": "mobile",
+        "source": "asset",
+        "title": "Image failed to load",
+        "detail": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ncbfaa.png%E2%80%9D",
+        "fix": "Check the image URL and serve a valid image.",
+        "evidence": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ncbfaa.png%E2%80%9D"
+      },
+      {
+        "id": "broken-image-mobile",
+        "severity": "error",
+        "viewport": "mobile",
+        "source": "asset",
+        "title": "Image failed to load",
+        "detail": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ctpat.jpg%E2%80%9D",
+        "fix": "Check the image URL and serve a valid image.",
+        "evidence": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/ctpat.jpg%E2%80%9D"
+      },
+      {
+        "id": "broken-image-mobile",
+        "severity": "error",
+        "viewport": "mobile",
+        "source": "asset",
+        "title": "Image failed to load",
+        "detail": "Failed to load image https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/global-freight-alliance.jpg%E2%80%9D",
+        "fix": "Check the image URL and serve a valid image.",
+        "evidence": "https://gallaghertransport.com/%E2%80%9Dhttps://gallaghertransport.com/wp-content/uploads/global-freight-alliance.jpg%E2%80%9D"
+      },
+      {
+        "id": "header-wrapped-desktop",
+        "severity": "warn",
+        "source": "layout",
+        "viewport": "desktop",
+        "title": "Header wraps onto another line",
+        "detail": "Header height is 267px.",
+        "fix": "Collapse the navigation before it wraps."
+      },
+      {
+        "id": "header-wrapped-mobile",
+        "severity": "warn",
+        "source": "layout",
+        "viewport": "mobile",
+        "title": "Header wraps onto another line",
+        "detail": "Header height is 296px.",
+        "fix": "Collapse the navigation before it wraps."
+      },
+      {
+        "id": "tiny-touch-targets-mobile",
+        "severity": "error",
+        "source": "layout",
+        "viewport": "mobile",
+        "title": "Touch targets below 24px",
+        "detail": "16 targets are under 24px wide or tall.",
+        "fix": "Increase the clickable area to at least 24px in both dimensions.",
+        "evidence": "Toggle mobile menu (21×21px), ISF (31×19px), Cargo Insurance (149×19px), Customs Bonds (138×19px), Customs Clearance (177×19px), U.S. Customs clearances (199×19px)"
+      },
+      {
+        "id": "small-touch-targets-mobile",
+        "severity": "warn",
+        "source": "layout",
+        "viewport": "mobile",
+        "title": "Small touch targets",
+        "detail": "5 targets have a shortest side between 24px and 44px.",
+        "fix": "Aim for a touch area of at least 44px by 44px.",
+        "evidence": "Toggle mobile menu (21×21px), ISF (31×19px), Cargo Insurance (149×19px), Customs Bonds (138×19px), Customs Clearance (177×19px), U.S. Customs clearances (199×19px)"
+      },
+      {
+        "id": "axe-color-contrast",
+        "severity": "error",
+        "source": "axe",
+        "title": "Elements must meet minimum color contrast ratio thresholds",
+        "detail": "6 affected nodes across desktop, mobile (serious).",
+        "fix": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "evidence": "h2:nth-child(1), h2:nth-child(10), a[aria-current=\"page\"]"
+      },
+      {
+        "id": "axe-link-in-text-block",
+        "severity": "error",
+        "source": "axe",
+        "title": "Links must be distinguishable without relying on color",
+        "detail": "14 affected nodes across desktop, mobile (serious).",
+        "fix": "https://dequeuniversity.com/rules/axe/4.14/link-in-text-block?application=playwright",
+        "evidence": "a[data-wpil-monitor-id=\"3\"], .wpil_keyword_link, p:nth-child(9) > a[href=\"tel:303-365-1000\"], p:nth-child(9) > a:nth-child(2), a[data-wpil-monitor-id=\"385\"]"
+      },
+      {
+        "id": "primary-cta-desktop",
+        "severity": "warn",
+        "source": "journey",
+        "viewport": "desktop",
+        "title": "Primary action missing above the fold",
+        "detail": "Visitors cannot see the next step on arrival.",
+        "fix": "Place a clear primary action near the headline."
+      }
+    ]
+  },
+  "slopCop": {
+    "slopScore": 0,
+    "flaggedCount": 0,
+    "totalPatterns": 14,
+    "severityTier": "none",
+    "signals": [
+      {
+        "id": "templated_fonts",
+        "flagged": false,
+        "detail": "Common templated typeface"
+      },
+      {
+        "id": "hero_font_mix",
+        "flagged": false,
+        "detail": "Contrasting type or color within the headline"
+      },
+      {
+        "id": "purple_accent",
+        "flagged": false,
+        "detail": "Purple link or action color"
+      },
+      {
+        "id": "gradients",
+        "flagged": false,
+        "detail": "Gradient background or headline"
+      },
+      {
+        "id": "accent_stripe",
+        "flagged": false,
+        "detail": "Thin colored card edges"
+      },
+      {
+        "id": "glassmorphism",
+        "flagged": false,
+        "detail": "Translucent panels with backdrop blur"
+      },
+      {
+        "id": "colored_glow",
+        "flagged": false,
+        "detail": "Saturated shadow glow"
+      },
+      {
+        "id": "emoji_nav",
+        "flagged": false,
+        "detail": "Emoji in navigation labels"
+      },
+      {
+        "id": "centered_inter",
+        "flagged": false,
+        "detail": "Centered headline in Inter or a generic sans serif"
+      },
+      {
+        "id": "perma_dark",
+        "flagged": false,
+        "detail": "Muted grey text on a dark canvas"
+      },
+      {
+        "id": "numbered_steps",
+        "flagged": false,
+        "detail": "Numbered step sequence"
+      },
+      {
+        "id": "stat_banner",
+        "flagged": false,
+        "detail": "Prominent row of statistics"
+      },
+      {
+        "id": "headline_badge",
+        "flagged": false,
+        "detail": "Badge above the headline"
+      },
+      {
+        "id": "faq",
+        "flagged": false,
+        "detail": "Three or more accordion questions"
+      }
+    ]
+  },
+  "slopDistance": {
+    "distanceFromGeneric": 0.1,
+    "nearestCluster": "Wave-6 Sterile Off-White Wireframe",
+    "nearestClusterDistance": 0.1,
+    "summary": "Perceptual distance 0.10 — nearest generic cluster: \"Wave-6 Sterile Off-White Wireframe\" (0.10)."
+  },
+  "advisories": [
+    {
+      "id": "ai-buzzwords",
+      "kind": "ai-buzzwords",
+      "title": "Vague marketing language",
+      "detail": "These phrases leave the outcome unclear.",
+      "fix": "Describe a specific task and its result.",
+      "evidence": "seamlessly"
+    },
+    {
+      "id": "untraced-numerals",
+      "kind": "untraced-numerals",
+      "title": "Metrics missing from the brief",
+      "detail": "These claims need a source.",
+      "fix": "Verify the numbers before publishing or remove them.",
+      "evidence": "1000 · 9779 · 3228 · 8830 · 2211"
+    }
+  ],
+  "journey": {
+    "primaryCtaFound": true,
+    "clicksToPrimaryAction": 2,
+    "interactiveControlsTested": 0,
+    "domChangedOnInteraction": false,
+    "hasForm": true,
+    "formHasRealEndpoint": true,
+    "formAppearsSimulated": false,
+    "primaryCtaLabel": "Skip to content"
+  },
+  "fingerprint": {
+    "displayFont": "Verdana",
+    "bodyFont": "Verdana",
+    "bgHex": "#FFFFFF",
+    "accentHex": "#155A75",
+    "polarity": "light",
+    "heroGeometry": "asymmetric-split",
+    "sectionCount": 9,
+    "cardCount": 2,
+    "borderRadiusMedianPx": 0,
+    "perceptual": {
+      "meanLuminance": 1,
+      "heroMediaCoverage": 0.03,
+      "layoutBoxHash": "h(0:0:12:3)|t(0:3:11:1)|m(none)|c(none)",
+      "crudeSvgIllustrationCount": 0,
+      "chromeSilhouette": "minimal-inline-header"
+    },
+    "signatureHash": "045ded71124f1d5470b2267272512f286e0881cd7054f06ea5b35f123f7a0067"
+  },
+  "metrics": {
+    "h1ToBodyRatio": 2.63,
+    "h1FontFamily": "Verdana, Geneva, sans-serif",
+    "bodyFontFamily": "Verdana, Geneva, sans-serif",
+    "bodyFontSizePx": 16,
+    "heroMediaCoverage": 0.03,
+    "meanLuminance": 1,
+    "loadedFontFamilies": [
+      "awb-icons"
+    ],
+    "viewports": [
+      {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "headerWrapped": true,
+        "headerHeight": 267,
+        "h1VisibleAboveFold": true,
+        "primaryCtaVisibleAboveFold": false,
+        "mainVisibleAboveFold": true,
+        "heroAnchorVisibleAboveFold": true,
+        "smallTouchTargets": 12,
+        "tinyTouchTargets": 18,
+        "smallTouchTargetSamples": [
+          "Customs Broker (136×43px)",
+          "Freight Forwarder (152×43px)",
+          "Global Logistics (133×43px)",
+          "Cargo Insurance (141×43px)",
+          "Offices (58×43px)",
+          "Free Quote (95×43px)"
+        ],
+        "stuckHiddenElements": 0,
+        "screenshotPath": "D:\\Projects\\noslop\\showcases\\gallagher-transport\\before-report\\screenshots\\desktop.png"
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "hasHorizontalOverflow": false,
+        "headerWrapped": true,
+        "headerHeight": 296,
+        "h1VisibleAboveFold": true,
+        "primaryCtaVisibleAboveFold": false,
+        "mainVisibleAboveFold": true,
+        "heroAnchorVisibleAboveFold": false,
+        "smallTouchTargets": 5,
+        "tinyTouchTargets": 16,
+        "smallTouchTargetSamples": [
+          "Toggle mobile menu (21×21px)",
+          "ISF (31×19px)",
+          "Cargo Insurance (149×19px)",
+          "Customs Bonds (138×19px)",
+          "Customs Clearance (177×19px)",
+          "U.S. Customs clearances (199×19px)"
+        ],
+        "stuckHiddenElements": 0,
+        "screenshotPath": "D:\\Projects\\noslop\\showcases\\gallagher-transport\\before-report\\screenshots\\mobile.png"
+      }
+    ]
+  },
+  "judgePromptPath": "D:\\Projects\\noslop\\showcases\\gallagher-transport\\before-report\\judge-prompt.md"
+}

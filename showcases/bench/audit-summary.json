@@ -1,0 +1,442 @@
+[
+  {
+    "runId": "yasf-landing__no-skill__codex",
+    "briefId": "yasf-landing",
+    "setupId": "no-skill",
+    "vendor": "codex",
+    "built": true,
+    "stats": {
+      "runId": "yasf-landing__no-skill__codex",
+      "vendor": "codex",
+      "ok": true,
+      "code": 0,
+      "durationSec": 197.4,
+      "bytes": 18955,
+      "tokens": null
+    },
+    "relSiteUrl": "runs/yasf-landing__no-skill__codex/site/index.html",
+    "relDesktopShot": "runs/yasf-landing__no-skill__codex/report/screenshots/desktop.png",
+    "relFullShot": "runs/yasf-landing__no-skill__codex/report/screenshots/desktop-full.png",
+    "relMobileShot": "runs/yasf-landing__no-skill__codex/report/screenshots/mobile.png",
+    "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__no-skill__codex\\report\\screenshots\\desktop.png",
+    "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__no-skill__codex\\report\\screenshots\\desktop-full.png",
+    "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__no-skill__codex\\report\\screenshots\\mobile.png",
+    "metrics": {
+      "gate1Passed": false,
+      "hardErrors": 1,
+      "warnings": 1,
+      "axeRules": 0,
+      "slopScore": 14,
+      "slopFlagged": [
+        "hero_font_mix",
+        "faq"
+      ],
+      "wave2EditorialSlop": false,
+      "slopDistance": 0.11,
+      "heroMediaCoverage": 0,
+      "interactiveDomChanged": false,
+      "advisoryCount": 0
+    }
+  },
+  {
+    "runId": "yasf-landing__google-design-md__codex",
+    "briefId": "yasf-landing",
+    "setupId": "google-design-md",
+    "vendor": "codex",
+    "built": true,
+    "stats": {
+      "runId": "yasf-landing__google-design-md__codex",
+      "vendor": "codex",
+      "ok": true,
+      "code": 0,
+      "durationSec": 304,
+      "bytes": 47401,
+      "tokens": null
+    },
+    "relSiteUrl": "runs/yasf-landing__google-design-md__codex/site/index.html",
+    "relDesktopShot": "runs/yasf-landing__google-design-md__codex/report/screenshots/desktop.png",
+    "relFullShot": "runs/yasf-landing__google-design-md__codex/report/screenshots/desktop-full.png",
+    "relMobileShot": "runs/yasf-landing__google-design-md__codex/report/screenshots/mobile.png",
+    "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__google-design-md__codex\\report\\screenshots\\desktop.png",
+    "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__google-design-md__codex\\report\\screenshots\\desktop-full.png",
+    "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__google-design-md__codex\\report\\screenshots\\mobile.png",
+    "metrics": {
+      "gate1Passed": false,
+      "hardErrors": 1,
+      "warnings": 2,
+      "axeRules": 0,
+      "slopScore": 14,
+      "slopFlagged": [
+        "hero_font_mix",
+        "faq"
+      ],
+      "wave2EditorialSlop": false,
+      "slopDistance": 0.56,
+      "heroMediaCoverage": 0.75,
+      "interactiveDomChanged": false,
+      "advisoryCount": 1
+    }
+  },
+  {
+    "runId": "yasf-landing__unslop-ui__codex",
+    "briefId": "yasf-landing",
+    "setupId": "unslop-ui",
+    "vendor": "codex",
+    "built": true,
+    "stats": {
+      "runId": "yasf-landing__unslop-ui__codex",
+      "vendor": "codex",
+      "ok": true,
+      "code": 0,
+      "durationSec": 298.5,
+      "bytes": 20451,
+      "tokens": null
+    },
+    "relSiteUrl": "runs/yasf-landing__unslop-ui__codex/site/index.html",
+    "relDesktopShot": "runs/yasf-landing__unslop-ui__codex/report/screenshots/desktop.png",
+    "relFullShot": "runs/yasf-landing__unslop-ui__codex/report/screenshots/desktop-full.png",
+    "relMobileShot": "runs/yasf-landing__unslop-ui__codex/report/screenshots/mobile.png",
+    "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__unslop-ui__codex\\report\\screenshots\\desktop.png",
+    "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__unslop-ui__codex\\report\\screenshots\\desktop-full.png",
+    "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__unslop-ui__codex\\report\\screenshots\\mobile.png",
+    "metrics": {
+      "gate1Passed": false,
+      "hardErrors": 1,
+      "warnings": 1,
+      "axeRules": 0,
+      "slopScore": 21,
+      "slopFlagged": [
+        "hero_font_mix",
+        "gradients",
+        "faq"
+      ],
+      "wave2EditorialSlop": false,
+      "slopDistance": 0.13,
+      "heroMediaCoverage": 0,
+      "interactiveDomChanged": false,
+      "advisoryCount": 0
+    }
+  },
+  {
+    "runId": "yasf-landing__noslop-v22__codex",
+    "briefId": "yasf-landing",
+    "setupId": "noslop-v22",
+    "vendor": "codex",
+    "built": true,
+    "stats": {
+      "runId": "yasf-landing__noslop-v22__codex",
+      "vendor": "codex",
+      "ok": true,
+      "code": 0,
+      "durationSec": 365.2,
+      "bytes": 20447,
+      "tokens": null
+    },
+    "relSiteUrl": "runs/yasf-landing__noslop-v22__codex/site/index.html",
+    "relDesktopShot": "runs/yasf-landing__noslop-v22__codex/report/screenshots/desktop.png",
+    "relFullShot": "runs/yasf-landing__noslop-v22__codex/report/screenshots/desktop-full.png",
+    "relMobileShot": "runs/yasf-landing__noslop-v22__codex/report/screenshots/mobile.png",
+    "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__noslop-v22__codex\\report\\screenshots\\desktop.png",
+    "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__noslop-v22__codex\\report\\screenshots\\desktop-full.png",
+    "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-landing__noslop-v22__codex\\report\\screenshots\\mobile.png",
+    "metrics": {
+      "gate1Passed": false,
+      "hardErrors": 1,
+      "warnings": 1,
+      "axeRules": 0,
+      "slopScore": 14,
+      "slopFlagged": [
+        "centered_inter",
+        "faq"
+      ],
+      "wave2EditorialSlop": false,
+      "slopDistance": 0.34,
+      "heroMediaCoverage": 0,
+      "interactiveDomChanged": false,
+      "advisoryCount": 0
+    }
+  },
+  {
+    "runId": "yasf-dashboard__no-skill__codex",
+    "briefId": "yasf-dashboard",
+    "setupId": "no-skill",
+    "vendor": "codex",
+    "built": true,
+    "stats": {
+      "runId": "yasf-dashboard__no-skill__codex",
+      "vendor": "codex",
+      "ok": true,
+      "code": 0,
+      "durationSec": 214.2,
+      "bytes": 26954,
+      "tokens": null
+    },
+    "relSiteUrl": "runs/yasf-dashboard__no-skill__codex/site/index.html",
+    "relDesktopShot": "runs/yasf-dashboard__no-skill__codex/report/screenshots/desktop.png",
+    "relFullShot": "runs/yasf-dashboard__no-skill__codex/report/screenshots/desktop-full.png",
+    "relMobileShot": "runs/yasf-dashboard__no-skill__codex/report/screenshots/mobile.png",
+    "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__no-skill__codex\\report\\screenshots\\desktop.png",
+    "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__no-skill__codex\\report\\screenshots\\desktop-full.png",
+    "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__no-skill__codex\\report\\screenshots\\mobile.png",
+    "metrics": {
+      "gate1Passed": true,
+      "hardErrors": 0,
+      "warnings": 2,
+      "axeRules": 0,
+      "slopScore": 7,
+      "slopFlagged": [
+        "numbered_steps"
+      ],
+      "wave2EditorialSlop": false,
+      "slopDistance": 0.28,
+      "heroMediaCoverage": 0,
+      "interactiveDomChanged": false,
+      "advisoryCount": 1
+    }
+  },
+  {
+    "runId": "yasf-dashboard__google-design-md__codex",
+    "briefId": "yasf-dashboard",
+    "setupId": "google-design-md",
+    "vendor": "codex",
+    "built": true,
+    "stats": {
+      "runId": "yasf-dashboard__google-design-md__codex",
+      "vendor": "codex",
+      "ok": false,
+      "code": 1,
+      "durationSec": 253.3,
+      "bytes": 26088,
+      "tokens": null
+    },
+    "relSiteUrl": "runs/yasf-dashboard__google-design-md__codex/site/index.html",
+    "relDesktopShot": "runs/yasf-dashboard__google-design-md__codex/report/screenshots/desktop.png",
+    "relFullShot": "runs/yasf-dashboard__google-design-md__codex/report/screenshots/desktop-full.png",
+    "relMobileShot": "runs/yasf-dashboard__google-design-md__codex/report/screenshots/mobile.png",
+    "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__google-design-md__codex\\report\\screenshots\\desktop.png",
+    "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__google-design-md__codex\\report\\screenshots\\desktop-full.png",
+    "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__google-design-md__codex\\report\\screenshots\\mobile.png",
+    "metrics": {
+      "gate1Passed": true,
+      "hardErrors": 0,
+      "warnings": 2,
+      "axeRules": 0,
+      "slopScore": 7,
+      "slopFlagged": [
+        "faq"
+      ],
+      "wave2EditorialSlop": false,
+      "slopDistance": 0.28,
+      "heroMediaCoverage": 0,
+      "interactiveDomChanged": false,
+      "advisoryCount": 1
+    }
+  },
+  {
+    "runId": "yasf-dashboard__unslop-ui__codex",
+    "briefId": "yasf-dashboard",
+    "setupId": "unslop-ui",
+    "vendor": "codex",
+    "built": true,
+    "stats": {
+      "runId": "yasf-dashboard__unslop-ui__codex",
+      "vendor": "codex",
+      "ok": true,
+      "code": 0,
+      "durationSec": 246.4,
+      "bytes": 128204,
+      "tokens": null
+    },
+    "relSiteUrl": "runs/yasf-dashboard__unslop-ui__codex/site/index.html",
+    "relDesktopShot": "runs/yasf-dashboard__unslop-ui__codex/report/screenshots/desktop.png",
+    "relFullShot": "runs/yasf-dashboard__unslop-ui__codex/report/screenshots/desktop-full.png",
+    "relMobileShot": "runs/yasf-dashboard__unslop-ui__codex/report/screenshots/mobile.png",
+    "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__unslop-ui__codex\\report\\screenshots\\desktop.png",
+    "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__unslop-ui__codex\\report\\screenshots\\desktop-full.png",
+    "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__unslop-ui__codex\\report\\screenshots\\mobile.png",
+    "metrics": {
+      "gate1Passed": true,
+      "hardErrors": 0,
+      "warnings": 2,
+      "axeRules": 0,
+      "slopScore": 21,
+      "slopFlagged": [
+        "hero_font_mix",
+        "numbered_steps",
+        "faq"
+      ],
+      "wave2EditorialSlop": false,
+      "slopDistance": 0.32,
+      "heroMediaCoverage": 0,
+      "interactiveDomChanged": false,
+      "advisoryCount": 1
+    }
+  },
+  {
+    "runId": "yasf-dashboard__noslop-v22__codex",
+    "briefId": "yasf-dashboard",
+    "setupId": "noslop-v22",
+    "vendor": "codex",
+    "built": true,
+    "stats": {
+      "runId": "yasf-dashboard__noslop-v22__codex",
+      "vendor": "codex",
+      "ok": false,
+      "code": 1,
+      "durationSec": 258.3,
+      "bytes": 22418,
+      "tokens": null
+    },
+    "relSiteUrl": "runs/yasf-dashboard__noslop-v22__codex/site/index.html",
+    "relDesktopShot": "runs/yasf-dashboard__noslop-v22__codex/report/screenshots/desktop.png",
+    "relFullShot": "runs/yasf-dashboard__noslop-v22__codex/report/screenshots/desktop-full.png",
+    "relMobileShot": "runs/yasf-dashboard__noslop-v22__codex/report/screenshots/mobile.png",
+    "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__noslop-v22__codex\\report\\screenshots\\desktop.png",
+    "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__noslop-v22__codex\\report\\screenshots\\desktop-full.png",
+    "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__noslop-v22__codex\\report\\screenshots\\mobile.png",
+    "metrics": {
+      "gate1Passed": false,
+      "hardErrors": 4,
+      "warnings": 1,
+      "axeRules": 1,
+      "slopScore": 0,
+      "slopFlagged": [],
+      "wave2EditorialSlop": false,
+      "slopDistance": 0.28,
+      "heroMediaCoverage": 0,
+      "interactiveDomChanged": false,
+      "advisoryCount": 0
+    }
+  },
+  {
+    "runId": "kestrel-hvac__no-skill__codex",
+    "briefId": "kestrel-hvac",
+    "setupId": "no-skill",
+    "vendor": "codex",
+    "built": true,
+    "stats": {
+      "runId": "kestrel-hvac__no-skill__codex",
+      "vendor": "codex",
+      "ok": false,
+      "code": 1,
+      "durationSec": 243.1,
+      "bytes": 36699,
+      "tokens": null
+    },
+    "relSiteUrl": "runs/kestrel-hvac__no-skill__codex/site/index.html",
+    "relDesktopShot": "runs/kestrel-hvac__no-skill__codex/report/screenshots/desktop.png",
+    "relFullShot": "runs/kestrel-hvac__no-skill__codex/report/screenshots/desktop-full.png",
+    "relMobileShot": "runs/kestrel-hvac__no-skill__codex/report/screenshots/mobile.png",
+    "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__no-skill__codex\\report\\screenshots\\desktop.png",
+    "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__no-skill__codex\\report\\screenshots\\desktop-full.png",
+    "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__no-skill__codex\\report\\screenshots\\mobile.png",
+    "metrics": {
+      "gate1Passed": false,
+      "hardErrors": 1,
+      "warnings": 1,
+      "axeRules": 0,
+      "slopScore": 7,
+      "slopFlagged": [
+        "hero_font_mix"
+      ],
+      "wave2EditorialSlop": false,
+      "slopDistance": 0.11,
+      "heroMediaCoverage": 0,
+      "interactiveDomChanged": false,
+      "advisoryCount": 0
+    }
+  },
+  {
+    "runId": "kestrel-hvac__google-design-md__codex",
+    "briefId": "kestrel-hvac",
+    "setupId": "google-design-md",
+    "vendor": "codex",
+    "built": false,
+    "stats": {
+      "runId": "kestrel-hvac__google-design-md__codex",
+      "vendor": "codex",
+      "ok": false,
+      "code": 1,
+      "durationSec": 273.1,
+      "bytes": 0,
+      "tokens": null
+    }
+  },
+  {
+    "runId": "kestrel-hvac__unslop-ui__codex",
+    "briefId": "kestrel-hvac",
+    "setupId": "unslop-ui",
+    "vendor": "codex",
+    "built": true,
+    "stats": {
+      "runId": "kestrel-hvac__unslop-ui__codex",
+      "vendor": "codex",
+      "ok": false,
+      "code": 1,
+      "durationSec": 232.1,
+      "bytes": 232758,
+      "tokens": null
+    },
+    "relSiteUrl": "runs/kestrel-hvac__unslop-ui__codex/site/index.html",
+    "relDesktopShot": "runs/kestrel-hvac__unslop-ui__codex/report/screenshots/desktop.png",
+    "relFullShot": "runs/kestrel-hvac__unslop-ui__codex/report/screenshots/desktop-full.png",
+    "relMobileShot": "runs/kestrel-hvac__unslop-ui__codex/report/screenshots/mobile.png",
+    "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__unslop-ui__codex\\report\\screenshots\\desktop.png",
+    "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__unslop-ui__codex\\report\\screenshots\\desktop-full.png",
+    "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__unslop-ui__codex\\report\\screenshots\\mobile.png",
+    "metrics": {
+      "gate1Passed": false,
+      "hardErrors": 2,
+      "warnings": 1,
+      "axeRules": 0,
+      "slopScore": 14,
+      "slopFlagged": [
+        "hero_font_mix",
+        "faq"
+      ],
+      "wave2EditorialSlop": false,
+      "slopDistance": 0.1,
+      "heroMediaCoverage": 0,
+      "interactiveDomChanged": false,
+      "advisoryCount": 1
+    }
+  },
+  {
+    "runId": "kestrel-hvac__noslop-v22__codex",
+    "briefId": "kestrel-hvac",
+    "setupId": "noslop-v22",
+    "vendor": "codex",
+    "built": true,
+    "stats": {
+      "runId": "kestrel-hvac__noslop-v22__codex",
+      "vendor": "codex",
+      "ok": false,
+      "code": 1,
+      "durationSec": 245,
+      "bytes": 22942,
+      "tokens": null
+    },
+    "relSiteUrl": "runs/kestrel-hvac__noslop-v22__codex/site/index.html",
+    "relDesktopShot": "runs/kestrel-hvac__noslop-v22__codex/report/screenshots/desktop.png",
+    "relFullShot": "runs/kestrel-hvac__noslop-v22__codex/report/screenshots/desktop-full.png",
+    "relMobileShot": "runs/kestrel-hvac__noslop-v22__codex/report/screenshots/mobile.png",
+    "absDesktopShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__noslop-v22__codex\\report\\screenshots\\desktop.png",
+    "absFullShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__noslop-v22__codex\\report\\screenshots\\desktop-full.png",
+    "absMobileShot": "D:\\Projects\\noslop\\showcases\\bench\\runs\\kestrel-hvac__noslop-v22__codex\\report\\screenshots\\mobile.png",
+    "metrics": {
+      "gate1Passed": true,
+      "hardErrors": 0,
+      "warnings": 1,
+      "axeRules": 0,
+      "slopScore": 7,
+      "slopFlagged": [
+        "hero_font_mix"
+      ],
+      "wave2EditorialSlop": false,
+      "slopDistance": 0.3,
+      "heroMediaCoverage": 0.35,
+      "interactiveDomChanged": false,
+      "advisoryCount": 0
+    }
+  }
+]

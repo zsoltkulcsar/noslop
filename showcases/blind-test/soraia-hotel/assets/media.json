@@ -1,0 +1,124 @@
+[
+  {
+    "id": "ov-971b65ca-063",
+    "role": "atmospheric",
+    "query": "douro",
+    "provider": "openverse",
+    "localPath": "douro-5.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/204694491",
+    "author": "Kent Wang",
+    "license": "CC BY 4.0",
+    "width": 3676,
+    "height": 2757
+  },
+  {
+    "sourceUrl": "https://unsplash.com/photos/a-large-body-of-water-surrounded-by-a-lush-green-hillside-53kK4Wmr4Cs",
+    "author": "@rachsamphotos",
+    "query": "douro-valley",
+    "provider": "unsplash",
+    "license": "Unsplash License",
+    "role": "atmospheric",
+    "localPath": "quinta.jpg",
+    "downloadUrl": "https://images.unsplash.com/photo-1638664370752-8188076afbab?fm=jpg&fit=max&w=2560&q=86"
+  },
+  {
+    "sourceUrl": "https://unsplash.com/photos/green-grass-field-near-body-of-water-during-daytime-VA0_KpCUnTk",
+    "author": "@hed",
+    "query": "douro-valley",
+    "provider": "unsplash",
+    "license": "Unsplash License",
+    "role": "atmospheric",
+    "localPath": "river.jpg",
+    "downloadUrl": "https://images.unsplash.com/photo-1590321154317-fff4917b22d3?fm=jpg&fit=max&w=2240&q=86"
+  },
+  {
+    "sourceUrl": "https://unsplash.com/photos/green-leaf-trees-at-daytime-bRw46I773E4",
+    "author": "@timmossholder",
+    "query": "vineyard-sunset",
+    "provider": "unsplash",
+    "license": "Unsplash License",
+    "role": "atmospheric",
+    "localPath": "dusk.jpg",
+    "downloadUrl": "https://images.unsplash.com/photo-1558138818-34316d616e44?fm=jpg&fit=max&w=2200&q=86"
+  },
+  {
+    "sourceUrl": "https://unsplash.com/photos/canopy-bed-and-bathtub-in-stone-bedroom-VkXev-yklxk",
+    "author": "@frontrowsociety_net",
+    "query": "rustic-hotel",
+    "provider": "unsplash",
+    "license": "Unsplash License",
+    "role": "atmospheric",
+    "localPath": "schist.jpg",
+    "downloadUrl": "https://images.unsplash.com/photo-1798617634366-87f6ee95f96d?fm=jpg&fit=max&w=1550&q=86"
+  },
+  {
+    "sourceUrl": "https://unsplash.com/photos/four-poster-bed-with-bedside-table-and-lamp-o0qFtQ2MYF0",
+    "author": "@tessvisual",
+    "query": "mediterranean-bedroom",
+    "provider": "unsplash",
+    "license": "Unsplash License",
+    "role": "atmospheric",
+    "localPath": "arch.jpg",
+    "downloadUrl": "https://images.unsplash.com/photo-1767741737493-9a82868c198d?fm=jpg&fit=max&w=1280&q=86"
+  },
+  {
+    "sourceUrl": "https://unsplash.com/photos/spacious-bedroom-with-large-bed-and-cozy-seating-area-UrvtBb0-YEw",
+    "author": "@claybanks",
+    "query": "rustic-bedroom",
+    "provider": "unsplash",
+    "license": "Unsplash License",
+    "role": "atmospheric",
+    "localPath": "terrace.jpg",
+    "downloadUrl": "https://images.unsplash.com/photo-1770941633927-b7a15557e0e1?fm=jpg&fit=max&w=1500&q=86"
+  },
+  {
+    "sourceUrl": "https://unsplash.com/photos/chef-garnishing-a-small-dish-with-fresh-greens-Bq44jpoeFf4",
+    "author": "@tigredemar",
+    "query": "fine-dining",
+    "provider": "unsplash",
+    "license": "Unsplash License",
+    "role": "atmospheric",
+    "localPath": "kitchen.jpg",
+    "downloadUrl": "https://images.unsplash.com/photo-1775497950071-965cf9e20b2f?fm=jpg&fit=max&w=1200&q=86"
+  },
+  {
+    "sourceUrl": "https://unsplash.com/photos/a-person-pouring-a-glass-of-wine-into-a-wine-glass-5snn6txRME0",
+    "author": "@sandertraa",
+    "query": "wine-dinner",
+    "provider": "unsplash",
+    "license": "Unsplash License",
+    "role": "atmospheric",
+    "localPath": "pour.jpg",
+    "downloadUrl": "https://images.unsplash.com/photo-1707313835513-6f44e631ffc0?fm=jpg&fit=max&w=750&q=86"
+  },
+  {
+    "sourceUrl": "https://unsplash.com/photos/black-round-fruit-on-brown-wooden-stick-lzM3pbQim70",
+    "author": "@kaicaironejpg",
+    "query": "grape-harvest",
+    "provider": "unsplash",
+    "license": "Unsplash License",
+    "role": "atmospheric",
+    "localPath": "harvest.jpg",
+    "downloadUrl": "https://images.unsplash.com/photo-1602170284347-f9c28856f149?fm=jpg&fit=max&w=1500&q=86"
+  },
+  {
+    "sourceUrl": "https://unsplash.com/photos/a-view-of-a-lake-surrounded-by-mountains-0kepnMD9_zo",
+    "author": "@withjuliana_",
+    "query": "douro-vineyard",
+    "provider": "unsplash",
+    "license": "Unsplash License",
+    "role": "atmospheric",
+    "localPath": "winter.jpg",
+    "downloadUrl": "https://images.unsplash.com/photo-1693825207937-b1fa40db8279?fm=jpg&fit=max&w=1200&q=86"
+  },
+  {
+    "sourceUrl": "https://unsplash.com/photos/green-and-brown-plants-on-brown-rocky-mountain-during-daytime-2502K1m5dnM",
+    "author": "@veronikamartinelli",
+    "query": "douro-valley",
+    "provider": "unsplash",
+    "license": "Unsplash License",
+    "role": "atmospheric",
+    "localPath": "spring.jpg",
+    "downloadUrl": "https://images.unsplash.com/photo-1604850849447-6435708cb130?fm=jpg&fit=max&w=1300&q=86"
+  }
+]

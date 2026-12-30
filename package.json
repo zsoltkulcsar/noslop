@@ -1,0 +1,51 @@
+{
+  "name": "noslop",
+  "version": "3.0.0",
+  "description": "Open-source AI Design Director skillset, Design Genome sampler, Design Slop Cop 14-signal + axe-core Playwright verifier, and blinded cross-vendor visual judge.",
+  "type": "module",
+  "bin": {
+    "noslop": "./dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "ai-skills",
+    "design-system",
+    "anti-slop",
+    "frontend-audit",
+    "playwright",
+    "claude-code",
+    "cursor",
+    "codex",
+    "ui-ux"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "commander": "^13.1.0",
+    "playwright": "^1.52.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

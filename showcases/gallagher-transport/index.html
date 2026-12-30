@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallagher Transport International · U.S. Customs Brokerage &amp; Global Freight</title>
+<meta name="description" content="Licensed U.S. customs brokers and international freight forwarders since 1990. Clear U.S. Customs and ship ocean, air, and ground freight with a dedicated broker across six U.S. offices.">
+<link rel="stylesheet" href="assets/fonts/sans-fonts.css">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{
+  --bg:#ffffff;
+  --surface:#f4f7fa;
+  --surface-tint:#eaf1f7;
+  --navy:#0a2239;
+  --navy-deep:#061626;
+  --ink:#0b1320;
+  --ink-body:#1e2d3d;
+  --ink-muted:#47586b;
+  --line:#d5dfe9;
+  --emerald:#006838;
+  --emerald-hover:#00522c;
+  --emerald-soft:#e6f4ec;
+  --blue:#005587;
+  --display:"Instrument Sans",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+  --ease:cubic-bezier(0.16, 1, 0.3, 1);
+  --wrap:min(1240px,92%);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:400 16px/1.62 var(--body);font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;letter-spacing:-0.025em;color:var(--navy)}
+p{text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--emerald);outline-offset:3px}
+.skip-link{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip-link:focus{
+  position:fixed;top:12px;left:12px;width:auto;height:auto;clip-path:none;
+  padding:12px 18px;background:var(--emerald);color:#fff;z-index:100;
+  border-radius:6px;text-decoration:none;font-weight:600;
+}
+.wrap{width:var(--wrap);margin-inline:auto}
+
+/* Sticky Pure-White Header */
+.topbar{
+  position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.97);
+  border-bottom:1px solid var(--line);
+}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-height:44px;flex-shrink:0}
+.brand-mark{width:34px;height:34px;color:var(--emerald);flex-shrink:0}
+.brand-title{display:flex;flex-direction:column;line-height:1.1}
+.brand-title strong{font:700 16px/1.1 var(--display);letter-spacing:-0.01em;color:var(--navy)}
+.brand-title span{font:600 11px/1.2 var(--body);letter-spacing:0.11em;text-transform:uppercase;color:var(--emerald);margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{
+  text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-body);
+  min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;
+  transition:color 160ms var(--ease),border-color 160ms var(--ease);
+}
+.nav-links a:hover{color:var(--emerald);border-bottom-color:var(--emerald)}
+.nav-right{display:flex;align-items:center;gap:16px}
+.phone-link{
+  font:600 15px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--navy);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;
+}
+.phone-link:hover{color:var(--emerald)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 22px;border-radius:6px;font:600 15px/1 var(--display);
+  text-decoration:none;cursor:pointer;border:1.5px solid transparent;white-space:nowrap;
+  transition:background 160ms var(--ease),border-color 160ms var(--ease),color 160ms var(--ease),transform 140ms var(--ease);
+}
+.btn:active{transform:scale(0.97)}
+.btn-primary{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.btn-primary:hover{background:var(--emerald-hover);border-color:var(--emerald-hover)}
+.btn-outline{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn-outline:hover{background:var(--navy);color:#fff}
+.btn-white{background:#fff;color:var(--navy);border-color:#fff}
+.btn-white:hover{background:var(--surface)}
+.menu-btn{
+  display:none;min-height:44px;min-width:44px;padding:0 14px;border:1.5px solid var(--navy);
+  border-radius:6px;background:#fff;color:var(--navy);font-weight:600;cursor:pointer;
+}
+
+/* STEP 1: Instant Clarity Hero (Bright Pure White + Un-Scrimmed Crisp Port Photography) */
+.hero{padding:clamp(40px,5.5vw,76px) 0 0;background:var(--bg)}
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,0.96fr);
+  gap:clamp(32px,4.5vw,60px);align-items:center;
+}
+.hero-copy h1{
+  font-size:clamp(2.35rem,4.3vw,3.75rem);font-weight:700;line-height:1.08;letter-spacing:-0.018em;
+}
+.hero-copy p{
+  margin-top:18px;font-size:18px;line-height:1.6;color:var(--ink-body);max-width:50ch;
+}
+.hero-actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.hero-reassure{
+  margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:10px 24px;font-size:14.5px;font-weight:500;color:var(--ink-body);
+}
+.hero-reassure span{display:inline-flex;align-items:center;gap:8px}
+.check-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald);flex-shrink:0}
+.hero-photo{
+  border-radius:4px;overflow:hidden;
+  aspect-ratio:4 / 3;background:var(--surface);
+}
+.hero-photo img{
+  width:100%;height:100%;object-fit:cover;object-position:66% 48%;
+  transition:transform 480ms var(--ease);
+}
+.hero-photo:hover img{transform:scale(1.03)}
+
+/* Clean Trust & Accreditation Strip */
+.cred-bar{margin-top:clamp(40px,5vw,64px);background:var(--navy);color:#fff}
+.cred-row{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:14px 28px;padding:18px 0;
+}
+.cred-list{
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;list-style:none;padding:0;
+  font:600 13px/1.2 var(--display);letter-spacing:0.07em;text-transform:uppercase;
+}
+.cred-list li{display:inline-flex;align-items:center;gap:8px}
+.cred-icon{width:18px;height:18px;color:#7ee2b0;flex-shrink:0}
+.cred-note{font-size:14.5px;color:#d6e5f3}
+
+/* Shared Section Rhythm */
+.band{padding:clamp(64px,7vw,96px) 0}
+.band-surface{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band-navy{background:var(--navy);color:#fff}
+.section-intro{max-width:680px}
+.section-intro h2{font-size:clamp(1.85rem,3vw,2.55rem);font-weight:700;line-height:1.14}
+.section-intro p{margin-top:12px;font-size:17px;line-height:1.6;color:var(--ink-body)}
+.band-navy .section-intro h2{color:#fff}
+.band-navy .section-intro p{color:#d6e5f3}
+
+/* STEP 2: What We Handle — Plain-English Services FIRST (Bright 3-Up Visual Band) */
+.services-grid{
+  margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;
+}
+.service-col{display:flex;flex-direction:column;gap:16px}
+.service-photo{
+  border-radius:8px;overflow:hidden;border:1px solid var(--line);
+  aspect-ratio:16 / 10;background:var(--surface);
+}
+.service-photo img{width:100%;height:100%;object-fit:cover;transition:transform 480ms var(--ease)}
+.service-col:hover .service-photo img{transform:scale(1.03)}
+.service-col h3{font-size:21px;font-weight:700;line-height:1.25}
+.service-col p{font-size:16px;line-height:1.6;color:var(--ink-body)}
+.service-bullets{
+  list-style:none;padding:14px 0 0;margin-top:auto;border-top:1px solid var(--line);
+  display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:500;color:var(--ink);
+}
+.service-bullets li{padding-left:16px;position:relative}
+.service-bullets li::before{
+  content:"";position:absolute;left:0;top:0.58em;width:6px;height:6px;
+  border-radius:50%;background:var(--emerald);
+}
+
+/* STEP 3: Visual Connected 4-Stop Horizontal Freight Route Timeline */
+.route-board{
+  margin-top:40px;position:relative;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;
+}
+.route-board::before{
+  content:"";position:absolute;top:21px;left:22px;right:22px;height:2px;
+  background:linear-gradient(90deg,var(--emerald) 0%,var(--navy) 100%);z-index:0;
+}
+.route-stop{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px}
+.route-node{
+  display:inline-flex;align-items:center;gap:10px;align-self:flex-start;
+  background:var(--surface);padding-right:12px;
+}
+.route-dot{
+  width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid var(--navy);
+  color:var(--navy);font:700 14px/1 var(--display);display:inline-flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.route-stop:first-child .route-dot,.route-stop:last-child .route-dot{
+  background:var(--emerald);border-color:var(--emerald);color:#fff;
+}
+.route-tag{
+  font:700 12px/1 var(--display);text-transform:uppercase;letter-spacing:0.07em;color:var(--emerald);
+}
+.route-stop h3{font-size:19px;font-weight:700;line-height:1.25;margin-top:2px}
+.route-stop p{font-size:15.5px;line-height:1.58;color:var(--ink-body)}
+
+/* STEP 4: Interactive Plain-English Helper ("What Does My Shipment Need?") */
+.checker-shell{
+  margin-top:36px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  overflow:hidden;
+}
+.checker-questions{
+  background:var(--surface);border-bottom:1px solid var(--line);
+  padding:26px 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;
+}
+.q-block legend{
+  font:700 14px/1.3 var(--display);color:var(--navy);margin-bottom:12px;padding:0;
+}
+.q-block{border:0;padding:0;margin:0}
+.q-options{display:flex;flex-wrap:wrap;gap:8px}
+.q-btn{
+  min-height:44px;padding:8px 14px;border-radius:6px;border:1.5px solid #c2cfdc;
+  background:#fff;color:var(--ink);font-size:14.5px;font-weight:600;cursor:pointer;
+  transition:background 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease),transform 130ms var(--ease);
+}
+.q-btn:hover{border-color:var(--navy)}
+.q-btn:active{transform:scale(0.97)}
+.q-btn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+.checker-answer{padding:28px}
+.answer-top{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;
+  padding-bottom:18px;border-bottom:2px solid var(--navy);
+}
+.answer-top h3{font-size:21px;font-weight:700}
+.answer-badge{
+  font:700 13px/1 var(--display);color:var(--emerald);background:var(--emerald-soft);
+  padding:7px 12px;border-radius:4px;
+}
+.answer-rows{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px;
+}
+.answer-item h4{font:700 16.5px/1.3 var(--display);color:var(--navy);margin-bottom:6px}
+.answer-item p{font-size:15px;line-height:1.6;color:var(--ink-body)}
+.answer-cta{
+  margin-top:24px;padding-top:20px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+}
+.answer-cta p{font-size:15px;color:var(--ink-body);max-width:56ch}
+
+/* STEP 5: Asymmetric 60/40 Featured Client Proof Spread */
+.proof-asymmetric{
+  margin-top:36px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr);gap:36px 48px;
+  padding-top:36px;border-top:1px solid rgba(255,255,255,0.18);align-items:start;
+}
+.proof-featured{
+  padding-right:12px;display:flex;flex-direction:column;gap:18px;
+}
+.proof-featured blockquote{
+  font:500 clamp(1.35rem,2.2vw,1.85rem)/1.42 var(--display);color:#fff;letter-spacing:-0.015em;
+}
+.proof-featured figcaption{font-size:16px;font-weight:600;color:#7ee2b0}
+.proof-stack{
+  display:flex;flex-direction:column;gap:24px;padding-left:32px;
+  border-left:1px solid rgba(255,255,255,0.18);
+}
+.proof-small blockquote{font:500 17px/1.52 var(--display);color:#eef5fb}
+.proof-small figcaption{margin-top:8px;font-size:14.5px;font-weight:600;color:#7ee2b0}
+
+/* STEP 6: Frictionless Action — Quote Request Form + Direct Six U.S. Offices */
+.action-grid{
+  margin-top:36px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr);
+  gap:40px;align-items:start;
+}
+.quote-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:clamp(24px,3vw,36px);
+}
+.quote-card h3{font-size:24px;font-weight:700}
+.quote-sub{margin-top:8px;font-size:15.5px;color:var(--ink-body);margin-bottom:22px}
+.quote-sub a{font-weight:600;color:var(--emerald);text-decoration:underline;text-underline-offset:3px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:14px;font-weight:600;color:var(--navy)}
+.field input,.field select,.field textarea{
+  width:100%;min-height:46px;padding:10px 12px;border-radius:6px;
+  border:1.5px solid #b8c7d6;background:#fff;color:var(--ink);font-size:15px;
+}
+.field textarea{min-height:110px;resize:vertical;line-height:1.55}
+.form-actions{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
+.draft-box{
+  margin-top:20px;padding:18px;border-radius:8px;background:var(--navy);color:#fff;font-size:14.5px;
+}
+.draft-box pre{
+  margin:12px 0;padding:12px;border-radius:6px;background:var(--navy-deep);
+  color:#e4eef7;font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.draft-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+.offices-panel h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.offices-panel > p{font-size:15.5px;color:var(--ink-body);margin-bottom:18px}
+.office-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.office-row{
+  padding:14px 0;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;
+}
+.office-info strong{display:block;font:700 16px/1.25 var(--display);color:var(--navy)}
+.office-info span{display:block;font-size:14.5px;color:var(--ink-body);margin-top:2px}
+.office-phone{
+  font:600 15.5px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--emerald);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;
+}
+.office-phone:hover{text-decoration:underline}
+
+/* Footer */
+.site-footer{background:var(--navy-deep);color:#d2e1ee;padding:44px 0 34px;font-size:14.5px}
+.footer-grid{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,0.8fr) minmax(0,0.8fr);
+  gap:28px 40px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,0.14);
+}
+.footer-col h4{font:700 13px/1.2 var(--display);text-transform:uppercase;letter-spacing:0.08em;color:#fff;margin-bottom:12px}
+.footer-col p{line-height:1.6;max-width:44ch}
+.footer-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.footer-links a,.footer-btn{
+  color:#d2e1ee;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;
+  background:none;border:0;padding:0;cursor:pointer;font-size:14.5px;
+}
+.footer-links a:hover,.footer-btn:hover{color:#fff;text-decoration:underline}
+.footer-bottom{
+  padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;
+}
+
+dialog{width:min(480px,92%);padding:0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(10,34,57,0.68)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--navy);color:#fff}
+.dlg-head h2{font-size:18px;color:#fff}
+.dlg-close{min-width:44px;min-height:44px;padding:0 12px;border:1px solid rgba(255,255,255,0.4);border-radius:6px;background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.dlg-body{padding:20px;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.dlg-nav a{
+  display:flex;align-items:center;min-height:46px;text-decoration:none;font-weight:600;
+  color:var(--navy);border-bottom:1px solid var(--line);
+}
+
+@supports (animation-timeline: view()){
+  @keyframes lift-in{from{transform:translateY(12px)}to{transform:translateY(0)}}
+  .reveal-band{opacity:1;animation:lift-in linear both;animation-timeline:view();animation-range:entry 0% entry 22%}
+}
+
+@media (max-width: 1020px){
+  .hero-grid,.services-grid,.route-board,.checker-questions,.answer-rows,.proof-asymmetric,.action-grid,.footer-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .route-board::before{display:none}
+  .proof-stack{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,0.18);padding-top:24px}
+}
+@media (max-width: 820px){
+  .nav-links,.phone-link,.nav-right .btn{display:none}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+  .hero{padding-top:20px}
+  .hero-copy h1{font-size:clamp(1.85rem,7.8vw,2.35rem)}
+  .hero-copy p{font-size:15.5px;margin-top:12px}
+  .hero-actions{margin-top:18px;gap:10px}
+  .hero-actions .btn{width:100%;min-height:44px}
+  .hero-reassure{margin-top:14px;padding-top:12px;flex-direction:column;gap:6px;font-size:14px}
+  .hero-photo{aspect-ratio:16 / 9}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .btn:active,.q-btn:active{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top" aria-label="Gallagher Transport International home">
+      <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="32" height="32" rx="6" fill="currentColor"/>
+        <path d="M23.5 13.5A7.2 7.2 0 1 0 24.8 20H18v-2.6h9" stroke="#fff" stroke-width="2.4" stroke-linecap="square"/>
+      </svg>
+      <span class="brand-title">
+        <strong>Gallagher Transport</strong>
+        <span>Customs &amp; Logistics</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#services">What We Handle</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#shipment-check">Shipment Check</a>
+      <a href="#contact">Quote &amp; Offices</a>
+    </nav>
+
+    <div class="nav-right">
+      <a class="phone-link" href="tel:303-365-1000">303-365-1000</a>
+      <a class="btn btn-primary" href="#contact">Get a Quote</a>
+      <button class="menu-btn" id="openMenu" type="button" aria-haspopup="dialog" aria-controls="mobileMenu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- STEP 1: Instant Clarity -->
+  <section class="hero" id="top" data-hero>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>We clear U.S. Customs and move your freight without port delays.</h1>
+        <p>Gallagher Transport International is a licensed U.S. customs broker and international freight forwarder founded in 1990. One dedicated broker handles your paperwork and transport from origin to your door, never a call queue.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact" data-primary-cta>Get a Freight or Customs Quote</a>
+          <a class="btn btn-outline" href="tel:303-365-1000">Call a Broker: 303-365-1000</a>
+        </div>
+        <div class="hero-reassure">
+          <span><i class="check-dot" aria-hidden="true"></i>Clears every U.S. port of entry</span>
+          <span><i class="check-dot" aria-hidden="true"></i>6 regional U.S. offices</span>
+          <span><i class="check-dot" aria-hidden="true"></i>Ocean, air, truck &amp; rail</span>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <img src="assets/hero-port.jpg" alt="Container ships docked beneath maritime terminal cranes at a U.S. port" width="2200" height="1467">
+      </div>
+    </div>
+
+    <div class="cred-bar">
+      <div class="wrap cred-row">
+        <ul class="cred-list" aria-label="Trade accreditations">
+          <li><svg class="cred-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 17 5v5c0 4.2-2.9 7.1-7 8-4.1-.9-7-3.8-7-8V5l7-3Z" stroke="currentColor" stroke-width="1.6"/><path d="m7 10 2 2 4-4" stroke="currentColor" stroke-width="1.6"/></svg>C-TPAT</li>
+          <li><svg class="cred-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 7.5h7M6.5 10.5h7M6.5 13.5h4.5" stroke="currentColor" stroke-width="1.6"/></svg>NCBFAA</li>
+          <li><svg class="cred-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h14M10 2.8c2.2 2 2.2 12.4 0 14.4M10 2.8c-2.2 2-2.2 12.4 0 14.4" stroke="currentColor" stroke-width="1.4"/></svg>IAM</li>
+          <li><svg class="cred-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 13 10 4l7 9H3Z" stroke="currentColor" stroke-width="1.6"/><path d="M3 16h14" stroke="currentColor" stroke-width="1.6"/></svg>Global Freight Alliance</li>
+        </ul>
+        <span class="cred-note">Licensed U.S. Customs Brokerage · Serving importers &amp; exporters since 1990</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: What We Handle (Plain English FIRST — Zero Unexplained Jargon) -->
+  <section class="band reveal-band" id="services" aria-labelledby="servicesTitle">
+    <div class="wrap">
+      <div class="section-intro">
+        <h2 id="servicesTitle">Three core things we handle for your business.</h2>
+        <p>Whether you need customs clearance alone or full door-to-door international shipping, one broker coordinates every document and carrier.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-col">
+          <div class="service-photo">
+            <img src="assets/intermodal.jpg" alt="Shipping containers moving through an intermodal U.S. port terminal" width="1800" height="1200">
+          </div>
+          <h3>Clearing U.S. Customs</h3>
+          <p>We prepare your entry documents, verify tariff codes, and manage federal agency approvals so your shipment releases quickly at any U.S. port.</p>
+          <ul class="service-bullets">
+            <li>Electronic release at all U.S. ports of entry</li>
+            <li>Food, medical &amp; perishable approvals (FDA &amp; USDA)</li>
+            <li>Vehicle, machinery &amp; safety clearances (EPA &amp; DOT)</li>
+          </ul>
+        </article>
+
+        <article class="service-col">
+          <div class="service-photo">
+            <img src="assets/air-cargo.jpg" alt="Cargo aircraft on an airport tarmac ready for international freight" width="1800" height="1200">
+          </div>
+          <h3>Shipping Ocean, Air &amp; Ground Freight</h3>
+          <p>We book and track international ocean containers, time-sensitive air cargo, and domestic truck or rail delivery for both imports and exports.</p>
+          <ul class="service-bullets">
+            <li>Full ocean containers and shared container loads</li>
+            <li>Expedited international air cargo routing</li>
+            <li>Inland trucking and intermodal rail to your door</li>
+          </ul>
+        </article>
+
+        <article class="service-col">
+          <div class="service-photo">
+            <img src="assets/vessel-ocean.jpg" alt="Ocean cargo ship approaching port gantry cranes" width="1800" height="1200">
+          </div>
+          <h3>Protecting Your Cargo &amp; Duty Costs</h3>
+          <p>Avoid preventable fines and overpaid duties with required pre-sailing ocean filings, customs bonds, transit insurance, and export duty refunds.</p>
+          <ul class="service-bullets">
+            <li>Pre-sailing ocean security filings (ISF) &amp; customs bonds</li>
+            <li>Cargo insurance against physical loss or damage</li>
+            <li>Up to 99% duty drawback refunds on eligible exports</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: Visual Connected 4-Stop Horizontal Freight Route Timeline -->
+  <section class="band band-surface reveal-band" id="how-it-works" aria-labelledby="howTitle">
+    <div class="wrap">
+      <div class="section-intro">
+        <h2 id="howTitle">How your shipment moves from origin to your door.</h2>
+        <p>Every stage is tracked by one licensed Gallagher broker so paperwork is cleared before your vessel or flight arrives.</p>
+      </div>
+
+      <div class="route-board" aria-label="Four-stage international shipping and customs clearance route">
+        <div class="route-stop">
+          <div class="route-node"><span class="route-dot">A</span><span class="route-tag">Origin</span></div>
+          <h3>Documents checked early</h3>
+          <p>We review your commercial invoice, packing list, tariff codes, and Incoterms before cargo departs.</p>
+        </div>
+
+        <div class="route-stop">
+          <div class="route-node"><span class="route-dot">B</span><span class="route-tag">In Transit</span></div>
+          <h3>Ocean ISF &amp; bond filed</h3>
+          <p>Pre-sailing security filings and single or continuous customs bonds are submitted ahead of arrival.</p>
+        </div>
+
+        <div class="route-stop">
+          <div class="route-node"><span class="route-dot">C</span><span class="route-tag">U.S. Port</span></div>
+          <h3>Customs &amp; agency release</h3>
+          <p>Your broker double-checks the entry and coordinates CBP, FDA, EPA, or DOT release at any U.S. port.</p>
+        </div>
+
+        <div class="route-stop">
+          <div class="route-node"><span class="route-dot">D</span><span class="route-tag">Your Door</span></div>
+          <h3>Inland truck or rail delivery</h3>
+          <p>Once released, we schedule inland delivery straight to your warehouse and stay on call until drop-off.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4: Plain-English Interactive Self-Check ("What Does My Shipment Need?") -->
+  <section class="band reveal-band" id="shipment-check" aria-labelledby="checkTitle">
+    <div class="wrap">
+      <div class="section-intro">
+        <h2 id="checkTitle">Not sure what your shipment needs? Check before you book.</h2>
+        <p>Answer three plain-English questions below to see the exact paperwork and brokerage steps Gallagher will handle for you.</p>
+      </div>
+
+      <div class="checker-shell">
+        <div class="checker-questions">
+          <fieldset class="q-block">
+            <legend>How is your shipment moving?</legend>
+            <div class="q-options">
+              <button type="button" class="q-btn" data-filter="mode" data-val="ocean" aria-pressed="true">Importing by Sea</button>
+              <button type="button" class="q-btn" data-filter="mode" data-val="air" aria-pressed="false">Importing by Air</button>
+              <button type="button" class="q-btn" data-filter="mode" data-val="export" aria-pressed="false">Exporting Abroad</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="q-block">
+            <legend>What kind of goods are you shipping?</legend>
+            <div class="q-options">
+              <button type="button" class="q-btn" data-filter="commodity" data-val="general" aria-pressed="true">Standard Goods</button>
+              <button type="button" class="q-btn" data-filter="commodity" data-val="fda" aria-pressed="false">Food or Medical</button>
+              <button type="button" class="q-btn" data-filter="commodity" data-val="epadot" aria-pressed="false">Vehicles / Equipment</button>
+              <button type="button" class="q-btn" data-filter="commodity" data-val="apparel" aria-pressed="false">Clothing / Apparel</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="q-block">
+            <legend>Is the commercial value over $2,500?</legend>
+            <div class="q-options">
+              <button type="button" class="q-btn" data-filter="value" data-val="over2500" aria-pressed="true">Yes, over $2,500</button>
+              <button type="button" class="q-btn" data-filter="value" data-val="under2500" aria-pressed="false">No, under $2,500</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="checker-answer" aria-live="polite">
+          <div class="answer-top">
+            <h3 id="answerTitle">Ocean Import · Standard Goods (Over $2,500)</h3>
+            <span class="answer-badge" id="answerBadge">Pre-sailing filing + Customs bond needed</span>
+          </div>
+          <div class="answer-rows" id="answerRows"></div>
+          <div class="answer-cta">
+            <p>Want our team to confirm exact duties and handle these filings? Copy this profile straight into the quote form below.</p>
+            <button type="button" class="btn btn-primary" id="useSummaryBtn">Send This Profile for a Quote</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5: Human Accountability & Real Client Proof -->
+  <section class="band band-navy reveal-band" id="clients" aria-labelledby="clientsTitle">
+    <div class="wrap">
+      <div class="section-intro">
+        <h2 id="clientsTitle">One dedicated broker who knows your shipments, not a call queue.</h2>
+        <p>Some clients have worked with Gallagher Transport for more than 20 years because we communicate before issues happen and stand behind every entry we file.</p>
+      </div>
+
+      <div class="proof-asymmetric">
+        <figure class="proof-featured">
+          <blockquote>“All shipments Gallagher Transport has handled have been positive experiences. Even the difficult shipments.”</blockquote>
+          <figcaption>Franco Y. · The Pasha Group</figcaption>
+        </figure>
+        <div class="proof-stack">
+          <figure class="proof-small">
+            <blockquote>“All my experiences are great! Always get the information and help I need. Thank you.”</blockquote>
+            <figcaption>Gwen M. · Dynic USA</figcaption>
+          </figure>
+          <figure class="proof-small">
+            <blockquote>“Always top notch service.”</blockquote>
+            <figcaption>Dan K. · New World</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6: Frictionless Action — Quote Form Left + Direct 6 U.S. Offices Right -->
+  <section class="band reveal-band" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="section-intro">
+        <h2 id="contactTitle">Get a quote or speak directly with your nearest office.</h2>
+        <p>Tell us what you are moving and where it needs to go, or call any of our six U.S. offices directly.</p>
+      </div>
+
+      <div class="action-grid">
+        <div class="quote-card">
+          <h3>Request a Freight or Customs Quote</h3>
+          <p class="quote-sub">Prepares a ready-to-send email brief for <a href="mailto:info@gallaghertransport.com">info@gallaghertransport.com</a>, or call Denver HQ at <a href="tel:303-365-1000">303-365-1000</a> for urgent shipments.</p>
+          <form id="quoteForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="qName">Your name</label>
+                <input id="qName" name="name" autocomplete="name" required placeholder="Jordan Taylor">
+              </div>
+              <div class="field">
+                <label for="qCompany">Company</label>
+                <input id="qCompany" name="company" autocomplete="organization" placeholder="Pacific Equipment Co.">
+              </div>
+              <div class="field">
+                <label for="qEmail">Work email</label>
+                <input id="qEmail" name="email" type="email" autocomplete="email" required placeholder="jordan@company.com">
+              </div>
+              <div class="field">
+                <label for="qOffice">Nearest office</label>
+                <select id="qOffice" name="office">
+                  <option value="Denver HQ (303-365-1000)">Denver HQ</option>
+                  <option value="Houston (281-445-9779)">Houston</option>
+                  <option value="Los Angeles (310-322-3228)">Los Angeles</option>
+                  <option value="Portland / Vancouver (360-750-8830)">Portland / Vancouver</option>
+                  <option value="San Francisco (650-952-3803)">San Francisco</option>
+                  <option value="St. Louis (314-987-2211)">St. Louis</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="qDetails">Tell us about your shipment (origin, U.S. destination, product, timeline)</label>
+                <textarea id="qDetails" name="details" required placeholder="Example: 1 sea container from Rotterdam to Houston, industrial parts valued over $2,500, shipping next week."></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Prepare Quote Brief</button>
+              <a class="btn btn-outline" href="tel:303-365-1000">Call Denver HQ</a>
+            </div>
+          </form>
+
+          <div class="draft-box" id="draftBox" hidden aria-live="polite">
+            <strong>Your quote brief is ready (created locally; send via email or copy below):</strong>
+            <pre id="draftPre"></pre>
+            <div class="draft-btns">
+              <button type="button" class="btn btn-primary" id="copyBtn">Copy Brief</button>
+              <a class="btn btn-white" id="mailtoBtn" href="mailto:info@gallaghertransport.com">Open in Email Client</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="offices-panel">
+          <h3>Six U.S. Regional Offices</h3>
+          <p>Direct phone lines to licensed local teams clearing cargo at all U.S. ports of entry.</p>
+          <div class="office-list">
+            <div class="office-row">
+              <div class="office-info">
+                <strong>Denver (Home Office &amp; Accounting)</strong>
+                <span>4700 Oakland Street, Suite 140, Denver, CO 80239</span>
+              </div>
+              <a class="office-phone" href="tel:303-365-1000">303-365-1000</a>
+            </div>
+            <div class="office-row">
+              <div class="office-info">
+                <strong>Houston</strong>
+                <span>3838 N Sam Houston Pkwy E, Suite 110, Houston, TX 77032</span>
+              </div>
+              <a class="office-phone" href="tel:281-445-9779">281-445-9779</a>
+            </div>
+            <div class="office-row">
+              <div class="office-info">
+                <strong>Los Angeles</strong>
+                <span>385 Van Ness Ave, Suite 120, Torrance, CA 90501</span>
+              </div>
+              <a class="office-phone" href="tel:310-322-3228">310-322-3228</a>
+            </div>
+            <div class="office-row">
+              <div class="office-info">
+                <strong>Portland / Vancouver (Founded 1990)</strong>
+                <span>11719 NE 95th St., Suite K, Vancouver, WA 98682</span>
+              </div>
+              <a class="office-phone" href="tel:360-750-8830">360-750-8830</a>
+            </div>
+            <div class="office-row">
+              <div class="office-info">
+                <strong>San Francisco</strong>
+                <span>433 Airport Blvd, Suite 225, Burlingame, CA 94010</span>
+              </div>
+              <a class="office-phone" href="tel:650-952-3803">650-952-3803</a>
+            </div>
+            <div class="office-row">
+              <div class="office-info">
+                <strong>St. Louis</strong>
+                <span>1330 Riverdale Cir, Chesterfield, MO 63005</span>
+              </div>
+              <a class="office-phone" href="tel:314-987-2211">314-987-2211</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Gallagher Transport International</h4>
+        <p>Licensed U.S. Customs Broker and International Freight Forwarder since 1990. Home Office: 4700 Oakland Street, Suite 140, Denver, CO 80239.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Direct Contact</h4>
+        <ul class="footer-links">
+          <li><a href="tel:303-365-1000">Denver HQ: 303-365-1000</a></li>
+          <li><a href="mailto:info@gallaghertransport.com">info@gallaghertransport.com</a></li>
+          <li><a href="#contact">Request a shipment quote</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Accreditations</h4>
+        <ul class="footer-links">
+          <li><span>C-TPAT · NCBFAA · IAM</span></li>
+          <li><span>Global Freight Alliance</span></li>
+          <li><button type="button" class="footer-btn" id="openCredits" aria-haspopup="dialog" aria-controls="creditsDialog">Photography credits</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Gallagher Transport International · U.S. Customs Brokerage &amp; Global Freight</span>
+      <a class="footer-btn" href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="mobileMenu" aria-labelledby="menuTitle">
+  <div class="dlg-head">
+    <h2 id="menuTitle">Navigation</h2>
+    <button type="button" class="dlg-close" data-close>Close</button>
+  </div>
+  <div class="dlg-body dlg-nav">
+    <a href="#services" data-close>What We Handle</a>
+    <a href="#how-it-works" data-close>How It Works</a>
+    <a href="#shipment-check" data-close>Shipment Check</a>
+    <a href="#clients" data-close>Client Reviews</a>
+    <a href="#contact" data-close>Get a Quote &amp; Offices</a>
+    <a href="tel:303-365-1000">Call Denver HQ: 303-365-1000</a>
+  </div>
+</dialog>
+
+<dialog id="creditsDialog" aria-labelledby="creditsTitle">
+  <div class="dlg-head">
+    <h2 id="creditsTitle">Photography Credits</h2>
+    <button type="button" class="dlg-close" data-close>Close</button>
+  </div>
+  <div class="dlg-body">
+    <p>Port, vessel, air cargo, and intermodal images are licensed atmospheric photography (Unsplash License):</p>
+    <ul>
+      <li>Maritime terminal vessels: Andy Li</li>
+      <li>Ocean container ship: Nathan Cima</li>
+      <li>Cargo aircraft tarmac: Rocker Sta</li>
+      <li>Intermodal terminal lanes: Bernd Dittrich</li>
+    </ul>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const st = { mode: 'ocean', commodity: 'general', value: 'over2500' };
+  const modeNames = { ocean: 'Sea Import', air: 'Air Import', export: 'U.S. Export' };
+  const commNames = { general: 'Standard Goods', fda: 'Food or Medical', epadot: 'Vehicles / Equipment', apparel: 'Clothing / Apparel' };
+  const valNames = { over2500: 'Over $2,500', under2500: 'Under $2,500' };
+
+  function renderCheck() {
+    const formal = st.value === 'over2500' || st.commodity === 'fda' || st.commodity === 'epadot';
+    const title = document.getElementById('answerTitle');
+    const badge = document.getElementById('answerBadge');
+    const rows = document.getElementById('answerRows');
+
+    title.textContent = `${modeNames[st.mode]} · ${commNames[st.commodity]} (${valNames[st.value]})`;
+    let items;
+
+    if (st.mode === 'export') {
+      badge.textContent = 'Export routing + up to 99% duty refund check';
+      items = [
+        ['International Transport & Paperwork', 'We arrange your ocean or air export booking, review commercial terms (Incoterms), and check letter-of-credit requirements before dispatch.'],
+        ['Duty Drawback Eligibility', 'If you previously paid U.S. import duties on these goods or materials, we help you claim up to 99% back through the U.S. Duty Drawback program.'],
+        ['Transit Cargo Insurance', 'We can add cost-effective cargo insurance to protect your shipment against physical loss or damage while in international transit.']
+      ];
+    } else {
+      badge.textContent = st.mode === 'ocean'
+        ? (formal ? 'Pre-sailing ocean filing + Customs bond needed' : 'Pre-sailing ocean filing required')
+        : (formal ? 'Customs bond + pre-arrival filing needed' : 'Fast pre-arrival air clearance');
+
+      const step1 = st.mode === 'ocean'
+        ? ['File Before the Ship Sails', 'U.S. Customs requires an Importer Security Filing (ISF) before your container leaves the last foreign port. We file it early so you avoid penalties.']
+        : ['Clear Before the Plane Lands', 'Air cargo storage fees add up fast. We submit your electronic customs entry before landing so your shipment releases right away.'];
+
+      const step2 = formal
+        ? ['Customs Bond & Entry Filing', 'Commercial imports over $2,500 or federally regulated goods require a U.S. customs bond. We set up a single or annual bond and double-check all tariff codes.']
+        : ['Simplified Entry Verification', 'Shipments under $2,500 without extra federal agency rules may qualify for simplified clearance. Your broker confirms eligibility before filing.'];
+
+      let step3;
+      if (st.commodity === 'fda') {
+        step3 = ['FDA & USDA Clearance', 'Food, perishables, and medical equipment require extra FDA/USDA notice. We coordinate those approvals alongside Customs so cargo is not held.'];
+      } else if (st.commodity === 'epadot') {
+        step3 = ['EPA, DOT & Title Checks', 'Vehicles and specialty machinery often trigger emissions, safety, or title validations. We prepare those forms ahead of arrival.'];
+      } else if (st.commodity === 'apparel') {
+        step3 = ['Textile Tariff & Origin Check', 'Clothing carries strict fiber and country-of-origin rules. We verify your supplier invoice before filing so you do not overpay duties.'];
+      } else {
+        step3 = ['Port Release & Door Delivery', 'Once U.S. Customs releases your goods electronically, we arrange inland trucking or rail delivery, plus optional cargo insurance.'];
+      }
+      items = [step1, step2, step3];
+    }
+
+    rows.innerHTML = items.map(([h, p]) => `<div class="answer-item"><h4>${h}</h4><p>${p}</p></div>`).join('');
+  }
+
+  document.querySelectorAll('[data-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      st[btn.dataset.filter] = btn.dataset.val;
+      document.querySelectorAll(`[data-filter="${btn.dataset.filter}"]`).forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      renderCheck();
+    });
+  });
+  renderCheck();
+
+  document.getElementById('useSummaryBtn').addEventListener('click', () => {
+    const details = document.getElementById('qDetails');
+    details.value = `${modeNames[st.mode]} | ${commNames[st.commodity]} | Value: ${valNames[st.value]} | Please send a customs brokerage and freight quote.`;
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    details.focus({ preventScroll: true });
+  });
+
+  const form = document.getElementById('quoteForm');
+  const draftBox = document.getElementById('draftBox');
+  const draftPre = document.getElementById('draftPre');
+  const mailtoBtn = document.getElementById('mailtoBtn');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('qName').value.trim();
+    const company = document.getElementById('qCompany').value.trim();
+    const email = document.getElementById('qEmail').value.trim();
+    const office = document.getElementById('qOffice').value;
+    const details = document.getElementById('qDetails').value.trim();
+    if (!name || !email || !details) {
+      draftBox.hidden = false;
+      draftPre.textContent = 'Please add your name, work email, and a quick note about your shipment so we can prepare a complete quote brief.';
+      return;
+    }
+    const text = [
+      'Gallagher Transport International — Quote Brief',
+      'Contact: ' + name + (company ? ' (' + company + ')' : ''),
+      'Email: ' + email,
+      'Nearest Office: ' + office,
+      'Shipment: ' + details
+    ].join('\n');
+    draftPre.textContent = text;
+    mailtoBtn.href = 'mailto:info@gallaghertransport.com?subject=' + encodeURIComponent('Customs & Freight Quote Request — ' + (company || name)) + '&body=' + encodeURIComponent(text);
+    draftBox.hidden = false;
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    try {
+      await navigator.clipboard.writeText(draftPre.textContent);
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy Brief'; }, 1600);
+    } catch {
+      btn.textContent = 'Select text above';
+    }
+  });
+
+  document.getElementById('openMenu').onclick = () => document.getElementById('mobileMenu').showModal();
+  document.getElementById('openCredits').onclick = () => document.getElementById('creditsDialog').showModal();
+  document.querySelectorAll('[data-close]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const d = el.closest('dialog');
+      if (d && d.open) d.close();
+    });
+  });
+})();
+</script>
+</body>
+</html>

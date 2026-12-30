@@ -1,0 +1,236 @@
+import { TEMPLATED_DISPLAY_FONTS } from "./slop-cop.js";
+
+export interface DesignLintIssue {
+  id: string;
+  severity: "error" | "warn";
+  message: string;
+  fix: string;
+  evidence?: string;
+}
+
+export interface DesignLintResult {
+  version: "3.0.0";
+  file: string;
+  passed: boolean;
+  errorCount: number;
+  warningCount: number;
+  lineCount: number;
+  extracted: {
+    bg?: string;
+    ink?: string;
+    accent?: string;
+    accentInk?: string;
+    displayFont?: string;
+    bodyFont?: string;
+    inkOnBgContrast?: number;
+    accentContrast?: number;
+  };
+  issues: DesignLintIssue[];
+}
+
+function parseHexRgb(hex: string): [number, number, number] | null {
+  const clean = hex.trim().replace(/^#/, "");
+  if (!/^[0-9a-f]{6}$/i.test(clean)) return null;
+  const n = parseInt(clean, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function relLuminance([r, g, b]: [number, number, number]): number {
+  const lin = (c: number) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+export function contrastRatioHex(hexA: string, hexB: string): number | null {
+  const a = parseHexRgb(hexA);
+  const b = parseHexRgb(hexB);
+  if (!a || !b) return null;
+  const la = relLuminance(a);
+  const lb = relLuminance(b);
+  const hi = Math.max(la, lb);
+  const lo = Math.min(la, lb);
+  return Number(((hi + 0.05) / (lo + 0.05)).toFixed(2));
+}
+
+function isPurpleHex(hex: string): boolean {
+  const rgb = parseHexRgb(hex);
+  if (!rgb) return false;
+  const [r, g, b] = rgb;
+  return b >= 145 && r >= 80 && g <= Math.min(r, b) - 25 && b >= r - 20;
+}
+
+function isWarmCreamHex(hex: string): boolean {
+  const rgb = parseHexRgb(hex);
+  if (!rgb) return false;
+  const [r, g, b] = rgb;
+  return r >= 228 && g >= 220 && b >= 198 && r - b >= 10 && g >= b;
+}
+
+function isRustTerracottaHex(hex: string): boolean {
+  const rgb = parseHexRgb(hex);
+  if (!rgb) return false;
+  const [r, g, b] = rgb;
+  return r >= 140 && r <= 235 && g >= 50 && g <= 135 && b <= 75 && r - g >= 45 && g > b;
+}
+
+function extractField(content: string, keys: string[]): string | undefined {
+  for (const key of keys) {
+    // Match YAML key: "#hex" or key: "Value" or key: Value
+    const re = new RegExp(`(?:^|[\\s,{])${key}\\s*:\\s*["']?([^"',}\\r\\n]+)["']?`, "im");
+    const m = content.match(re);
+    if (m && m[1].trim()) return m[1].trim();
+  }
+  return undefined;
+}
+
+export function lintDesignMarkdown(content: string, filePath = "DESIGN.md"): DesignLintResult {
+  const issues: DesignLintIssue[] = [];
+  const lineCount = content.split(/\r?\n/).filter((l) => l.trim().length > 0).length;
+
+  const bg = extractField(content, ["bodyBg", "bg", "background", "neutral", "canvas"]);
+  const ink = extractField(content, ["ink", "primary", "text", "foreground", "heroInk"]);
+  const accent = extractField(content, ["accent", "tertiary", "cta", "brand"]);
+  const accentInk = extractField(content, ["accentInk", "onAccent", "buttonText"]) ?? "#FFFFFF";
+  const displayFont = extractField(content, ["display", "displayFont", "headingFont"]);
+  const bodyFont = extractField(content, ["body", "bodyFont", "sansFont"]);
+
+  // Validate required tokens
+  const missingTokens: string[] = [];
+  if (!bg || !parseHexRgb(bg)) missingTokens.push("bg/bodyBg (#hex)");
+  if (!ink || !parseHexRgb(ink)) missingTokens.push("ink/primary (#hex)");
+  if (!accent || !parseHexRgb(accent)) missingTokens.push("accent (#hex)");
+  if (!displayFont) missingTokens.push("display font");
+  if (!bodyFont) missingTokens.push("body font");
+
+  if (missingTokens.length > 0) {
+    issues.push({
+      id: "missing-required-tokens",
+      severity: "error",
+      message: `DESIGN.md is missing required machine-readable tokens: ${missingTokens.join(", ")}.`,
+      fix: "Include explicit YAML tokens for bodyBg, ink, accent (6-digit #hex), display, and body fonts before writing HTML.",
+      evidence: missingTokens.join(", "),
+    });
+  }
+
+  // WCAG contrast checks
+  let inkOnBgContrast: number | undefined;
+  if (bg && ink) {
+    const ratio = contrastRatioHex(ink, bg);
+    if (ratio !== null) {
+      inkOnBgContrast = ratio;
+      if (ratio < 4.5) {
+        issues.push({
+          id: "low-ink-contrast",
+          severity: "error",
+          message: `Primary ink (${ink}) on background (${bg}) fails WCAG AA contrast (${ratio}:1 < 4.5:1).`,
+          fix: "Darken primary ink or lighten background until contrast is at least 7:1 (target >= 10:1 for crisp prose).",
+          evidence: `${ratio}:1`,
+        });
+      } else if (ratio < 7.0) {
+        issues.push({
+          id: "timid-ink-contrast",
+          severity: "warn",
+          message: `Primary ink (${ink}) on background (${bg}) is readable (${ratio}:1) but timid; washed-out body text lowers perceived craft.`,
+          fix: "Raise primary prose contrast to >= 10:1 for crisp, high-craft legibility.",
+          evidence: `${ratio}:1`,
+        });
+      }
+    }
+  }
+
+  let accentContrast: number | undefined;
+  if (accent && accentInk) {
+    const ratio = contrastRatioHex(accentInk, accent);
+    if (ratio !== null) {
+      accentContrast = ratio;
+      if (ratio < 4.5) {
+        issues.push({
+          id: "low-accent-contrast",
+          severity: "error",
+          message: `Accent text (${accentInk}) on accent (${accent}) fails WCAG AA contrast (${ratio}:1 < 4.5:1).`,
+          fix: "Darken the accent color or switch accentInk between #FFFFFF and #09090B until contrast >= 4.5:1.",
+          evidence: `${ratio}:1`,
+        });
+      }
+    }
+  }
+
+  // Anti-Wave-1 checks: templated fonts & unprompted purple
+  const fontCandidates = [displayFont, bodyFont].filter((f): f is string => Boolean(f));
+  const blockedFonts = [...TEMPLATED_DISPLAY_FONTS, "Inter", "Roboto"];
+  const templatedHits = fontCandidates.filter((f) =>
+    blockedFonts.some((t) => f.toLowerCase().includes(t.toLowerCase()))
+  );
+  if (templatedHits.length > 0) {
+    issues.push({
+      id: "templated-font-token",
+      severity: "warn",
+      message: `DESIGN.md selects a common AI-templated font: ${templatedHits.join(", ")}.`,
+      fix: "Choose a more distinctive commercial-safe typeface (e.g., Instrument Sans, DM Sans, IBM Plex Sans, Public Sans, Newsreader, Spectral).",
+      evidence: templatedHits.join(", "),
+    });
+  }
+
+  if (accent && isPurpleHex(accent)) {
+    issues.push({
+      id: "wave1-purple-accent",
+      severity: "warn",
+      message: `Accent color (${accent}) falls in the generic AI-purple/indigo band.`,
+      fix: "Derive the accent from the business's authentic brand or physical materials unless purple is explicitly requested.",
+      evidence: accent,
+    });
+  }
+
+  // Anti-Wave-2 check: warm cream + rust + serif
+  const isSerif = Boolean(
+    displayFont &&
+      /\b(?:serif|baskerville|fraunces|instrument serif|newsreader|playfair|spectral|georgia|garamond|lora)\b/i.test(
+        displayFont
+      )
+  );
+  if (bg && accent && isWarmCreamHex(bg) && isRustTerracottaHex(accent) && isSerif) {
+    issues.push({
+      id: "wave2-editorial-palette",
+      severity: "warn",
+      message: `Wave-2 AI editorial cliché detected: warm cream (${bg}) + rust (${accent}) + serif (${displayFont}).`,
+      fix: "Confirm this warm editorial palette genuinely belongs to the brand; otherwise use crisp pure-white/cool-slate or brand-native colors.",
+      evidence: `${bg} + ${accent} + ${displayFont}`,
+    });
+  }
+
+  // Conciseness check (prevents bloated multi-page style specs that hurt Slop Bench scores)
+  if (lineCount > 45) {
+    issues.push({
+      id: "design-md-too-long",
+      severity: "warn",
+      message: `DESIGN.md has ${lineCount} non-empty lines (recommended <= 45 lines).`,
+      fix: "Keep DESIGN.md crisp and high-signal so coding agents obey every token without context dilution.",
+      evidence: `${lineCount} lines`,
+    });
+  }
+
+  const errorCount = issues.filter((i) => i.severity === "error").length;
+  const warningCount = issues.length - errorCount;
+
+  return {
+    version: "3.0.0",
+    file: filePath,
+    passed: errorCount === 0,
+    errorCount,
+    warningCount,
+    lineCount,
+    extracted: {
+      bg,
+      ink,
+      accent,
+      accentInk,
+      displayFont,
+      bodyFont,
+      inkOnBgContrast,
+      accentContrast,
+    },
+    issues,
+  };
+}

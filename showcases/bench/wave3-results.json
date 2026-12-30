@@ -1,0 +1,38 @@
+[
+  {
+    "runId": "kestrel-hvac__no-skill__codex",
+    "vendor": "codex",
+    "ok": false,
+    "code": 1,
+    "durationSec": 243.1,
+    "bytes": 36699,
+    "tokens": null
+  },
+  {
+    "runId": "kestrel-hvac__google-design-md__codex",
+    "vendor": "codex",
+    "ok": false,
+    "code": 1,
+    "durationSec": 273.1,
+    "bytes": 0,
+    "tokens": null
+  },
+  {
+    "runId": "kestrel-hvac__unslop-ui__codex",
+    "vendor": "codex",
+    "ok": false,
+    "code": 1,
+    "durationSec": 232.1,
+    "bytes": 232758,
+    "tokens": null
+  },
+  {
+    "runId": "kestrel-hvac__noslop-v22__codex",
+    "vendor": "codex",
+    "ok": false,
+    "code": 1,
+    "durationSec": 245,
+    "bytes": 22942,
+    "tokens": null
+  }
+]

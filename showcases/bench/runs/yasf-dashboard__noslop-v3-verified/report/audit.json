@@ -1,0 +1,218 @@
+{
+  "version": "3.0.0",
+  "target": "file:///D:/Projects/noslop/showcases/bench/runs/yasf-dashboard__noslop-v3-verified/site/index.html",
+  "mode": "operate",
+  "proofClass": "artifact-led",
+  "timestamp": "2026-12-30T21:00:36.747Z",
+  "gate1": {
+    "passed": true,
+    "hardErrorCount": 0,
+    "warningCount": 2,
+    "axeViolations": [],
+    "runtimeErrors": [],
+    "issues": [
+      {
+        "id": "header-wrapped-mobile",
+        "severity": "warn",
+        "source": "layout",
+        "viewport": "mobile",
+        "title": "Header wraps onto another line",
+        "detail": "Header height is 101px.",
+        "fix": "Collapse the navigation before it wraps."
+      },
+      {
+        "id": "small-touch-targets-mobile",
+        "severity": "warn",
+        "source": "layout",
+        "viewport": "mobile",
+        "title": "Small touch targets",
+        "detail": "7 targets have a shortest side between 24px and 44px.",
+        "fix": "Aim for a touch area of at least 44px by 44px.",
+        "evidence": "Brightline Payments (113×38px), Kill switch (101×34px), Add work item (129×41px), Autonomy level 4 (162×30px), Plan gate1 (49×39px), Merge gate2 (59×39px)"
+      }
+    ]
+  },
+  "slopCop": {
+    "slopScore": 7,
+    "flaggedCount": 1,
+    "totalPatterns": 14,
+    "severityTier": "low",
+    "signals": [
+      {
+        "id": "templated_fonts",
+        "flagged": false,
+        "detail": "Common templated typeface"
+      },
+      {
+        "id": "hero_font_mix",
+        "flagged": false,
+        "detail": "Contrasting type or color within the headline"
+      },
+      {
+        "id": "purple_accent",
+        "flagged": false,
+        "detail": "Purple link or action color"
+      },
+      {
+        "id": "gradients",
+        "flagged": false,
+        "detail": "Gradient background or headline"
+      },
+      {
+        "id": "accent_stripe",
+        "flagged": false,
+        "detail": "Thin colored card edges"
+      },
+      {
+        "id": "glassmorphism",
+        "flagged": false,
+        "detail": "Translucent panels with backdrop blur"
+      },
+      {
+        "id": "colored_glow",
+        "flagged": false,
+        "detail": "Saturated shadow glow"
+      },
+      {
+        "id": "emoji_nav",
+        "flagged": false,
+        "detail": "Emoji in navigation labels"
+      },
+      {
+        "id": "centered_inter",
+        "flagged": false,
+        "detail": "Centered headline in Inter or a generic sans serif"
+      },
+      {
+        "id": "perma_dark",
+        "flagged": false,
+        "detail": "Muted grey text on a dark canvas"
+      },
+      {
+        "id": "numbered_steps",
+        "flagged": false,
+        "detail": "Numbered step sequence"
+      },
+      {
+        "id": "stat_banner",
+        "flagged": false,
+        "detail": "Prominent row of statistics"
+      },
+      {
+        "id": "headline_badge",
+        "flagged": false,
+        "detail": "Badge above the headline"
+      },
+      {
+        "id": "faq",
+        "flagged": true,
+        "detail": "Three or more accordion questions",
+        "evidence": "3"
+      }
+    ]
+  },
+  "slopDistance": {
+    "distanceFromGeneric": 0.28,
+    "nearestCluster": "Wave-6 Sterile Off-White Wireframe",
+    "nearestClusterDistance": 0.28,
+    "summary": "Perceptual distance 0.28 — nearest generic cluster: \"Wave-6 Sterile Off-White Wireframe\" (0.28)."
+  },
+  "advisories": [],
+  "journey": {
+    "primaryCtaFound": true,
+    "clicksToPrimaryAction": 1,
+    "interactiveControlsTested": 0,
+    "domChangedOnInteraction": false,
+    "hasForm": false,
+    "formHasRealEndpoint": false,
+    "formAppearsSimulated": false,
+    "primaryCtaLabel": "Add work item"
+  },
+  "fingerprint": {
+    "displayFont": "DM",
+    "bodyFont": "DM",
+    "bgHex": "#F5F7FB",
+    "accentHex": "#205ADE",
+    "polarity": "light",
+    "heroGeometry": "utility-workbench",
+    "sectionCount": 5,
+    "cardCount": 19,
+    "borderRadiusMedianPx": 0,
+    "perceptual": {
+      "meanLuminance": 0.97,
+      "heroMediaCoverage": 0,
+      "layoutBoxHash": "h(0:0:12:1)|t(0:1:2:0)|m(none)|c(1:0:1:0)",
+      "crudeSvgIllustrationCount": 0,
+      "chromeSilhouette": "compact-utility-bar",
+      "emptyDataShellCount": 0,
+      "repeatedSectionGridStreak": 0
+    },
+    "signatureHash": "60ae9120bd36af48c7512a4c28a6ec790bf37db285f54342e6d31318c0cf23b2"
+  },
+  "metrics": {
+    "h1ToBodyRatio": 2.14,
+    "h1FontFamily": "DM, Arial, sans-serif",
+    "bodyFontFamily": "DM, Arial, sans-serif",
+    "bodyFontSizePx": 14,
+    "heroMediaCoverage": 0,
+    "meanLuminance": 0.97,
+    "loadedFontFamilies": [
+      "DM"
+    ],
+    "viewports": [
+      {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "headerWrapped": false,
+        "headerHeight": 69,
+        "h1VisibleAboveFold": true,
+        "primaryCtaVisibleAboveFold": true,
+        "mainVisibleAboveFold": true,
+        "heroAnchorVisibleAboveFold": false,
+        "smallTouchTargets": 7,
+        "tinyTouchTargets": 0,
+        "smallTouchTargetSamples": [
+          "Brightline Payments (171×38px)",
+          "Kill switch (124×38px)",
+          "Add work item (160×41px)",
+          "Autonomy level 4 (170×30px)",
+          "Plan gate1 (91×28px)",
+          "Merge gate2 (108×28px)"
+        ],
+        "stuckHiddenElements": 0,
+        "screenshotPath": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__noslop-v3-verified\\report\\screenshots\\desktop.png"
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "hasHorizontalOverflow": false,
+        "headerWrapped": true,
+        "headerHeight": 101,
+        "h1VisibleAboveFold": true,
+        "primaryCtaVisibleAboveFold": true,
+        "mainVisibleAboveFold": true,
+        "heroAnchorVisibleAboveFold": false,
+        "smallTouchTargets": 7,
+        "tinyTouchTargets": 0,
+        "smallTouchTargetSamples": [
+          "Brightline Payments (113×38px)",
+          "Kill switch (101×34px)",
+          "Add work item (129×41px)",
+          "Autonomy level 4 (162×30px)",
+          "Plan gate1 (49×39px)",
+          "Merge gate2 (59×39px)"
+        ],
+        "stuckHiddenElements": 0,
+        "screenshotPath": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__noslop-v3-verified\\report\\screenshots\\mobile.png"
+      }
+    ]
+  },
+  "judgePromptPath": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__noslop-v3-verified\\report\\judge-prompt.md"
+}
