@@ -112,7 +112,7 @@ export function findUntracedNumerals(proseText: string, brief?: string): string[
   return untraced;
 }
 
-export function detectWave2EditorialSlop(snapshot: PageSnapshot): string[] {
+export function detectWave2EditorialSlop(snapshot: PageSnapshot, brief?: string): string[] {
   const { bgHex, accentHex, displayFont } = snapshot.fingerprint;
   const parseHex = (hex: string): [number, number, number] | null => {
     const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
@@ -125,17 +125,27 @@ export function detectWave2EditorialSlop(snapshot: PageSnapshot): string[] {
   if (!bg || !acc) return [];
   const [br, bgc, bb] = bg;
   const [ar, ag, ab] = acc;
-  // Warm cream/beige canvas (high lightness, noticeably warmer R/G than B)
   const isWarmCream = br >= 228 && bgc >= 220 && bb >= 198 && br - bb >= 10 && bgc >= bb;
-  // Burnt rust / terracotta accent (warm red-orange, moderate saturation)
   const isRustTerracotta = ar >= 140 && ar <= 235 && ag >= 50 && ag <= 135 && ab <= 75 && ar - ag >= 45 && ag > ab;
   const isSerif = /\b(?:serif|baskerville|fraunces|instrument serif|newsreader|playfair|spectral|georgia|garamond|merriweather|lora)\b/i.test(
     `${displayFont} ${snapshot.h1FontFamily}`
   );
-  if (isWarmCream && isRustTerracotta && isSerif) {
-    return [`Warm cream (${bgHex}) + rust/terracotta (${accentHex}) + serif (${displayFont || "serif"})`];
-  }
-  return [];
+  if (!(isWarmCream && isRustTerracotta && isSerif)) return [];
+
+  // v4.0 Context Gate: Warm cream + rust + serif is emotionally authentic on hospitality, cafe, craft, and wellness brands!
+  // Only flag when misapplied to B2B SaaS / software / enterprise tech (or when no warm domain cue exists in a tech brief).
+  const contextText = `${brief ?? ""} ${snapshot.title} ${snapshot.h1Text}`;
+  const isWarmCraftDomain =
+    /\b(?:coffee|espresso|roast|bakery|cafe|bike|bicycle|workshop|craft|ceramic|wood|kitchen|restaurant|wine|vineyard|tailor|bookshop|hotel|boutique|salon|florist|clinic|physio|therapy|dental|wellness|massage|pilates|yoga)\b/i.test(
+      contextText
+    );
+  const isTechOrSaasDomain =
+    /\b(?:saas|api|cloud|devops|analytics|crm|cybersecurity|kubernetes|fintech|dashboard|software|platform|postgres|sql|developer)\b/i.test(
+      contextText
+    );
+  if (isWarmCraftDomain && !isTechOrSaasDomain) return [];
+
+  return [`Warm cream (${bgHex}) + rust/terracotta (${accentHex}) + serif (${displayFont || "serif"})`];
 }
 
 export function analyzeAdvisories(
@@ -187,10 +197,10 @@ export function analyzeAdvisories(
   }
   advise(
     "wave2-editorial-slop",
-    detectWave2EditorialSlop(snapshot),
-    "Wave-2 AI editorial palette cliché detected",
+    detectWave2EditorialSlop(snapshot, brief),
+    "Wave-2 AI editorial palette cliché on non-craft domain",
     "Warm beige/cream combined with burnt rust/terracotta and serif display headings is a common LLM default when avoiding purple SaaS.",
-    "Use the business's authentic brand colors (e.g., pure white + cool slate + brand primary) unless warm editorial cream genuinely fits the domain."
+    "Use the business's authentic brand colors unless warm editorial craft genuinely fits this domain."
   );
   const gridStreak = snapshot.fingerprint.perceptual?.repeatedSectionGridStreak ?? 0;
   if (gridStreak >= 3) {
@@ -262,6 +272,66 @@ export function analyzeAdvisories(
       "High-friction intake form before first value",
       "Demanding 6+ required fields immediately on arrival spikes drop-off before visitors experience value.",
       "Deliver a concrete answer, preview, or lightweight 1-to-3 field interactive step before requesting full contact details."
+    );
+  }
+
+  // v4.0 Human-Feel Advisories: Anti-Stuffing, Breathing Room, Motion Vitality & Photo Craft
+  if (mode === "persuade" || mode === "read") {
+    const foldWords = perceptual?.aboveFoldWordCount ?? 0;
+    const foldUnits = perceptual?.foldVisualUnits ?? 0;
+    const foldImgs = perceptual?.foldDistinctImageFrames ?? 0;
+    if (foldWords > 125 || (foldUnits >= 5 && foldWords > 65) || (foldImgs >= 3 && foldWords > 50)) {
+      advise(
+        "fold-overstuffed",
+        [`${foldWords} words · ${foldUnits} competing units · ${foldImgs} image frames in 1440x900 fold`],
+        "Hero fold feels visually stuffed",
+        "Too many competing blocks, extra thumbnails, or text columns in the opening viewport crowd the eye and kill calm vibe.",
+        "Apply Steve Jobs' Subtraction Pass: keep 1 focal visual, 1 crisp statement, and 1 primary CTA in the fold — move secondary info below."
+      );
+    }
+    const nested = perceptual?.nestedBoxSoupSections ?? 0;
+    const overBoxed = perceptual?.overBoxedSections ?? 0;
+    if (nested > 0 || overBoxed > 0) {
+      advise(
+        "nested-box-soup",
+        [`${nested} section(s) with 3+ nested boxes · ${overBoxed} over-boxed section(s)`],
+        "Box-in-box clutter reduces breathing room",
+        "Wrapping content in nested bordered cards leaves less than 30% open canvas and feels rigid.",
+        "Strip inner card borders and separate groups with whitespace (48–96px) or subtle tonal surface steps."
+      );
+    }
+    if ((perceptual?.crampedPaddingSections ?? 0) > 0) {
+      advise(
+        "cramped-section-padding",
+        [`${perceptual!.crampedPaddingSections} content section(s) have < 48px vertical padding`],
+        "Cramped vertical section pacing",
+        "Tight vertical padding between major bands compresses visual rhythm and makes the page feel rushed.",
+        "Give major content bands >= 64–96px vertical padding so each idea has room to breathe."
+      );
+    }
+  }
+
+  if (mode === "persuade" || mode === "experience") {
+    const transRatio = perceptual?.interactiveWithTransitionRatio;
+    const keyframes = perceptual?.cssKeyframeCount ?? 0;
+    if (transRatio !== undefined && transRatio < 0.35 && keyframes === 0) {
+      advise(
+        "static-lifeless-page",
+        [`${Math.round(transRatio * 100)}% of controls have transitions · 0 @keyframes rules`],
+        "Page lacks living motion and tactile feedback",
+        "Completely static pages feel stiff compared to crafted interfaces with restrained hover, press, and scroll transitions.",
+        "Add GPU-composited hover/press transitions (150–260ms cubic-bezier(0.16, 1, 0.3, 1)) and 1 subtle domain signature motion honoring prefers-reduced-motion."
+      );
+    }
+  }
+
+  if ((perceptual?.photoQualityIssues?.length ?? 0) > 0) {
+    advise(
+      "photo-quality-mismatch",
+      perceptual!.photoQualityIssues!,
+      "Image craft or resolution defect (Plywood Effect)",
+      "Upscaled, squashed, or low-resolution hero images immediately drag down perceived quality for the whole page.",
+      "Use sharp, properly cropped (>= 1000px hero, object-fit: cover) curated photography or cohesive bespoke vector artwork."
     );
   }
 

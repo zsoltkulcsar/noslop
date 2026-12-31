@@ -370,8 +370,12 @@ function extractDesign({ fonts, mode }: { fonts: readonly string[]; mode: Surfac
     for (const span of h1.querySelectorAll("span, em, i")) {
       if (!visible(span) || !text(span) || text(span) === text(h1)) continue;
       const style = getComputedStyle(span);
-      if (style.fontFamily !== heading.fontFamily || style.fontStyle !== heading.fontStyle || style.color !== heading.color) {
-        raw.heroFontMixEvidence = text(span).slice(0, 80) + " (" + family(style.fontFamily) + ", " + style.fontStyle + ", " + style.color + ")";
+      // v4.0: Allow expressive same-family editorial italics (e.g., <em>Slow</em> pours);
+      // only flag contrasting font-family mixes or neon gradient text fills inside H1!
+      const diffFamily = family(style.fontFamily).toLowerCase() !== family(heading.fontFamily).toLowerCase();
+      const gradientFill = style.backgroundImage.includes("gradient(") && style.webkitBackgroundClip === "text";
+      if (diffFamily || gradientFill) {
+        raw.heroFontMixEvidence = text(span).slice(0, 80) + " (" + family(style.fontFamily) + ", " + style.fontStyle + ")";
         break;
       }
     }
@@ -455,8 +459,14 @@ function extractDesign({ fonts, mode }: { fonts: readonly string[]; mode: Surfac
     if (card || el.matches("button, .btn, .cta, input, [role=button]")) {
       radii.push(parseFloat(style.borderTopLeftRadius) || 0);
     }
+    const isSubtleTonalWash = (bgImg: string): boolean => {
+      const stops = gradientColors(bgImg);
+      if (stops.length < 2) return false;
+      return stops.every((s) => s.alpha <= 0.12 || s.saturation < 0.32);
+    };
     if (!raw.gradientHeroEvidence && style.backgroundImage.includes("gradient(") &&
         !isLegibilityScrim(el, style.backgroundImage) &&
+        !isSubtleTonalWash(style.backgroundImage) &&
         (el === body || el === document.documentElement || el === hero || el.closest("h1") ||
           rect.width >= innerWidth * 0.45 && rect.height >= 120)) {
       raw.gradientHeroEvidence = style.backgroundImage.slice(0, 160);
@@ -559,14 +569,33 @@ function extractDesign({ fonts, mode }: { fonts: readonly string[]; mode: Surfac
   }
   const heroMediaCoverage = Number(Math.min(1, mediaOverlapArea / foldArea).toFixed(2));
 
-  // Detect crude low-primitive non-chart <svg> drawings pretending to be physical visuals
+  // v4.0 heroVisualRichness: counts intentional bespoke <svg> illustrations & <canvas> alongside <img>/<video>
+  let visualRichnessArea = mediaOverlapArea;
+  for (const visEl of document.querySelectorAll("svg, canvas")) {
+    if (!visible(visEl) || visEl.closest("header, nav, footer")) continue;
+    const r = visEl.getBoundingClientRect();
+    if (r.width < 120 || r.height < 120) continue;
+    const x1 = Math.max(0, r.left);
+    const y1 = Math.max(0, r.top);
+    const x2 = Math.min(innerWidth, r.right);
+    const y2 = Math.min(innerHeight, r.bottom);
+    if (x2 > x1 && y2 > y1) {
+      visualRichnessArea += (x2 - x1) * (y2 - y1);
+    }
+  }
+  const heroVisualRichness = Number(Math.min(1, visualRichnessArea / foldArea).toFixed(2));
+
+  // v4.0: Exempt bespoke curved/illustrated <svg> craft; flag ONLY unstyled wireframe placeholder boxes
   let crudeSvgIllustrationCount = 0;
   for (const svgEl of document.querySelectorAll("svg")) {
-    if (!visible(svgEl) || svgEl.closest("[data-chart], [data-map], [data-icon], .logo, header, nav, footer")) continue;
+    if (!visible(svgEl) || svgEl.closest("[data-chart], [data-map], [data-icon], [data-illustration], .logo, header, nav, footer")) continue;
     const r = svgEl.getBoundingClientRect();
-    if (r.width >= 180 && r.height >= 48) {
+    if (r.width >= 180 && r.height >= 80) {
       const primitives = svgEl.querySelectorAll("path, rect, circle, ellipse, polygon, polyline, line").length;
-      if (primitives >= 2 && primitives <= 16) {
+      const hasCurvesOrGradients =
+        Boolean(svgEl.querySelector("linearGradient, radialGradient")) ||
+        Array.from(svgEl.querySelectorAll("path")).some((p) => /[CQSAcqsa]/.test(p.getAttribute("d") ?? ""));
+      if (!hasCurvesOrGradients && primitives >= 2 && primitives <= 5) {
         crudeSvgIllustrationCount++;
       }
     }
@@ -707,6 +736,141 @@ function extractDesign({ fonts, mode }: { fonts: readonly string[]; mode: Surfac
     }
   }
 
+  // v4.0 Fold Stuffing, Section Breathing Room, Motion Vitality & Photo Craft Quality
+  let aboveFoldWordCount = 0;
+  const foldWordParts: string[] = [];
+  for (const el of body.querySelectorAll("h1, h2, h3, p, li, dt, dd, button, a")) {
+    if (!visible(el) || el.closest("header, nav, footer, [role=banner], [role=navigation], pre, code, script, style, svg")) continue;
+    if (el.querySelector("h1, h2, h3, p, li")) continue;
+    const r = el.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) {
+      const t = text(el);
+      if (t) foldWordParts.push(t);
+    }
+  }
+  aboveFoldWordCount = foldWordParts.join(" ").split(/\s+/).filter(Boolean).length;
+
+  let foldDistinctImageFrames = 0;
+  for (const imgEl of document.querySelectorAll("img, video")) {
+    if (!visible(imgEl) || imgEl.closest("header, nav, footer")) continue;
+    const r = imgEl.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0 && r.width >= 80 && r.height >= 80) {
+      foldDistinctImageFrames++;
+    }
+  }
+
+  let foldSubCards = 0;
+  for (const el of body.querySelectorAll("article, .card, [data-card], form, hr")) {
+    if (!visible(el) || el.closest("header, nav, footer")) continue;
+    const r = el.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0 && (el.matches("hr") || (r.width >= 120 && r.height >= 50))) {
+      foldSubCards++;
+    }
+  }
+  const foldVisualUnits = Math.min(20, (h1 ? 1 : 0) + foldDistinctImageFrames + foldSubCards);
+
+  const isChromedBox = (el: Element): boolean => {
+    const r = el.getBoundingClientRect();
+    if (r.width < 120 || r.height < 56 || el.matches("button, a, input, select, textarea, img, video, svg")) return false;
+    const st = getComputedStyle(el);
+    const hasBorder = parseFloat(st.borderTopWidth) >= 1 && color(st.borderTopColor).alpha >= 0.15;
+    const hasShadow = st.boxShadow !== "none";
+    const bgC = color(st.backgroundColor);
+    const parentBg = el.parentElement ? color(getComputedStyle(el.parentElement).backgroundColor) : bg;
+    const distinctBg = bgC.alpha >= 0.5 && Math.abs(bgC.brightness - parentBg.brightness) >= 12;
+    return hasBorder || hasShadow || distinctBg;
+  };
+
+  let nestedBoxSoupSections = 0;
+  let overBoxedSections = 0;
+  let crampedPaddingSections = 0;
+  for (const sec of mainSections) {
+    const secRect = sec.getBoundingClientRect();
+    if (secRect.height < 200) continue;
+    const st = getComputedStyle(sec);
+    const hasFullMedia = Array.from(sec.querySelectorAll("img, video")).some((m) => {
+      const mr = m.getBoundingClientRect();
+      return visible(m) && mr.width >= secRect.width * 0.7 && mr.height >= secRect.height * 0.7;
+    });
+    const innerBlocks = sec.querySelectorAll(":scope > div, :scope > article, :scope > ul, :scope > ol").length;
+    if (!hasFullMedia && innerBlocks >= 2 && (parseFloat(st.paddingTop) < 48 || parseFloat(st.paddingBottom) < 48)) {
+      crampedPaddingSections++;
+    }
+
+    let maxDepth = 0;
+    const leafBoxes: Element[] = [];
+    for (const child of sec.querySelectorAll("div, article, li, aside, form")) {
+      if (!visible(child) || !isChromedBox(child)) continue;
+      let depth = 1;
+      let cur = child.parentElement;
+      while (cur && cur !== sec) {
+        if (isChromedBox(cur)) depth++;
+        cur = cur.parentElement;
+      }
+      if (depth > maxDepth) maxDepth = depth;
+      if (!Array.from(child.querySelectorAll("div, article, li")).some((sub) => visible(sub) && isChromedBox(sub))) {
+        leafBoxes.push(child);
+      }
+    }
+    if (maxDepth >= 3) nestedBoxSoupSections++;
+    if (leafBoxes.length >= 4) {
+      const boxedArea = leafBoxes.reduce((acc, el) => {
+        const rr = el.getBoundingClientRect();
+        return acc + rr.width * rr.height;
+      }, 0);
+      if (boxedArea / Math.max(1, secRect.width * secRect.height) > 0.7) {
+        overBoxedSections++;
+      }
+    }
+  }
+
+  // Motion vitality check
+  const interactives = Array.from(body.querySelectorAll("a[href], button, [role=button], .card, article")).filter(visible).slice(0, 40);
+  let transitionedCount = 0;
+  for (const el of interactives) {
+    const st = getComputedStyle(el);
+    if (st.transitionProperty !== "none" && st.transitionDuration.split(",").some((d) => parseFloat(d) > 0)) {
+      transitionedCount++;
+    }
+  }
+  const interactiveWithTransitionRatio = interactives.length > 0
+    ? Number((transitionedCount / interactives.length).toFixed(2))
+    : 1;
+
+  let cssKeyframeCount = 0;
+  for (const sheet of Array.from(document.styleSheets)) {
+    try {
+      for (const rule of Array.from(sheet.cssRules)) {
+        if (rule.type === CSSRule.KEYFRAMES_RULE) cssKeyframeCount++;
+      }
+    } catch {
+      // Cross-origin stylesheets (e.g. Google Fonts) cannot be inspected
+    }
+  }
+
+  // Image craft & resolution check (Plywood Effect detector)
+  const photoQualityIssues: string[] = [];
+  for (const img of Array.from(document.images)) {
+    if (!visible(img) || img.naturalWidth === 0 || img.naturalHeight === 0) continue;
+    const r = img.getBoundingClientRect();
+    if (r.width < 160 || r.height < 100) continue;
+    const srcLabel = (img.getAttribute("src") || img.currentSrc || "image").split("/").pop()?.slice(0, 40) ?? "image";
+    if (r.width > img.naturalWidth * 1.25) {
+      photoQualityIssues.push(`${srcLabel} upscaled (${Math.round(r.width)}px rendered vs ${img.naturalWidth}px natural)`);
+    }
+    if (r.width >= 500 && img.naturalWidth < 900) {
+      photoQualityIssues.push(`${srcLabel} low-res hero (${img.naturalWidth}x${img.naturalHeight})`);
+    }
+    const fit = getComputedStyle(img).objectFit;
+    if (fit !== "cover" && fit !== "contain" && fit !== "scale-down") {
+      const natAR = img.naturalWidth / img.naturalHeight;
+      const renAR = r.width / r.height;
+      if (Math.abs(renAR - natAR) / natAR > 0.18) {
+        photoQualityIssues.push(`${srcLabel} distorted aspect ratio without object-fit: cover`);
+      }
+    }
+  }
+
   const heroDark = effectiveHeroLum < 0.3;
   const polarity: DesignFingerprint["polarity"] =
     heroDark && !dark ? "color-blocked" : dark ? "dark" : "light";
@@ -717,6 +881,7 @@ function extractDesign({ fonts, mode }: { fonts: readonly string[]; mode: Surfac
     perceptual: {
       meanLuminance,
       heroMediaCoverage,
+      heroVisualRichness,
       layoutBoxHash,
       crudeSvgIllustrationCount,
       chromeSilhouette,
@@ -726,6 +891,15 @@ function extractDesign({ fonts, mode }: { fonts: readonly string[]; mode: Surfac
       competingPrimaryCtaBands,
       hoverOnlyInteractiveCount,
       aboveFoldFormRequiredFields,
+      aboveFoldWordCount,
+      foldVisualUnits,
+      foldDistinctImageFrames,
+      nestedBoxSoupSections,
+      overBoxedSections,
+      crampedPaddingSections,
+      interactiveWithTransitionRatio,
+      cssKeyframeCount,
+      photoQualityIssues,
     },
   };
   return {
@@ -911,6 +1085,8 @@ export async function inspectPage(options: InspectOptions): Promise<PageSnapshot
           await page.waitForTimeout(250);
         }
         let squintShotPath: string | undefined;
+        let midScrollShotPath: string | undefined;
+        let hoverShotPath: string | undefined;
         if (screenshotDir) {
           metrics.screenshotPath = path.join(screenshotDir, vp.name + ".png");
           await page.screenshot({ path: metrics.screenshotPath, animations: "disabled" });
@@ -927,22 +1103,41 @@ export async function inspectPage(options: InspectOptions): Promise<PageSnapshot
               document.documentElement.style.filter = document.documentElement.dataset.prevFilter ?? "";
               delete document.documentElement.dataset.prevFilter;
             });
+
+            // v4.0 Multi-state living captures: mid-scroll (45%) + primary CTA hover
+            const docHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+            if (docHeight > 1200) {
+              midScrollShotPath = path.join(screenshotDir, "desktop-mid.png");
+              await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), Math.round((docHeight - 900) * 0.45));
+              await page.waitForTimeout(220);
+              await page.screenshot({ path: midScrollShotPath, animations: "disabled" });
+              await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+              await page.waitForTimeout(80);
+            }
+            const ctaLoc = page.locator('[data-primary-cta], [data-cta], .btn-primary, main button, main a[href]').first();
+            if (await ctaLoc.count() > 0 && await ctaLoc.isVisible().catch(() => false)) {
+              hoverShotPath = path.join(screenshotDir, "desktop-hover.png");
+              await ctaLoc.hover({ timeout: 1500 }).catch(() => {});
+              await page.waitForTimeout(180);
+              await page.screenshot({ path: hoverShotPath });
+              await page.mouse.move(0, 0).catch(() => {});
+            }
           }
         }
         if (!screenshotsOnly) await inspectViewport(page, metrics, snapshot, mode);
-        if (vp.name === "desktop" && squintShotPath) {
-          if (snapshot.fingerprint.perceptual) {
-            snapshot.fingerprint.perceptual.squintScreenshotPath = squintShotPath;
-          } else {
+        if (vp.name === "desktop" && (squintShotPath || midScrollShotPath || hoverShotPath)) {
+          if (!snapshot.fingerprint.perceptual) {
             snapshot.fingerprint.perceptual = {
               meanLuminance: 0.5,
               heroMediaCoverage: 0,
               layoutBoxHash: "",
               crudeSvgIllustrationCount: 0,
               chromeSilhouette: "minimal-inline-header",
-              squintScreenshotPath: squintShotPath,
             };
           }
+          snapshot.fingerprint.perceptual.squintScreenshotPath = squintShotPath;
+          snapshot.fingerprint.perceptual.midScrollScreenshotPath = midScrollShotPath;
+          snapshot.fingerprint.perceptual.hoverScreenshotPath = hoverShotPath;
         }
         snapshot.viewports.push(metrics);
       } finally {

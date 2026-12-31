@@ -93,7 +93,12 @@ export interface AdvisoryFinding {
     | "missing-focus-visible"
     | "high-friction-form"
     | "hover-only-touch-trap"
-    | "contract-drift";
+    | "contract-drift"
+    | "fold-overstuffed"
+    | "nested-box-soup"
+    | "cramped-section-padding"
+    | "static-lifeless-page"
+    | "photo-quality-mismatch";
   title: string;
   detail: string;
   fix: string;
@@ -160,6 +165,30 @@ export interface PerceptualMetrics {
   aboveFoldFormRequiredFields?: number;
   /** Path to grayscale + slight-blur squint fold screenshot for color-independent hierarchy review. */
   squintScreenshotPath?: string;
+  /** Path to mid-page scroll screenshot (45% scroll) showing flow, pacing, and revealed content. */
+  midScrollScreenshotPath?: string;
+  /** Path to post-hover screenshot on primary CTA / interactive card. */
+  hoverScreenshotPath?: string;
+  /** Fraction (0..1) of desktop fold covered by any intentional focal visual (<img>, <video>, <canvas>, or bespoke <svg>). */
+  heroVisualRichness?: number;
+  /** Visible prose words inside the 1440x900 desktop fold (excluding header/nav). */
+  aboveFoldWordCount?: number;
+  /** Distinct competing focal visual units in the initial fold. */
+  foldVisualUnits?: number;
+  /** Distinct visible image frames in the initial fold. */
+  foldDistinctImageFrames?: number;
+  /** Content sections with box-in-box-in-box nesting depth >= 3. */
+  nestedBoxSoupSections?: number;
+  /** Content sections where >= 4 bordered/shaded boxes cover > 70% of section area. */
+  overBoxedSections?: number;
+  /** Multi-block content sections with cramped vertical padding (< 48px top or bottom). */
+  crampedPaddingSections?: number;
+  /** Share (0..1) of visible interactive controls that define a non-zero CSS transition. */
+  interactiveWithTransitionRatio?: number;
+  /** Number of @keyframes rules found across accessible stylesheets. */
+  cssKeyframeCount?: number;
+  /** Concrete image craft defects (upscaling, aspect squashing, low-res hero < 1000px). */
+  photoQualityIssues?: string[];
 }
 
 export interface ContractDriftItem {
@@ -212,7 +241,16 @@ export interface DesignGenome {
   /** Longest consecutive streak of main sections sharing the exact same multi-column grid (e.g. 3-col -> 3-col -> 3-col). */
   repeatedSectionGridStreak?: number;
   macrostructure: string;
-  polarity: "crisp-enterprise" | "swiss-grid" | "split-contrast" | "light-editorial" | "dark-material";
+  polarity:
+    | "warm-craft"
+    | "sunlit-editorial"
+    | "crisp-enterprise"
+    | "swiss-grid"
+    | "split-contrast"
+    | "light-editorial"
+    | "dark-material"
+    | "bold-zine";
+  styleId?: string;
   typographySystem: {
     family: string;
     display: string;
@@ -242,7 +280,7 @@ export interface MediaAssetRecord {
   id: string;
   role: "atmospheric" | "evidentiary";
   query: string;
-  provider: "pexels" | "openverse" | "wikimedia" | "user" | "generated";
+  provider: "pexels" | "unsplash" | "openverse" | "wikimedia" | "user" | "generated";
   localPath: string;
   sourceUrl: string;
   author: string;
@@ -290,7 +328,7 @@ export interface PageSnapshot {
 }
 
 export interface AuditResult {
-  version: "3.1.0";
+  version: "4.0.0";
   target: string;
   mode: SurfaceMode;
   proofClass: ProofClass;
@@ -319,13 +357,15 @@ export interface AuditResult {
     loadedFontFamilies: string[];
     viewports: ViewportMetrics[];
     squintScreenshotPath?: string;
+    midScrollScreenshotPath?: string;
+    hoverScreenshotPath?: string;
   };
   judgePromptPath?: string;
   strangerPromptPath?: string;
 }
 
 export interface CompareResult {
-  version: "3.1.0";
+  version: "4.0.0";
   mode: SurfaceMode;
   timestamp: string;
   before: AuditResult;

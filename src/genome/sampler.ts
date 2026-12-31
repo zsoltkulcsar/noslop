@@ -24,10 +24,19 @@ export interface SampleGenomesOptions {
   brief: string;
   mode?: SurfaceMode;
   proofClass?: Exclude<ProofClass, "auto">;
+  style?: string;
   count?: number;
   ledgerPath?: string;
   excludeLast?: boolean;
   seedOverride?: string;
+}
+
+export interface PopularStyleInfo {
+  id: string;
+  name: string;
+  bestFor: string;
+  polarity: DesignGenome["polarity"];
+  motionGrammar: MotionGrammar;
 }
 
 interface TypographyOption {
@@ -40,7 +49,10 @@ interface TypographyOption {
 
 interface VisualWorldOption {
   id: string;
+  styleId: string;
   name: string;
+  bestFor: string;
+  warmth: "warm" | "cool" | "neutral" | "dark";
   polarity: DesignGenome["polarity"];
   chromeSilhouette: ChromeSilhouette;
   macrostructure: string;
@@ -50,11 +62,72 @@ interface VisualWorldOption {
   signatureDetail: string;
 }
 
-// 5 genuinely distinct Visual Worlds + Chrome Silhouettes — NO Wave-2 beige/rust bias, NO industry hardcoding!
+// 7 curated, emotionally distinct Visual Worlds / Popular Style Presets (selectable via --style or /noslop style <id>).
 const VISUAL_WORLDS: VisualWorldOption[] = [
   {
+    id: "warm-craft-atelier",
+    styleId: "warm-craft",
+    name: "Warm Craft Atelier",
+    bestFor: "Cafes, bakeries, workshops, boutiques, studios, artisan food & drink",
+    warmth: "warm",
+    polarity: "warm-craft",
+    chromeSilhouette: "minimal-inline-header",
+    macrostructure: "warm-editorial-split",
+    motionGrammar: "calm-organic",
+    colorDirection: {
+      name: "Unbleached Warm Linen + Espresso Charcoal + Roasted Terracotta/Brass",
+      heroBg: "#F6F1E7",
+      heroInk: "#1E1815",
+      bodyBg: "#F6F1E7",
+      surface: "#EDE5D8",
+      ink: "#1E1815",
+      muted: "#574B42",
+      accent: "#A84422",
+      accentInk: "#FFFFFF",
+      deriveFromHeroPhoto: true,
+    },
+    focalTemplate: {
+      "photo-led": "Airy warm linen opening pairing expressive serif headline + cohesive warm-lit photography or bespoke craft illustration",
+      "artifact-led": "Warm editorial statement introducing a calm, tactile interactive tool framed on soft stone",
+      "editorial-led": "Spacious book-like linen spread with generous margins, italic emphasis, and unhurried pacing",
+    },
+    signatureDetail: "Warm tonal surface steps (zero harsh black borders), subtle scroll choreography, and 1 bespoke tactile brand emblem",
+  },
+  {
+    id: "sunlit-wellness-editorial",
+    styleId: "sunlit-editorial",
+    name: "Sunlit Botanical & Wellness Editorial",
+    bestFor: "Physiotherapy, dental, clinics, wellness, retreats, healthcare, boutique hospitality",
+    warmth: "warm",
+    polarity: "sunlit-editorial",
+    chromeSilhouette: "minimal-inline-header",
+    macrostructure: "calm-sunlit-asymmetry",
+    motionGrammar: "calm-organic",
+    colorDirection: {
+      name: "Sunlit Chalk + Deep Pine Ink + Oat Stone + Calm Sage Accent",
+      heroBg: "#FAF8F3",
+      heroInk: "#172B22",
+      bodyBg: "#FAF8F3",
+      surface: "#EFECE3",
+      ink: "#172B22",
+      muted: "#4A5D54",
+      accent: "#1F624C",
+      accentInk: "#FFFFFF",
+      deriveFromHeroPhoto: true,
+    },
+    focalTemplate: {
+      "photo-led": "Luminous sunlit hero with generous breathing room, calm pine serif/humanist type, and warm daylight photography or anatomical line craft",
+      "artifact-led": "Calm daylight clinical/wellness entry leading into a clean, reassuring interactive assessment",
+      "editorial-led": "Quiet, airy editorial canvas with calm sage accents and effortless scanning rhythm",
+    },
+    signatureDetail: "Soft organic curves, generous 88px+ vertical section breathing room, and reassuring calm-organic reveals",
+  },
+  {
     id: "crisp-modern-enterprise",
+    styleId: "modern-enterprise",
     name: "Crisp Modern Enterprise",
+    bestFor: "B2B logistics, finance, SaaS, dispatch, operations, commercial services",
+    warmth: "cool",
     polarity: "crisp-enterprise",
     chromeSilhouette: "minimal-inline-header",
     macrostructure: "asymmetric-framed-hero",
@@ -80,7 +153,10 @@ const VISUAL_WORLDS: VisualWorldOption[] = [
   },
   {
     id: "stark-swiss-grid",
+    styleId: "swiss-grid",
     name: "Stark Swiss Architectural Grid",
+    bestFor: "Architecture, engineering, industrial design, technical agencies, portfolios",
+    warmth: "cool",
     polarity: "swiss-grid",
     chromeSilhouette: "editorial-masthead",
     macrostructure: "swiss-modular-grid",
@@ -106,83 +182,102 @@ const VISUAL_WORLDS: VisualWorldOption[] = [
   },
   {
     id: "high-contrast-band-split",
-    name: "Deep Horizon Hero into Daylight Workbench",
+    styleId: "split-cinema",
+    name: "Full-Bleed Atmospheric Hero into Daylight",
+    bestFor: "Flagship clinics, hotels, travel, automotive, high-trust consumer brands",
+    warmth: "neutral",
     polarity: "split-contrast",
     chromeSilhouette: "transparent-overlay-nav",
     macrostructure: "hero-into-workbench",
-    motionGrammar: "kinetic-precision",
-    colorDirection: {
-      name: "Deep Maritime Sapphire Hero -> Pure White Workbench + Signal Emerald",
-      heroBg: "#081C30",
-      heroInk: "#FFFFFF",
-      bodyBg: "#FFFFFF",
-      surface: "#F2F6FA",
-      ink: "#0A1929",
-      muted: "#334E68",
-      accent: "#007A4D",
-      accentInk: "#FFFFFF",
-      deriveFromHeroPhoto: true,
-    },
-    focalTemplate: {
-      "photo-led": "Panoramic maritime/architectural visual across a deep navy top band with an interactive operational strip docked cleanly to its base",
-      "artifact-led": "Deep sapphire opening band snapping cleanly into a high-density pure-white interactive workbench",
-      "editorial-led": "High-contrast navy opening manifesto snapping directly into a crisp bright ledger",
-    },
-    signatureDetail: "Sharp dark-to-white horizon transition + varied horizontal strips (never repeating identical 50/50 split headers)",
-  },
-  {
-    id: "full-bleed-editorial",
-    name: "Full-Bleed Photographic Editorial",
-    polarity: "light-editorial",
-    chromeSilhouette: "transparent-overlay-nav",
-    macrostructure: "full-bleed-atmospheric-plate",
     motionGrammar: "calm-organic",
     colorDirection: {
-      name: "Photo-Derived Atmospheric Hero + Clean Daylight Canvas",
-      heroBg: "#1A2226",
+      name: "Deep Atmospheric Hero -> Crisp Daylight Canvas + Signature Accent",
+      heroBg: "#0D1B2A",
       heroInk: "#FFFFFF",
-      bodyBg: "#FAFAFA",
-      surface: "#FFFFFF",
-      ink: "#111827",
-      muted: "#374151",
-      accent: "#1D4ED8",
+      bodyBg: "#FFFFFF",
+      surface: "#F3F6F9",
+      ink: "#0F172A",
+      muted: "#475569",
+      accent: "#0F766E",
       accentInk: "#FFFFFF",
       deriveFromHeroPhoto: true,
     },
     focalTemplate: {
-      "photo-led": "Edge-to-edge full-bleed atmospheric photography with clean transparent overlay nav and luminous daylight chapters below",
-      "artifact-led": "Full-width atmospheric header anchoring a live interactive product proof directly beneath",
-      "editorial-led": "Full-bleed tonal poster band with monumental display typography and calm reading rhythm",
+      "photo-led": "Immersive full-viewport atmospheric opening band transitioning smoothly into bright, calm daylight chapters below",
+      "artifact-led": "Deep sapphire opening band snapping cleanly into a high-density pure-white interactive workbench",
+      "editorial-led": "High-contrast atmospheric manifesto opening directly into a spacious daylight narrative",
     },
-    signatureDetail: "650ms clip-path photo unveil + transparent overlay nav settling cleanly on scroll",
+    signatureDetail: "Cinematic dark-to-daylight horizon transition + transparent overlay header settling cleanly on scroll",
   },
   {
     id: "dark-material-atelier",
+    styleId: "dark-atelier",
     name: "Dark Material Studio",
+    bestFor: "Developer tools, AI products, hardware, audio, luxury watches, dark SaaS",
+    warmth: "dark",
     polarity: "dark-material",
     chromeSilhouette: "split-rail-nav",
     macrostructure: "split-height-showcase",
     motionGrammar: "tactile-physical",
     colorDirection: {
-      name: "Deep Obsidian Slate + Pure Chalk Ink + Crisp Signal Accent",
-      heroBg: "#0D1117",
-      heroInk: "#F8FAFC",
-      bodyBg: "#0D1117",
-      surface: "#161B22",
-      ink: "#F8FAFC",
-      muted: "#CBD5E1", // High-contrast cool chalk secondary (avoids perma_dark muted grey!)
+      name: "Tinted Obsidian + Lighter Elevated Surfaces + Chalk Ink + Crisp Accent",
+      heroBg: "#09090B",
+      heroInk: "#FAFAFA",
+      bodyBg: "#09090B",
+      surface: "#18181B",
+      ink: "#FAFAFA",
+      muted: "#CBD5E1",
       accent: "#22C55E",
       accentInk: "#052E16",
       deriveFromHeroPhoto: true,
     },
     focalTemplate: {
-      "photo-led": "Asymmetric dark studio showcase pairing high-contrast macro photography with tactile controls",
-      "artifact-led": "High-contrast obsidian studio canvas spotlighting a live interactive artifact or code/CLI workbench",
-      "editorial-led": "Crisp dark studio monograph with generous whitespace and sculptural tonal stepping",
+      "photo-led": "Asymmetric dark studio showcase pairing moody macro photography with crisp elevated controls",
+      "artifact-led": "High-contrast obsidian studio canvas spotlighting a live interactive artifact or CLI workbench",
+      "editorial-led": "Crisp dark studio monograph with generous whitespace and lightness-stepped elevation",
     },
-    signatureDetail: "Tactile state crossfades, 1.03x masked media hover zoom, crisp 1px structural dividers",
+    signatureDetail: "Elevation via surface lightness (#09090B -> #18181B -> #27272A), tactile hover micro-motion, crisp 1px hairlines",
+  },
+  {
+    id: "indie-editorial-zine",
+    styleId: "bold-zine",
+    name: "Indie Editorial Zine",
+    bestFor: "Independent shops, events, cycling/skate/music culture, creative studios",
+    warmth: "neutral",
+    polarity: "bold-zine",
+    chromeSilhouette: "minimal-inline-header",
+    macrostructure: "poster-editorial-split",
+    motionGrammar: "tactile-physical",
+    colorDirection: {
+      name: "Poster Off-White + Pitch Ink + Punchy Editorial Accent",
+      heroBg: "#FAFAF7",
+      heroInk: "#0A0A0A",
+      bodyBg: "#FAFAF7",
+      surface: "#F1F1EC",
+      ink: "#0A0A0A",
+      muted: "#404040",
+      accent: "#C8371D",
+      accentInk: "#FFFFFF",
+      deriveFromHeroPhoto: false,
+    },
+    focalTemplate: {
+      "photo-led": "Oversized poster typography paired with crisp documentary photography and a tactile sticker/stamp accent",
+      "artifact-led": "Bold poster statement anchoring a punchy, tactile interactive experience",
+      "editorial-led": "High-energy print zine layout with bold typographic contrast and rhythmic full-width ticker/rail breaks",
+    },
+    signatureDetail: "Monumental display scale, tactile sticker/seal badge, and crisp high-contrast horizontal journey rails",
   },
 ];
+
+export function listPopularStyles(): PopularStyleInfo[] {
+  return VISUAL_WORLDS.map((w) => ({
+    id: w.styleId,
+    name: w.name,
+    bestFor: w.bestFor,
+    polarity: w.polarity,
+    motionGrammar: w.motionGrammar,
+  }));
+}
 
 // Commercial-safe OFL typography pairings — NO Design Slop Cop templated fonts, NO mandatory IBM Plex Mono on every brand!
 const TYPOGRAPHY_OPTIONS: TypographyOption[] = [
@@ -298,6 +393,21 @@ export function sampleGenomes(options: SampleGenomesOptions): DesignGenome[] {
   const freshWorlds = VISUAL_WORLDS.filter((w) => !blockedChromes.has(w.chromeSilhouette));
   const worldPool = freshWorlds.length >= count ? freshWorlds : VISUAL_WORLDS;
 
+  // Brief-aware emotional affinity: warm craft/hospitality/wellness briefs open with an emotionally congruent warm/sunlit world!
+  const lowerBrief = options.brief.toLowerCase();
+  const wantsWarmWorld = /\b(?:coffee|espresso|bakery|cafe|bike|bicycle|workshop|craft|clinic|physio|therapy|dental|wellness|massage|pilates|yoga|hotel|vineyard|restaurant|boutique|salon|florist|studio|spa)\b/.test(
+    lowerBrief
+  );
+  const requestedStyle = options.style
+    ? VISUAL_WORLDS.find(
+        (w) => w.styleId === options.style!.toLowerCase() || w.id === options.style!.toLowerCase()
+      )
+    : undefined;
+  if (options.style && !requestedStyle) {
+    const valid = VISUAL_WORLDS.map((w) => w.styleId).join(", ");
+    throw new Error(`Unknown --style '${options.style}'. Choose one of: ${valid}`);
+  }
+
   const freshFonts = TYPOGRAPHY_OPTIONS.filter(
     (t) => !blockedDisplayFonts.has(t.display.toLowerCase())
   );
@@ -313,15 +423,22 @@ export function sampleGenomes(options: SampleGenomesOptions): DesignGenome[] {
     const b0 = digest[(i * 3) % digest.length];
     const b1 = digest[(i * 3 + 1) % digest.length];
 
-    let candidates = worldPool.filter(
-      (w) => !usedWorldIds.has(w.id) && !usedPolarities.has(w.polarity)
-    );
-    if (candidates.length === 0) {
-      candidates = worldPool.filter((w) => !usedWorldIds.has(w.id));
+    let world: VisualWorldOption;
+    if (i === 0 && requestedStyle) {
+      world = requestedStyle;
+    } else if (i === 0 && wantsWarmWorld && mode !== "operate") {
+      const warmCandidates = VISUAL_WORLDS.filter((w) => w.warmth === "warm");
+      world = warmCandidates[b0 % warmCandidates.length];
+    } else {
+      let candidates = worldPool.filter(
+        (w) => !usedWorldIds.has(w.id) && !usedPolarities.has(w.polarity)
+      );
+      if (candidates.length === 0) {
+        candidates = worldPool.filter((w) => !usedWorldIds.has(w.id));
+      }
+      if (candidates.length === 0) candidates = VISUAL_WORLDS;
+      world = candidates[b0 % candidates.length];
     }
-    if (candidates.length === 0) candidates = VISUAL_WORLDS;
-
-    const world = candidates[b0 % candidates.length];
     usedWorldIds.add(world.id);
     usedPolarities.add(world.polarity);
 
@@ -333,6 +450,7 @@ export function sampleGenomes(options: SampleGenomesOptions): DesignGenome[] {
 
     genomes.push({
       seed: `${seedHex}-${String.fromCharCode(65 + i)}`,
+      styleId: world.styleId,
       mode,
       proofClass,
       visualWorld: world.name,
@@ -462,7 +580,7 @@ function estimateLumFromHex(hex: string, polarity: DesignFingerprint["polarity"]
 
 function perceptualDistanceToCentroid(fp: DesignFingerprint, c: GenericCentroid): number {
   const lum = fp.perceptual?.meanLuminance ?? estimateLumFromHex(fp.bgHex, fp.polarity);
-  const mediaCov = fp.perceptual?.heroMediaCoverage ?? 0;
+  const mediaCov = fp.perceptual?.heroVisualRichness ?? fp.perceptual?.heroMediaCoverage ?? 0;
 
   const lumDist = Math.min(1, Math.abs(lum - c.meanLuminance) * 1.4);
   const mediaDist = Math.min(1, Math.abs(mediaCov - c.heroMediaCoverage) * 2.2);

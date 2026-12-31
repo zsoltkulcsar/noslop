@@ -5,6 +5,7 @@ export interface MediaCommandOptions {
   count?: number;
   orientation?: "landscape" | "portrait" | "square";
   role?: "atmospheric" | "evidentiary";
+  allowCommons?: boolean;
   out?: string;
   json?: boolean;
 }
@@ -15,6 +16,7 @@ export async function runMediaCommand(options: MediaCommandOptions): Promise<voi
     count: options.count ?? 3,
     orientation: options.orientation ?? "landscape",
     role: options.role ?? "atmospheric",
+    allowCommons: options.allowCommons ?? false,
     outDir: options.out ?? "assets",
   });
 
@@ -24,7 +26,14 @@ export async function runMediaCommand(options: MediaCommandOptions): Promise<voi
   }
 
   console.log("");
-  console.log(`Fetched ${result.assets.length} licensed ${options.role ?? "atmospheric"} asset(s) for "${options.query}"`);
+  if (result.status === "no-curated-provider") {
+    console.log("noslop media: skipped uncurated stock fallback (Plywood Veto active).");
+    console.log(`  ${result.recommendation}`);
+    console.log("");
+    return;
+  }
+
+  console.log(`Fetched ${result.assets.length} curated ${options.role ?? "atmospheric"} asset(s) for "${options.query}"`);
   for (const a of result.assets) {
     console.log(`  - ${a.localPath} (${a.width ?? "?"}x${a.height ?? "?"}, ${a.provider}: ${a.license} by ${a.author})`);
   }

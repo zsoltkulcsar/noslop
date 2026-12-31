@@ -1,6 +1,6 @@
 {
   "name": "noslop",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "description": "Open-source AI Design Director skillset, Design Genome sampler, Design Slop Cop 14-signal + axe-core Playwright verifier, and blinded cross-vendor visual judge.",
   "type": "module",
   "bin": {

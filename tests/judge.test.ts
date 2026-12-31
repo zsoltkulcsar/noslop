@@ -31,8 +31,9 @@ describe("100% tool-blind visual judge prompts", () => {
     });
 
     expect(prompt).toContain("H — Client-Ready");
-    expect(prompt).toContain("D5 — Brief Fit & Distinctiveness");
-    expect(prompt).toContain("1-Second Logo-Swap Test");
+    expect(prompt).toContain("Cold Human Read (0–10)");
+    expect(prompt).toContain("Plywood Veto");
+    expect(prompt).toContain("Copy & Logo-Swap Test");
     expect(prompt).toContain("Architectural lighting studio in Copenhagen");
 
     for (const token of FORBIDDEN_BLIND_TOKENS) {

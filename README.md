@@ -2,13 +2,13 @@
 
 **An open-source AI Design Director skillset, pre-code `DESIGN.md` linter, seeded Visual World sampler, Playwright + axe-core verifier, and blinded cross-vendor visual judge for non-designers.**
 
-![Version](https://img.shields.io/badge/version-3.1.0-111827)
+![Version](https://img.shields.io/badge/version-4.0.0-111827)
 ![Node](https://img.shields.io/badge/node-%3E%3D20.0.0-006838)
-![Tests](https://img.shields.io/badge/vitest-32%20passing-006838)
-![Skill Size](https://img.shields.io/badge/SKILL.md-30%20lines-1d4ed8)
+![Tests](https://img.shields.io/badge/vitest-37%20passing-006838)
+![Skill Size](https://img.shields.io/badge/SKILL.md-35%20lines-1d4ed8)
 ![License](https://img.shields.io/badge/license-MIT-4b5563)
 
-Give `noslop` a plain-English business outline. Instead of recycling purple SaaS templates, collapsing into cream-and-rust "editorial" clones, or burying your coding agent in 1,000 lines of contradictory style rules, `noslop` combines a **30-line domain-agnostic skill** with **deterministic TypeScript + Playwright verification** grounded in empirical benchmark data.
+Give `noslop` a plain-English business outline — or pick a popular style directly via `/noslop style <preset>` (`npx noslop genome --style <id>`). Instead of chasing sterile `0/100` checklists or burying your coding agent in 1,000 lines of rules, **`noslop` v4.0 ("Taste-First Design Director")** puts **emotional congruence, cohesive art direction, breathing room, living motion, and blinded Taste Hillclimb loops** first — backed by deterministic Playwright + axe-core verification.
 
 ## Contents
 
@@ -104,6 +104,22 @@ flowchart LR
     H --> I["noslop audit --contract DESIGN.md\n(Playwright Gate 1 + Spec-to-DOM + Squint + 14 Slop Cop)"]
     I --> J["noslop judge --stranger / --exec claude|codex\n(5-Second Stranger + Tool-Blind Review)"]
 ```
+
+---
+
+### Popular Style Presets (`/noslop style <id>` or `npx noslop genome --style <id>`)
+
+Run `npx noslop genome --list-styles` or pick a proven aesthetic direction directly:
+
+| Style ID | Aesthetic Direction | Best For |
+| :--- | :--- | :--- |
+| `warm-craft` | Warm linen, espresso ink, roasted terracotta/brass, organic warmth | Cafes, workshops, bakeries, boutiques, artisan brands |
+| `sunlit-editorial` | Sunlit chalk, deep pine ink, soft oat stone, calm breathing room | Physiotherapy, dental, clinics, wellness, hospitality |
+| `modern-enterprise` | Pure white, cool ice surfaces, maritime navy + brand primary | B2B logistics, finance, SaaS, dispatch, operations |
+| `swiss-grid` | Stark white, jet black, 1px architectural hairlines, cobalt/vermilion | Architecture, engineering, technical studios |
+| `split-cinema` | Full-bleed atmospheric opening transitioning smoothly into daylight | Flagship clinics, hotels, travel, launches |
+| `dark-atelier` | Tinted obsidian `#09090B -> #18181B` lightness-stepped dark studio | Developer tools, AI products, hardware, luxury |
+| `bold-zine` | Monumental condensed poster type, tactile sticker seal, B&W photo | Indie shops, events, creative agencies |
 
 ---
 
@@ -298,7 +314,7 @@ noslop/
 ```bash
 npm run typecheck   # Strict TypeScript type checking
 npm run build       # Compile TypeScript to dist/
-npm test            # Run all 32 Vitest tests across 6 suites (including W1 behavioral evals)
+npm test            # Run all 37 Vitest tests across 7 suites (including v4.0 taste, anti-stuffing & W1 evals)
 npm pack --dry-run  # Inspect published package contents (dist/, skills/, README.md, LICENSE)
 ```
 

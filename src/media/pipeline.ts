@@ -7,13 +7,14 @@ export interface MediaSearchOptions {
   count?: number;
   orientation?: "landscape" | "portrait" | "square";
   role?: "atmospheric" | "evidentiary";
+  allowCommons?: boolean;
   outDir?: string;
   env?: NodeJS.ProcessEnv;
 }
 
 interface CandidatePhoto {
   id: string;
-  provider: "pexels" | "openverse" | "wikimedia";
+  provider: "pexels" | "unsplash" | "openverse" | "wikimedia";
   downloadUrl: string;
   sourceUrl: string;
   author: string;
@@ -70,7 +71,7 @@ async function searchPexels(
   };
 
   return (data.photos ?? [])
-    .filter((p) => p.width >= 900 && matchesOrientation(p.width, p.height, orientation))
+    .filter((p) => p.width >= 1200 && p.height >= 800 && matchesOrientation(p.width, p.height, orientation))
     .slice(0, count)
     .map((p) => ({
       id: `pexels-${p.id}`,
@@ -79,6 +80,51 @@ async function searchPexels(
       sourceUrl: p.url,
       author: p.photographer || "Pexels contributor",
       license: "Pexels License (Free commercial use)",
+      width: p.width,
+      height: p.height,
+      ext: ".jpg",
+    }))
+    .filter((p) => Boolean(p.downloadUrl));
+}
+
+async function searchUnsplash(
+  query: string,
+  count: number,
+  orientation: "landscape" | "portrait" | "square" | undefined,
+  apiKey: string
+): Promise<CandidatePhoto[]> {
+  const url = new URL("https://api.unsplash.com/search/photos");
+  url.searchParams.set("query", query);
+  url.searchParams.set("per_page", String(Math.max(count * 2, 6)));
+  if (orientation) {
+    url.searchParams.set("orientation", orientation === "square" ? "squarish" : orientation);
+  }
+
+  const res = await fetch(url, {
+    headers: { Authorization: `Client-ID ${apiKey}`, "User-Agent": "noslop-media/4.0" },
+  });
+  if (!res.ok) return [];
+  const data = (await res.json()) as {
+    results?: Array<{
+      id: string;
+      width: number;
+      height: number;
+      links?: { html?: string };
+      user?: { name?: string };
+      urls?: { regular?: string; full?: string };
+    }>;
+  };
+
+  return (data.results ?? [])
+    .filter((p) => p.width >= 1200 && p.height >= 800 && matchesOrientation(p.width, p.height, orientation))
+    .slice(0, count)
+    .map((p) => ({
+      id: `unsplash-${p.id}`,
+      provider: "unsplash" as const,
+      downloadUrl: p.urls?.regular || p.urls?.full || "",
+      sourceUrl: p.links?.html || "https://unsplash.com",
+      author: p.user?.name || "Unsplash contributor",
+      license: "Unsplash License (Free commercial use)",
       width: p.width,
       height: p.height,
       ext: ".jpg",
@@ -217,13 +263,14 @@ async function searchWikimediaCommons(
   const out: CandidatePhoto[] = [];
 
   for (const page of pages) {
+    if (/(?:screenshot|diagram|map|logo|icon|sign|plaque|museum|exhibit|scan|crop|cutout)/i.test(page.title)) continue;
     const info = page.imageinfo?.[0];
     if (!info) continue;
     const mime = (info.mime ?? "").toLowerCase();
     if (!mime.includes("jpeg") && !mime.includes("png") && !mime.includes("webp")) continue;
     const w = info.width ?? 0;
     const h = info.height ?? 0;
-    if (w < 800 || h < 500) continue;
+    if (w < 1200 || h < 800) continue;
     if (!matchesOrientation(w, h, orientation)) continue;
 
     const license = info.extmetadata?.LicenseShortName?.value?.replace(/<[^>]+>/g, "").trim() ?? "";
@@ -253,6 +300,8 @@ async function searchWikimediaCommons(
 }
 
 export async function fetchMediaAssets(options: MediaSearchOptions): Promise<{
+  status: "ok" | "no-curated-provider";
+  recommendation?: string;
   assets: MediaAssetRecord[];
   manifestPath: string;
 }> {
@@ -267,11 +316,33 @@ export async function fetchMediaAssets(options: MediaSearchOptions): Promise<{
     );
   }
 
+  // v4.0 Visual Asset Quality Rule (Steve Jobs Plywood Veto):
+  // Never silently dump amateur Openverse/Wikimedia snapshots when no curated provider key is set!
+  const hasCuratedKey = Boolean(env.PEXELS_API_KEY || env.UNSPLASH_API_KEY);
+  if (!hasCuratedKey && !options.allowCommons) {
+    return {
+      status: "no-curated-provider",
+      recommendation:
+        "No PEXELS_API_KEY or UNSPLASH_API_KEY configured. Avoid amateur Wikimedia snapshots — use client-supplied photography, bespoke AI art plates matched to DESIGN.md, or cohesive custom SVG/editorial artwork (or pass --allow-commons to explicitly opt into vetted Wikimedia/Openverse).",
+      assets: [],
+      manifestPath: path.join(outDir, "media.json"),
+    };
+  }
+
   let candidates: CandidatePhoto[] = [];
   if (env.PEXELS_API_KEY) {
     candidates = await searchPexels(options.query, count, options.orientation, env.PEXELS_API_KEY);
   }
-  if (candidates.length < count) {
+  if (candidates.length < count && env.UNSPLASH_API_KEY) {
+    const un = await searchUnsplash(
+      options.query,
+      count - candidates.length,
+      options.orientation,
+      env.UNSPLASH_API_KEY
+    );
+    candidates = [...candidates, ...un];
+  }
+  if (candidates.length < count && options.allowCommons) {
     const ov = await searchOpenverse(
       options.query,
       count - candidates.length,
@@ -279,7 +350,7 @@ export async function fetchMediaAssets(options: MediaSearchOptions): Promise<{
     );
     candidates = [...candidates, ...ov];
   }
-  if (candidates.length < count) {
+  if (candidates.length < count && options.allowCommons) {
     const wm = await searchWikimediaCommons(
       options.query,
       count - candidates.length,
@@ -332,5 +403,5 @@ export async function fetchMediaAssets(options: MediaSearchOptions): Promise<{
   const merged = [...existing.filter((e) => !assets.some((a) => a.localPath === e.localPath)), ...assets];
   fs.writeFileSync(manifestPath, JSON.stringify(merged, null, 2) + "\n", "utf-8");
 
-  return { assets, manifestPath };
+  return { status: "ok", assets, manifestPath };
 }

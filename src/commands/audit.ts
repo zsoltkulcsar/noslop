@@ -55,7 +55,7 @@ export function evaluateFullAudit(
       : 0;
 
   return {
-    version: "3.1.0",
+    version: "4.0.0",
     target: snapshot.url,
     mode,
     proofClass,
@@ -77,6 +77,8 @@ export function evaluateFullAudit(
       loadedFontFamilies: snapshot.loadedFontFamilies,
       viewports: snapshot.viewports,
       squintScreenshotPath: snapshot.fingerprint.perceptual?.squintScreenshotPath,
+      midScrollScreenshotPath: snapshot.fingerprint.perceptual?.midScrollScreenshotPath,
+      hoverScreenshotPath: snapshot.fingerprint.perceptual?.hoverScreenshotPath,
     },
   };
 }
@@ -124,6 +126,8 @@ export async function runAuditCommand(
   const desktopFullCandidate = path.join(shotsDir, "desktop-full.png");
   const desktopFullShot = fs.existsSync(desktopFullCandidate) ? desktopFullCandidate : undefined;
   const squintShot = snapshot.fingerprint.perceptual?.squintScreenshotPath;
+  const midScrollShot = snapshot.fingerprint.perceptual?.midScrollScreenshotPath;
+  const hoverShot = snapshot.fingerprint.perceptual?.hoverScreenshotPath;
   const mobileShot = snapshot.viewports.find((v) => v.name === "mobile")?.screenshotPath;
   const tabletShot = snapshot.viewports.find((v) => v.name === "tablet")?.screenshotPath;
 
@@ -134,6 +138,8 @@ export async function runAuditCommand(
       brief: options.brief,
       desktopShot,
       desktopFullShot,
+      midScrollShot,
+      hoverShot,
       squintShot,
       mobileShot,
       tabletShot,

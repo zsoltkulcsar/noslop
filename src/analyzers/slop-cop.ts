@@ -1,6 +1,6 @@
 import type { RawSlopCopExtract, SlopCopResult, SlopCopSignal } from "../types.js";
 
-export const TEMPLATED_DISPLAY_FONTS = ["space grotesk", "instrument serif", "geist", "syne", "fraunces"] as const;
+export const TEMPLATED_DISPLAY_FONTS = ["space grotesk", "geist", "syne"] as const;
 
 export function evaluateSlopCop(raw: RawSlopCopExtract): SlopCopResult {
   const signals: SlopCopSignal[] = [];

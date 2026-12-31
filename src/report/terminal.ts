@@ -20,11 +20,11 @@ function colorSlopScore(score: number): string {
 export function formatAuditTerminal(result: AuditResult, reportDir?: string): string {
   const lines: string[] = [];
   const gateStatus = result.gate1.passed
-    ? `${ANSI.green}${ANSI.bold}PASS${ANSI.reset}`
-    : `${ANSI.red}${ANSI.bold}FAIL (${result.gate1.hardErrorCount} hard error(s))${ANSI.reset}`;
+    ? `${ANSI.green}${ANSI.bold}HYGIENE FLOOR CLEAR${ANSI.reset} ${ANSI.dim}(0 blockers — run Taste Hillclimb / Visual Judge next)${ANSI.reset}`
+    : `${ANSI.red}${ANSI.bold}BLOCKED (${result.gate1.hardErrorCount} hard error(s))${ANSI.reset}`;
 
   lines.push("");
-  lines.push(`${ANSI.bold}noslop v3.1 — Two-Tier Runtime, Contract, Slop Cop & Uniqueness Audit${ANSI.reset}`);
+  lines.push(`${ANSI.bold}noslop v4.0 — Hygiene Floor, Contract, Feel & Taste Audit${ANSI.reset}`);
   lines.push(`${ANSI.dim}Target:${ANSI.reset}        ${result.target}`);
   lines.push(`${ANSI.dim}Surface Mode:${ANSI.reset}  ${result.mode} · Proof Class: ${result.proofClass ?? "auto"}`);
   lines.push(`${ANSI.dim}Gate 1 (A11y):${ANSI.reset} ${gateStatus} · ${result.gate1.warningCount} warning(s) · ${result.gate1.axeViolations.length} axe rule(s)`);
@@ -111,7 +111,7 @@ export function formatCompareTerminal(compare: CompareResult, reportPath?: strin
 
   const lines: string[] = [
     "",
-    `${ANSI.bold}noslop v3.1 — Before vs. After Comparison (${compare.mode})${ANSI.reset}`,
+    `${ANSI.bold}noslop v4.0 — Before vs. After Comparison (${compare.mode})${ANSI.reset}`,
     `${ANSI.dim}Gate 1 Errors:${ANSI.reset}    ${compare.gate1Diff.beforeHardErrors} -> ${compare.gate1Diff.afterHardErrors} (${errColor}${errDelta > 0 ? "+" : ""}${errDelta}${ANSI.reset})`,
     `${ANSI.dim}Design Slop Cop:${ANSI.reset}  ${colorSlopScore(compare.slopCopDiff.beforeScore)} -> ${colorSlopScore(compare.slopCopDiff.afterScore)} (${slopColor}${slopDelta > 0 ? "+" : ""}${slopDelta}${ANSI.reset}, lower is better)`,
     `${ANSI.dim}WCAG Axe Rules:${ANSI.reset}   ${compare.axeDiff.beforeCount} -> ${compare.axeDiff.afterCount}`,

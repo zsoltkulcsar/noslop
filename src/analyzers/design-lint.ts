@@ -9,7 +9,7 @@ export interface DesignLintIssue {
 }
 
 export interface DesignLintResult {
-  version: "3.1.0";
+  version: "4.0.0";
   file: string;
   passed: boolean;
   errorCount: number;
@@ -142,12 +142,12 @@ export function lintDesignMarkdown(content: string, filePath = "DESIGN.md"): Des
           fix: "Darken primary ink or lighten background until contrast is at least 7:1 (target >= 10:1 for crisp prose).",
           evidence: `${ratio}:1`,
         });
-      } else if (ratio < 7.0) {
+      } else if (ratio < 5.5) {
         issues.push({
           id: "timid-ink-contrast",
           severity: "warn",
-          message: `Primary ink (${ink}) on background (${bg}) is readable (${ratio}:1) but timid; washed-out body text lowers perceived craft.`,
-          fix: "Raise primary prose contrast to >= 10:1 for crisp, high-craft legibility.",
+          message: `Primary ink (${ink}) on background (${bg}) is readable (${ratio}:1) but low-margin; washed-out body text lowers perceived craft.`,
+          fix: "Raise primary prose contrast to >= 7:1 for crisp legibility (warm espresso/charcoal ink works cleanly on warm linen).",
           evidence: `${ratio}:1`,
         });
       }
@@ -197,19 +197,26 @@ export function lintDesignMarkdown(content: string, filePath = "DESIGN.md"): Des
     });
   }
 
-  // Anti-Wave-2 check: warm cream + rust + serif
+  // Context-gated Wave-2 check: warm cream + rust + serif is authentic on warm craft/hospitality/wellness brands,
+  // and only flags as AI slop when misapplied to B2B SaaS / software / operate consoles.
   const isSerif = Boolean(
     displayFont &&
       /\b(?:serif|baskerville|fraunces|instrument serif|newsreader|playfair|spectral|georgia|garamond|lora)\b/i.test(
         displayFont
       )
   );
-  if (bg && accent && isWarmCreamHex(bg) && isRustTerracottaHex(accent) && isSerif) {
+  const looksLikeTechOrOperate =
+    surfaceMode === "operate" ||
+    /\b(?:saas|api|cloud|devops|analytics|crm|cybersecurity|kubernetes|fintech|dashboard|b2b software)\b/i.test(content);
+  const looksWarmCraftDomain = /\b(?:warm-craft|sunlit|coffee|espresso|cafe|bakery|bike|bicycle|workshop|craft|clinic|physio|therapy|wellness|hotel|hospitality|restaurant|wine|studio|editorial)\b/i.test(
+    content
+  );
+  if (bg && accent && isWarmCreamHex(bg) && isRustTerracottaHex(accent) && isSerif && looksLikeTechOrOperate && !looksWarmCraftDomain) {
     issues.push({
       id: "wave2-editorial-palette",
       severity: "warn",
-      message: `Wave-2 AI editorial cliché detected: warm cream (${bg}) + rust (${accent}) + serif (${displayFont}).`,
-      fix: "Confirm this warm editorial palette genuinely belongs to the brand; otherwise use crisp pure-white/cool-slate or brand-native colors.",
+      message: `Wave-2 AI editorial cliché detected on a software/operate spec: warm cream (${bg}) + rust (${accent}) + serif (${displayFont}).`,
+      fix: "Warm editorial palettes fit craft/hospitality brands; for software/operate workspaces, derive crisp daylight or dark studio tokens from the product.",
       evidence: `${bg} + ${accent} + ${displayFont}`,
     });
   }
@@ -279,7 +286,7 @@ export function lintDesignMarkdown(content: string, filePath = "DESIGN.md"): Des
   const warningCount = issues.length - errorCount;
 
   return {
-    version: "3.1.0",
+    version: "4.0.0",
     file: filePath,
     passed: errorCount === 0,
     errorCount,

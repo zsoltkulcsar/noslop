@@ -41,13 +41,15 @@ body: "Inter"
     expect(res1.issues.some((i) => i.id === "wave1-purple-accent")).toBe(true);
 
     const wave2 = `---
+surfaceMode: operate
 bodyBg: "#F5F2EA"
 ink: "#13211F"
 accent: "#A94613"
 accentInk: "#FFFFFF"
 display: "Libre Baskerville"
 body: "Public Sans"
----`;
+---
+# B2B SaaS cloud analytics console`;
     const res2 = lintDesignMarkdown(wave2);
     expect(res2.passed).toBe(true);
     expect(res2.issues.some((i) => i.id === "wave2-editorial-palette")).toBe(true);

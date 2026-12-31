@@ -119,7 +119,7 @@ describe("Design Slop Cop 14 deterministic signals", () => {
     expect(res.slopScore).toBe(0);
     expect(res.severityTier).toBe("none");
     expect(TEMPLATED_DISPLAY_FONTS).toContain("space grotesk");
-    expect(TEMPLATED_DISPLAY_FONTS).toContain("fraunces");
+    expect(TEMPLATED_DISPLAY_FONTS).toContain("syne");
   });
 
   it("matches exact Slop Bench formula Math.round(100 * flagged / 14)", () => {
@@ -212,13 +212,15 @@ describe("Gate 1 objective runtime, layout, and WCAG axe checks", () => {
     expect(persuadeResult.passed).toBe(false);
   });
 
-  it("enforces >=15% hero photography ONLY on photo-led proof class (never forces photos on artifact-led or editorial-led)", () => {
+  it("warns softly on barren photo-led hero folds without forcing amateur stock snapshots via hard Gate 1 errors", () => {
     const noPhotoSnap = cleanSnapshot({
+      h1FontSizePx: 40,
       fingerprint: {
         ...cleanSnapshot().fingerprint,
         perceptual: {
           meanLuminance: 0.94,
           heroMediaCoverage: 0,
+          heroVisualRichness: 0,
           layoutBoxHash: "h(0)|t(0)|m(none)|c(0)",
           crudeSvgIllustrationCount: 1,
           chromeSilhouette: "minimal-inline-header",
@@ -227,13 +229,13 @@ describe("Gate 1 objective runtime, layout, and WCAG axe checks", () => {
     });
 
     const photoLed = evaluateGate1(noPhotoSnap, "persuade", "photo-led");
-    expect(photoLed.passed).toBe(false);
-    expect(photoLed.issues.some((i) => i.id === "photo-led-missing-hero-media")).toBe(true);
-    expect(photoLed.issues.some((i) => i.id === "photo-led-crude-svg")).toBe(true);
+    expect(photoLed.passed).toBe(true);
+    expect(photoLed.issues.some((i) => i.id === "barren-hero-fold" && i.severity === "warn")).toBe(true);
 
-    // Artifact-led & editorial-led MUST NOT force photos!
+    // Artifact-led & editorial-led MUST NOT warn about missing hero photos!
     const artifactLed = evaluateGate1(noPhotoSnap, "operate", "artifact-led");
     expect(artifactLed.passed).toBe(true);
+    expect(artifactLed.issues.some((i) => i.id === "barren-hero-fold")).toBe(false);
     const editorialLed = evaluateGate1(noPhotoSnap, "read", "editorial-led");
     expect(editorialLed.passed).toBe(true);
   });

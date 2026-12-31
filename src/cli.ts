@@ -35,7 +35,7 @@ program
   .description(
     "Open-source AI Design Director skillset, Design Genome sampler, Design Slop Cop + axe-core Playwright verifier, and blinded cross-vendor visual judge."
   )
-  .version("3.1.0");
+  .version("4.0.0");
 
 program
   .command("init")
@@ -55,17 +55,24 @@ program
 
 program
   .command("genome")
-  .description("Sample 3 orthogonal Visual Worlds & Chrome Silhouettes from your brief, excluding past runs")
-  .requiredOption("-b, --brief <text>", "Plain-English business outline")
+  .description("Sample 3 orthogonal Visual Worlds & Popular Style Presets from your brief, excluding past runs")
+  .option("-b, --brief <text>", "Plain-English business outline")
   .option("-m, --mode <mode>", "Surface mode: persuade | operate | read | experience", parseMode, "persuade")
   .option("--proof <class>", "Visual proof class: photo-led | artifact-led | editorial-led")
+  .option("--style <preset>", "Popular style preset: warm-craft | sunlit-editorial | modern-enterprise | swiss-grid | split-cinema | dark-atelier | bold-zine")
+  .option("--list-styles", "List all available popular style presets")
   .option("-c, --count <n>", "Number of orthogonal directions to sample", (v) => Number(v), 3)
   .option("--exclude-last", "Exclude last build's chrome silhouette and display font")
   .option("--seed <text>", "Optional seed salt for re-rolling directions")
   .option("--ledger <path>", "Custom ledger JSON path")
   .option("--json", "Print machine-readable JSON")
   .action((opts) => {
-    runGenomeCommand(opts);
+    try {
+      runGenomeCommand(opts);
+    } catch (err) {
+      console.error(`noslop genome failed: ${err instanceof Error ? err.message : String(err)}`);
+      process.exitCode = 1;
+    }
   });
 
 program
@@ -83,11 +90,12 @@ program
 
 program
   .command("media")
-  .description("Fetch licensed atmospheric photography (Pexels or Wikimedia Commons) locally with media.json provenance")
+  .description("Fetch curated atmospheric photography (Pexels or Unsplash) locally with media.json provenance (Plywood Veto blocks uncurated Wikimedia unless --allow-commons)")
   .requiredOption("-q, --query <text>", "Descriptive photographic subject query")
   .option("-c, --count <n>", "Number of images to download (1-8)", (v) => Number(v), 3)
   .option("--orientation <dir>", "landscape | portrait | square", "landscape")
   .option("--role <role>", "atmospheric | evidentiary", "atmospheric")
+  .option("--allow-commons", "Explicitly opt into Wikimedia Commons / Openverse fallback (requires manual visual vetting)")
   .option("-o, --out <dir>", "Output directory for downloaded assets and media.json", "assets")
   .option("--json", "Print machine-readable JSON")
   .action(async (opts) => {

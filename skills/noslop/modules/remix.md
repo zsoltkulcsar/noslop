@@ -1,6 +1,22 @@
-# Module: `remix` — Orthogonal Direction Switch & Best-of-3 Fold Picker
+# Module: `remix` — Popular Style Presets (`/noslop style`), Orthogonal Remix & Best-of-3 Picker
 
-Load this module ONLY when the user invokes `/noslop remix` or explicitly asks to compare 3 visual directions side-by-side before building.
+Load this module ONLY when the user invokes `/noslop style <id>`, `/noslop remix`, or explicitly asks to compare visual directions side-by-side.
+
+## 0. Popular Style Mode (`/noslop style <preset>`)
+
+When the user wants a specific proven vibe, lock it directly via:
+```bash
+npx noslop genome --list-styles
+npx noslop genome --brief "<business outline>" --mode <mode> --style <preset>
+```
+Available presets:
+- `warm-craft` — Warm linen, espresso ink, terracotta/brass, organic editorial warmth (cafes, workshops, artisan brands)
+- `sunlit-editorial` — Sunlit chalk, deep pine ink, soft oat stone, calm breathing room (physiotherapy, dental, clinics, wellness, hospitality)
+- `modern-enterprise` — Pure white, cool ice surfaces, maritime navy + brand primary (B2B logistics, finance, SaaS)
+- `swiss-grid` — Stark white, jet black, 1px architectural hairlines, surgical cobalt/vermilion (architecture, engineering, studios)
+- `split-cinema` — Full-bleed atmospheric opening hero transitioning smoothly into crisp daylight content (flagship clinics, hotels, launches)
+- `dark-atelier` — Tinted obsidian `#09090B` -> `#18181B` lightness-stepped elevation + chalk ink (dev tools, AI, hardware, luxury)
+- `bold-zine` — Monumental condensed poster typography, tactile sticker/seal accent, documentary B&W photography (indie shops, events)
 
 ## 1. Anti-Collapse Rules for `/noslop remix`
 

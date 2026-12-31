@@ -140,27 +140,19 @@ export function evaluateGate1(
       fix: "Embed the JSON fixture inline as a fallback when fetch() fails so the dashboard or table always renders populated data.",
     });
   }
+  // v4.0 Visual Asset Quality Rule: NEVER force amateur stock snapshots via a hard Gate 1 error!
+  // Only emit a soft warning if the hero fold has zero substantial visual anchor (photo, video, canvas, OR bespoke illustration) AND timid typography.
   if (proofClass === "photo-led" && perceptual) {
-    if (perceptual.heroMediaCoverage < 0.15) {
+    const visualRichness = perceptual.heroVisualRichness ?? perceptual.heroMediaCoverage;
+    if (visualRichness < 0.08 && snapshot.h1FontSizePx < 52) {
       issues.push({
-        id: "photo-led-missing-hero-media",
-        severity: "error",
+        id: "barren-hero-fold",
+        severity: "warn",
         source: "media",
         viewport: "desktop",
-        title: `Photo-led business missing hero photography (${Math.round(perceptual.heroMediaCoverage * 100)}% coverage; minimum 15%)`,
-        detail: "This business was classified as photo-led in CATEGORY.md, yet the initial desktop fold has no substantial real photography or video.",
-        fix: "Source cohesive real photography via 'npx noslop media' or bespoke art-directed plates covering >= 15% of the hero fold.",
-      });
-    }
-    if (perceptual.crudeSvgIllustrationCount > 0) {
-      issues.push({
-        id: "photo-led-crude-svg",
-        severity: "error",
-        source: "media",
-        viewport: "desktop",
-        title: `${perceptual.crudeSvgIllustrationCount} crude low-primitive SVG drawing(s) used in place of real product/environment photography`,
-        detail: "Simple geometric SVG illustrations standing in for physical goods or real spaces look synthetic and break buyer trust.",
-        fix: "Replace crude SVG drawings with real photography or high-craft art-directed plates.",
+        title: `Hero fold has minimal visual presence (${Math.round(visualRichness * 100)}% visual coverage)`,
+        detail: "The opening desktop view has neither curated photography nor a bespoke visual centerpiece.",
+        fix: "Add curated art-directed photography (never amateur snapshots), a bespoke palette-matched illustration, or bold display typography.",
       });
     }
   }

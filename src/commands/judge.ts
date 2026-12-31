@@ -63,15 +63,17 @@ export function buildBlindedVisualJudgePrompt(params: {
   brief?: string;
   desktopShot?: string;
   desktopFullShot?: string;
+  midScrollShot?: string;
+  hoverShot?: string;
   squintShot?: string;
   mobileShot?: string;
   tabletShot?: string;
 }): string {
   const lines: string[] = [
-    "# Visual Design Critique (H, D1–D6)",
+    "# Taste-First Visual Design Critique (Cold Human Read + V1–V6)",
     "",
     "You are an independent senior design director evaluating rendered screenshots of a web page.",
-    "Judge strictly from the visual evidence in the images below. Do not assume anything about the underlying code or tooling.",
+    "Judge strictly from the visual evidence below as a real visitor would feel it. Do not assume anything about the underlying code or tooling.",
     "",
     "## Screenshots to Inspect",
     `- Desktop Fold (1440x900): \`${params.desktopShot ?? "N/A"}\``,
@@ -79,10 +81,15 @@ export function buildBlindedVisualJudgePrompt(params: {
     `- Mobile Fold (390x844): \`${params.mobileShot ?? "N/A"}\``,
   ];
 
+  if (params.midScrollShot) {
+    lines.push(`- Mid-Scroll Flow (1440x900): \`${params.midScrollShot}\``);
+  }
+  if (params.hoverShot) {
+    lines.push(`- Interactive Hover State (1440x900): \`${params.hoverShot}\``);
+  }
   if (params.squintShot) {
     lines.push(`- Grayscale / Squint Fold (1440x900): \`${params.squintShot}\``);
   }
-
   if (params.tabletShot) {
     lines.push(`- Tablet (820x1180): \`${params.tabletShot}\``);
   }
@@ -93,20 +100,23 @@ export function buildBlindedVisualJudgePrompt(params: {
 
   lines.push(
     "",
-    "## Scoring Rubric (Whole Numbers 1–5)",
+    "## Step 1: Cold Human Read (0–10) — Score BEFORE the Rubric",
+    "Act as a real customer landing here cold. Would you stay, trust this business, and enjoy the vibe — or does it feel like a cold spec sheet or cluttered template? Give one honest `0–10` score and 2 sentences.",
+    "",
+    "## Step 2: 6 Taste Dimensions (Whole Numbers 1–5) + H (Client-Ready 1–5)",
     "Score each dimension with 1 concise sentence grounded in specific pixels and regions you see:",
     "",
-    "1. **H — Client-Ready (1–5):** Would you deliver this to a paying client today without revisions?",
-    "2. **D1 — Hierarchy (1–5):** Does the eye move 1 → 2 → 3 toward the primary goal within 3 seconds, including in the grayscale/squint render without relying on color as a crutch?",
-    "3. **D2 — Layout & Spacing (1–5):** Are grid, alignment, section rhythm, and mobile flow cohesive and varied? Penalize repeating the exact same wireframe (such as `Heading Left / Side Paragraph Right + 50/50 Split`) across consecutive sections.",
-    "4. **D3 — Typography (1–5):** Are font pairing, scale contrast, weight, tracking, and reading measure craft-level? Penalize timid gray body copy or unnecessary monospace eyebrow spam.",
-    "5. **D4 — Color & Contrast (1–5):** Is the palette crisp, legible, and faithful to this business? Penalize murky full-frame dark hero washes, washed-out gray prose, or defaulting non-editorial businesses into generic warm-beige/cream + burnt-rust/terracotta templates.",
-    "6. **D5 — Brief Fit & Distinctiveness (1–5):** Does it feel built specifically for this business rather than a generic template? **1-Second Logo-Swap Test:** If you covered the brand name and readable text, could a viewer immediately recognize the industry and emotional mood from visuals, photography, and color world alone? If not, cap `D5 <= 2` and `H <= 2`.",
-    "7. **D6 — Finish (1–5):** Are focal visuals, interactive controls, alignment, and micro-details genuinely polished?",
+    "1. **H — Client-Ready & Human Appeal (1–5):** Would a paying customer feel warmth/trust and want to visit or buy today?",
+    "2. **V1 (D4) — Emotional Congruence & Vibe (1–5):** Does the color world, atmosphere, and warmth/coolness genuinely fit *this* business? (Warm linen/earth tones fit cafes, craft, clinics, and hospitality; crisp/dark palettes fit precision tech. Never penalize authentic warmth!)",
+    "3. **V2 (D5) — Visual & Media Cohesion + Plywood Veto (1–5):** Do all photos, illustrations, and accents share one art direction? **Plywood Veto:** Any amateur harsh-flash snapshot, white-box cutout, or clashing stock photo immediately caps `V2 <= 2` and `H <= 2`. **Copy & Logo-Swap Test:** If you covered the brand name, would a generic competitor fit the headline or look? If yes, cap `V2 <= 2`.",
+    "4. **V3 (D2) — Breathing Room & Subtraction (1–5):** Does every band have generous whitespace, calm pacing, and one focal idea — or does it feel stuffed/over-boxed? Name **1–2 elements to subtract** so the page breathes better.",
+    "5. **V4 (D1) — Content Flow & 5-Second Clarity (1–5):** Does the eye move 1 → 2 → 3 cleanly (including in the grayscale/squint render) with natural narrative momentum from fold to mid-scroll?",
+    "6. **V5 (D3) — Typography & Contrast Craft (1–5):** Are font voice, display scale, italic emphasis, measure, and legibility crafted rather than mechanical?",
+    "7. **V6 (D6) — Living Craft & Motion Feel (1–5):** Do hover/interactive states, alignment, and tactile details feel genuinely alive and considered?",
     "",
     "## Verdict",
-    "- Return **SHIP** only if `H >= 4` and every `D1–D6 >= 4`.",
-    "- Otherwise return **REVISE** and list the top 3 highest-leverage visual fixes ordered by impact.",
+    "- Return **SHIP** only if `Cold Human Read >= 8/10`, `H >= 4`, and every `V1–V6 >= 4`.",
+    "- Otherwise return **REVISE** and list: **(1) #1 Element to Subtract**, and **(2) Top 2 Highest-Leverage Feel Upgrades** ordered by impact.",
     ""
   );
 
@@ -238,6 +248,8 @@ export async function runJudgeCommand(
   const desktopFullCandidate = path.join(shotsDir, "desktop-full.png");
   const desktopFullShot = fs.existsSync(desktopFullCandidate) ? desktopFullCandidate : undefined;
   const squintShot = snapshot.fingerprint.perceptual?.squintScreenshotPath;
+  const midScrollShot = snapshot.fingerprint.perceptual?.midScrollScreenshotPath;
+  const hoverShot = snapshot.fingerprint.perceptual?.hoverScreenshotPath;
   const mobileShot = snapshot.viewports.find((v) => v.name === "mobile")?.screenshotPath;
   const tabletShot = snapshot.viewports.find((v) => v.name === "tablet")?.screenshotPath;
 
@@ -245,6 +257,8 @@ export async function runJudgeCommand(
     brief: options.brief,
     desktopShot,
     desktopFullShot,
+    midScrollShot,
+    hoverShot,
     squintShot,
     mobileShot,
     tabletShot,
