@@ -4,6 +4,7 @@ export * from "./genome/sampler.js";
 export * from "./media/pipeline.js";
 export * from "./analyzers/slop-cop.js";
 export * from "./analyzers/design-lint.js";
+export * from "./analyzers/contract.js";
 export * from "./analyzers/copy.js";
 export * from "./analyzers/gate1.js";
 export * from "./analyzers/compare.js";

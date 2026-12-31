@@ -24,10 +24,16 @@ export function formatAuditTerminal(result: AuditResult, reportDir?: string): st
     : `${ANSI.red}${ANSI.bold}FAIL (${result.gate1.hardErrorCount} hard error(s))${ANSI.reset}`;
 
   lines.push("");
-  lines.push(`${ANSI.bold}noslop v3.0 — Two-Tier Runtime, Slop Cop & Uniqueness Audit${ANSI.reset}`);
+  lines.push(`${ANSI.bold}noslop v3.1 — Two-Tier Runtime, Contract, Slop Cop & Uniqueness Audit${ANSI.reset}`);
   lines.push(`${ANSI.dim}Target:${ANSI.reset}        ${result.target}`);
   lines.push(`${ANSI.dim}Surface Mode:${ANSI.reset}  ${result.mode} · Proof Class: ${result.proofClass ?? "auto"}`);
   lines.push(`${ANSI.dim}Gate 1 (A11y):${ANSI.reset} ${gateStatus} · ${result.gate1.warningCount} warning(s) · ${result.gate1.axeViolations.length} axe rule(s)`);
+  if (result.contractCheck) {
+    const contractStatus = result.contractCheck.passed
+      ? `${ANSI.green}${ANSI.bold}MATCH${ANSI.reset}`
+      : `${ANSI.yellow}${ANSI.bold}DRIFT (${result.contractCheck.drifts.length} token(s))${ANSI.reset}`;
+    lines.push(`${ANSI.dim}Contract:${ANSI.reset}      ${contractStatus} (${result.contractCheck.contractPath})`);
+  }
   lines.push(
     `${ANSI.dim}Design Slop Cop:${ANSI.reset} ${colorSlopScore(result.slopCop.slopScore)} (${result.slopCop.flaggedCount}/14 tells · lower is better · tier: ${result.slopCop.severityTier})`
   );
@@ -89,6 +95,9 @@ export function formatAuditTerminal(result: AuditResult, reportDir?: string): st
     if (result.judgePromptPath) {
       lines.push(`${ANSI.dim}Blinded Judge:${ANSI.reset} ${result.judgePromptPath}`);
     }
+    if (result.strangerPromptPath) {
+      lines.push(`${ANSI.dim}5-Sec Stranger:${ANSI.reset} ${result.strangerPromptPath}`);
+    }
   }
   lines.push("");
   return lines.join("\n");
@@ -102,7 +111,7 @@ export function formatCompareTerminal(compare: CompareResult, reportPath?: strin
 
   const lines: string[] = [
     "",
-    `${ANSI.bold}noslop v3.0 — Before vs. After Comparison (${compare.mode})${ANSI.reset}`,
+    `${ANSI.bold}noslop v3.1 — Before vs. After Comparison (${compare.mode})${ANSI.reset}`,
     `${ANSI.dim}Gate 1 Errors:${ANSI.reset}    ${compare.gate1Diff.beforeHardErrors} -> ${compare.gate1Diff.afterHardErrors} (${errColor}${errDelta > 0 ? "+" : ""}${errDelta}${ANSI.reset})`,
     `${ANSI.dim}Design Slop Cop:${ANSI.reset}  ${colorSlopScore(compare.slopCopDiff.beforeScore)} -> ${colorSlopScore(compare.slopCopDiff.afterScore)} (${slopColor}${slopDelta > 0 ? "+" : ""}${slopDelta}${ANSI.reset}, lower is better)`,
     `${ANSI.dim}WCAG Axe Rules:${ANSI.reset}   ${compare.axeDiff.beforeCount} -> ${compare.axeDiff.afterCount}`,

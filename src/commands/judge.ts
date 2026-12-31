@@ -9,7 +9,49 @@ export interface JudgeCommandOptions {
   brief?: string;
   out?: string;
   tablet?: boolean;
+  stranger?: boolean;
   exec?: "claude" | "codex";
+}
+
+/**
+ * 100% tool-blind AND brief-blind 5-Second Stranger Comprehension Test.
+ * Eliminates the "curse of knowledge" by asking a cold viewer what the site sells,
+ * what happens on the main CTA, and the #1 hesitation BEFORE revealing the business brief.
+ */
+export function buildFiveSecondStrangerPrompt(params: {
+  desktopShot?: string;
+  mobileShot?: string;
+  squintShot?: string;
+}): string {
+  const lines: string[] = [
+    "# 5-Second Stranger Comprehension Test (Brief-Blind)",
+    "",
+    "You are a busy first-time visitor who has never heard of this company. You have 5 seconds on the first screen.",
+    "Answer strictly from the rendered pixels below — do NOT guess hidden pages or infer context not shown on screen.",
+    "",
+    "## Screenshots to Inspect",
+    `- Desktop Fold (1440x900): \`${params.desktopShot ?? "N/A"}\``,
+    `- Mobile Fold (390x844): \`${params.mobileShot ?? "N/A"}\``,
+  ];
+
+  if (params.squintShot) {
+    lines.push(`- Grayscale / Squint Fold (1440x900): \`${params.squintShot}\``);
+  }
+
+  lines.push(
+    "",
+    "## Answer These 4 Questions in Plain English",
+    "1. **What does this business sell or do?** (1 plain sentence, no marketing buzzwords.)",
+    "2. **Who is it for, and what happens if you click the primary button?**",
+    "3. **Squint Hierarchy Check:** Looking at the grayscale/squint render, what 1 -> 2 -> 3 elements draw your eye first without color?",
+    "4. **#1 Reason to Hesitate or Hit Back:** Name the single biggest point of confusion, visual clutter, or trust gap on the first screen.",
+    "",
+    "## Next Step",
+    "Compare answers #1 and #2 against the real business outline. Any mismatch is a first-fold clarity defect to fix before polishing visuals.",
+    ""
+  );
+
+  return lines.join("\n");
 }
 
 /**
@@ -21,6 +63,7 @@ export function buildBlindedVisualJudgePrompt(params: {
   brief?: string;
   desktopShot?: string;
   desktopFullShot?: string;
+  squintShot?: string;
   mobileShot?: string;
   tabletShot?: string;
 }): string {
@@ -36,6 +79,10 @@ export function buildBlindedVisualJudgePrompt(params: {
     `- Mobile Fold (390x844): \`${params.mobileShot ?? "N/A"}\``,
   ];
 
+  if (params.squintShot) {
+    lines.push(`- Grayscale / Squint Fold (1440x900): \`${params.squintShot}\``);
+  }
+
   if (params.tabletShot) {
     lines.push(`- Tablet (820x1180): \`${params.tabletShot}\``);
   }
@@ -50,7 +97,7 @@ export function buildBlindedVisualJudgePrompt(params: {
     "Score each dimension with 1 concise sentence grounded in specific pixels and regions you see:",
     "",
     "1. **H — Client-Ready (1–5):** Would you deliver this to a paying client today without revisions?",
-    "2. **D1 — Hierarchy (1–5):** Does the eye move 1 → 2 → 3 toward the primary goal within 3 seconds?",
+    "2. **D1 — Hierarchy (1–5):** Does the eye move 1 → 2 → 3 toward the primary goal within 3 seconds, including in the grayscale/squint render without relying on color as a crutch?",
     "3. **D2 — Layout & Spacing (1–5):** Are grid, alignment, section rhythm, and mobile flow cohesive and varied? Penalize repeating the exact same wireframe (such as `Heading Left / Side Paragraph Right + 50/50 Split`) across consecutive sections.",
     "4. **D3 — Typography (1–5):** Are font pairing, scale contrast, weight, tracking, and reading measure craft-level? Penalize timid gray body copy or unnecessary monospace eyebrow spam.",
     "5. **D4 — Color & Contrast (1–5):** Is the palette crisp, legible, and faithful to this business? Penalize murky full-frame dark hero washes, washed-out gray prose, or defaulting non-editorial businesses into generic warm-beige/cream + burnt-rust/terracotta templates.",
@@ -174,7 +221,7 @@ export function executeExternalJudge(
 export async function runJudgeCommand(
   target: string,
   options: JudgeCommandOptions = {}
-): Promise<{ promptPath: string; externalVerdictPath?: string }> {
+): Promise<{ promptPath: string; strangerPromptPath: string; externalVerdictPath?: string }> {
   const outDir = path.resolve(options.out ?? ".noslop-report/judge");
   const shotsDir = path.join(outDir, "screenshots");
 
@@ -190,6 +237,7 @@ export async function runJudgeCommand(
   const desktopShot = snapshot.viewports.find((v) => v.name === "desktop")?.screenshotPath;
   const desktopFullCandidate = path.join(shotsDir, "desktop-full.png");
   const desktopFullShot = fs.existsSync(desktopFullCandidate) ? desktopFullCandidate : undefined;
+  const squintShot = snapshot.fingerprint.perceptual?.squintScreenshotPath;
   const mobileShot = snapshot.viewports.find((v) => v.name === "mobile")?.screenshotPath;
   const tabletShot = snapshot.viewports.find((v) => v.name === "tablet")?.screenshotPath;
 
@@ -197,22 +245,36 @@ export async function runJudgeCommand(
     brief: options.brief,
     desktopShot,
     desktopFullShot,
+    squintShot,
     mobileShot,
     tabletShot,
+  });
+  const strangerPrompt = buildFiveSecondStrangerPrompt({
+    desktopShot,
+    mobileShot,
+    squintShot,
   });
 
   fs.mkdirSync(outDir, { recursive: true });
   const promptPath = path.join(outDir, "judge-prompt.md");
+  const strangerPromptPath = path.join(outDir, "stranger-prompt.md");
   fs.writeFileSync(promptPath, prompt, "utf-8");
+  fs.writeFileSync(strangerPromptPath, strangerPrompt, "utf-8");
 
+  const activePrompt = options.stranger ? strangerPrompt : prompt;
   let externalVerdictPath: string | undefined;
   if (options.exec) {
-    console.log(`Running blinded visual critique via external provider '${options.exec}'...`);
-    const images = [desktopShot, desktopFullShot, mobileShot, tabletShot].filter(
-      (p): p is string => Boolean(p)
+    console.log(
+      `Running ${options.stranger ? "5-Second Stranger (brief-blind)" : "blinded visual"} critique via external provider '${options.exec}'...`
     );
-    const execResult = executeExternalJudge(options.exec, prompt, images);
-    externalVerdictPath = path.join(outDir, `verdict-${options.exec}.md`);
+    const images = options.stranger
+      ? [desktopShot, mobileShot, squintShot].filter((p): p is string => Boolean(p))
+      : [desktopShot, desktopFullShot, squintShot, mobileShot, tabletShot].filter(
+          (p): p is string => Boolean(p)
+        );
+    const execResult = executeExternalJudge(options.exec, activePrompt, images);
+    const suffix = options.stranger ? `stranger-${options.exec}.md` : `verdict-${options.exec}.md`;
+    externalVerdictPath = path.join(outDir, suffix);
     fs.writeFileSync(externalVerdictPath, execResult.output + "\n", "utf-8");
     console.log("");
     console.log(execResult.output);
@@ -222,9 +284,10 @@ export async function runJudgeCommand(
       process.exitCode = 1;
     }
   } else {
-    console.log(prompt);
+    console.log(activePrompt);
     console.log(`Saved 100% tool-blind visual judge prompt to: ${promptPath}`);
+    console.log(`Saved brief-blind 5-Second Stranger prompt to: ${strangerPromptPath}`);
   }
 
-  return { promptPath, externalVerdictPath };
+  return { promptPath, strangerPromptPath, externalVerdictPath };
 }

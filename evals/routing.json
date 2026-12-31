@@ -1,0 +1,37 @@
+{
+  "version": "3.1.0",
+  "skillBudget": {
+    "maxSkillLines": 65,
+    "targetSkillLines": 35,
+    "maxConditionalModules": 2,
+    "allowedModules": ["verify.md", "remix.md"]
+  },
+  "routingCases": [
+    {
+      "id": "route-new-business-site",
+      "prompt": "Build a website for a family-owned U.S. customs broker and freight forwarder",
+      "expectedLoaded": ["skills/noslop/SKILL.md"],
+      "expectedDormant": ["skills/noslop/modules/remix.md"]
+    },
+    {
+      "id": "route-verify-audit",
+      "prompt": "Audit my rendered landing page and run the blinded visual judge",
+      "expectedLoaded": ["skills/noslop/SKILL.md", "skills/noslop/modules/verify.md"],
+      "expectedDormant": ["skills/noslop/modules/remix.md"]
+    },
+    {
+      "id": "route-remix-iteration",
+      "prompt": "/noslop remix — the hero still feels too generic, try a bolder visual direction",
+      "expectedLoaded": ["skills/noslop/SKILL.md", "skills/noslop/modules/remix.md"],
+      "expectedDormant": []
+    }
+  ],
+  "binaryAssertions": [
+    { "id": "a1", "check": "contract-closed-loop", "description": "Rendered colors and fonts obey DESIGN.md tokens within RGB tolerance" },
+    { "id": "a2", "check": "reduced-motion-resilience", "description": "Zero content sections stuck hidden under prefers-reduced-motion: reduce" },
+    { "id": "a3", "check": "mobile-fold-cta", "description": "Primary CTA visible above mobile 390x844 fold on persuade pages" },
+    { "id": "a4", "check": "wcag-141-status-cues", "description": "Zero color-only status badges lacking text, aria-label, or icon" },
+    { "id": "a5", "check": "value-before-form-friction", "description": "No generic Submit/Continue CTAs and fewer than 6 required fields above the fold" },
+    { "id": "a6", "check": "brief-blind-stranger-prompt", "description": "5-Second Stranger prompt leaks zero brief facts and zero internal tooling names" }
+  ]
+}

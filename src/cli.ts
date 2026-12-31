@@ -35,7 +35,7 @@ program
   .description(
     "Open-source AI Design Director skillset, Design Genome sampler, Design Slop Cop + axe-core Playwright verifier, and blinded cross-vendor visual judge."
   )
-  .version("3.0.0");
+  .version("3.1.0");
 
 program
   .command("init")
@@ -105,7 +105,8 @@ program
   .option("-m, --mode <mode>", "Surface mode: persuade | operate | read | experience", parseMode, "persuade")
   .option("--proof <class>", "Visual proof class: auto | photo-led | artifact-led | editorial-led", parseProof, "auto")
   .option("-b, --brief <text>", "Plain-English business outline (populates judge-prompt.md and numeral traceability)")
-  .option("-o, --out <dir>", "Output directory for audit.json, report.html, judge-prompt.md, screenshots", ".noslop-report")
+  .option("--contract <file>", "Verify rendered colors & fonts against a DESIGN.md contract (closed-loop spec-to-DOM check)")
+  .option("-o, --out <dir>", "Output directory for audit.json, report.html, judge-prompt.md, stranger-prompt.md, screenshots", ".noslop-report")
   .option("--tablet", "Also capture and check tablet (820x1180) viewport")
   .option("--ledger <path>", "Custom ledger JSON path for Slop Distance calculation")
   .option("--json", "Print machine-readable JSON")
@@ -125,6 +126,7 @@ program
   .option("-b, --brief <text>", "Plain-English business brief for Brief Fit (D5) judging")
   .option("-o, --out <dir>", "Output directory for screenshots and judge-prompt.md", ".noslop-report/judge")
   .option("--tablet", "Also capture tablet (820x1180) screenshot")
+  .option("--stranger", "Run the brief-blind 5-Second Stranger Comprehension Test instead of the full brief-aware rubric")
   .option("--exec <provider>", "Execute blinded critique via local CLI: claude | codex")
   .action(async (target, opts) => {
     try {

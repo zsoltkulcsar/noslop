@@ -2,9 +2,9 @@
 
 **An open-source AI Design Director skillset, pre-code `DESIGN.md` linter, seeded Visual World sampler, Playwright + axe-core verifier, and blinded cross-vendor visual judge for non-designers.**
 
-![Version](https://img.shields.io/badge/version-3.0.0-111827)
+![Version](https://img.shields.io/badge/version-3.1.0-111827)
 ![Node](https://img.shields.io/badge/node-%3E%3D20.0.0-006838)
-![Tests](https://img.shields.io/badge/vitest-22%20passing-006838)
+![Tests](https://img.shields.io/badge/vitest-32%20passing-006838)
 ![Skill Size](https://img.shields.io/badge/SKILL.md-30%20lines-1d4ed8)
 ![License](https://img.shields.io/badge/license-MIT-4b5563)
 
@@ -101,8 +101,8 @@ flowchart LR
     E --> F["Write DESIGN.md\n(<= 35 lines YAML + Markdown)"]
     F --> G["noslop lint DESIGN.md\n(WCAG contrast + Wave-1/2 checks)"]
     G --> H["Build System-1 UI\n(HTML/CSS/JS + inline data fallback)"]
-    H --> I["noslop audit\n(Playwright Gate 1 + axe + 14 Slop Cop)"]
-    I --> J["noslop judge --exec claude|codex\n(Tool-blind cross-vendor review)"]
+    H --> I["noslop audit --contract DESIGN.md\n(Playwright Gate 1 + Spec-to-DOM + Squint + 14 Slop Cop)"]
+    I --> J["noslop judge --stranger / --exec claude|codex\n(5-Second Stranger + Tool-Blind Review)"]
 ```
 
 ---
@@ -113,9 +113,10 @@ flowchart LR
    - **Stage 0 `CATEGORY.md`:** Researches 3 to 5 real category leaders and the client's existing palette before coding. Locks buyer fear, target emotion, authentic colors, and **Visual Proof Class** (`photo-led`, `artifact-led`, or `editorial-led`).
    - **System-1 Logical Business Flow:** Structures pages around a first-time buyer's actual decision sequence: Instant Clarity -> Plain-English Scope -> Visual How-It-Works Diagram -> Interactive Moment of Certainty -> Human Proof -> Frictionless Action.
    - **Micro-Craft & Motion Grammars:** GPU-only CSS animations (`calm-organic`, `tactile-physical`, `kinetic-precision`), `prefers-reduced-motion`, `tabular-nums`, `text-wrap: balance/pretty`, zero heading opacity fades, and Refero's Removal Test.
-2. **Pre-Code Token Linter (`noslop lint [DESIGN.md]`)**
+2. **Pre-Code Token Linter (`noslop lint [DESIGN.md]`) & Closed-Loop Contract Check (`--contract DESIGN.md`)**
    - Parses YAML tokens in `DESIGN.md` before HTML/CSS is authored.
-   - Enforces required tokens (`bodyBg`, `ink`, `accent`, `display`, `body`), computes real WCAG 2.1 contrast ratios (`ink/bg`, `accent`), blocks Wave-1 templated fonts (`Inter`, `Roboto`, `Space Grotesk`, `Plus Jakarta Sans`, `Outfit`, `Syne`) and purple defaults, flags Wave-2 warm cream + rust + serif clichés, and caps contracts at `<= 45` lines.
+   - Enforces required tokens (`bodyBg`, `ink`, `accent`, `display`, `body`), computes real WCAG 2.1 contrast ratios (`ink/bg`, `accent`), blocks Wave-1 templated fonts (`Inter`, `Roboto`, `Space Grotesk`, `Plus Jakarta Sans`, `Outfit`, `Syne`) and purple defaults, warns on Wave-2 warm cream + rust + serif clichés, verifies **dark-mode elevation by lightness** (`surface > bodyBg`, no pure `#000000` halation), checks **operate-mode action vs. status color separation**, and caps contracts at `<= 45` lines.
+   - Passing `--contract DESIGN.md` to `noslop audit` closes the spec-to-DOM loop by verifying the rendered page's actual computed colors and loaded `@font-face` families obey `DESIGN.md`.
 3. **Seeded Visual Worlds (`noslop genome`) + Perceptual Slop Distance**
    - Samples 3 strictly orthogonal **Visual Worlds** (`Crisp Modern Enterprise`, `Stark Swiss Architectural Grid`, `Deep Horizon -> Daylight Workbench`, `Full-Bleed Photographic Editorial`, `Dark Material Studio`) while excluding recent builds tracked in `~/.noslop/ledger.json`.
    - Computes pixel-first **Perceptual Slop Distance (`0.00` to `1.00`)** across surface luminance, hero media coverage, quantized layout-box hash, chrome silhouette, and palette.
@@ -123,11 +124,11 @@ flowchart LR
    - Fetches commercial photography locally (`Pexels` when `PEXELS_API_KEY` is set, otherwise `Openverse` and `Wikimedia Commons`) with `media.json` license provenance and strict **Atmospheric vs. Evidentiary** tagging.
 5. **Single-Pass Playwright Verifier (`noslop audit`)**
    - Launches Chromium once across desktop (`1440x900`) and mobile (`390x844`, plus optional `--tablet` at `820x1180`), using an ephemeral `127.0.0.1` HTTP server for local `@font-face` assets with automatic sandbox `file://` fallback.
-   - **Gate 1 (Hard Pass/Fail):** `pageerror` and `console.error`, broken `<img>`, `@font-face` load failures, horizontal overflow, stuck `opacity: 0`, **Empty Data-Shell Detector** (catches blank `<tbody>` tables and empty `operate`-mode shells), `photo-led` media coverage (`>= 15%`), mobile touch targets `< 24px` (excluding `.sr-only` skip links), and real **`@axe-core/playwright`** WCAG 2.1 AA.
+   - **Gate 1 (Hard Pass/Fail):** `pageerror` and `console.error`, broken `<img>`, `@font-face` load failures, horizontal overflow, stuck `opacity: 0`, **`prefers-reduced-motion: reduce` resilience sweep**, **Empty Data-Shell Detector** (catches blank `<tbody>` tables and empty `operate`-mode shells), `photo-led` media coverage (`>= 15%`), mobile first-screen primary CTA check, mobile touch targets `< 24px` (excluding `.sr-only` skip links), and real **`@axe-core/playwright`** WCAG 2.1 AA.
    - **Design Slop Cop (All 14 Slop Bench Signals):** Computes `Math.round(100 * flagged / 14)` across `templated_fonts`, `hero_font_mix`, `purple_accent`, `gradients` (exempting photographic legibility scrims), `accent_stripe`, `glassmorphism`, `colored_glow`, `emoji_nav`, `centered_inter`, `perma_dark`, `numbered_steps`, `stat_banner`, `headline_badge`, and `faq`.
-   - **v3.0 Advisories:** Flags consecutive identical multi-column section grids (**Section-Rhythm Monotony**, `>= 3` bands in a row), **Wave-2 Editorial Slop** palettes, untraced numerals not present in the brief, and fake form submissions.
-6. **Tool-Blind Cross-Vendor Visual Judge (`noslop judge` & `noslop compare`)**
-   - Strips every mention of `noslop` and automated scores from `judge-prompt.md` and randomized A/B `pairwise-judge-prompt.md`, adds the **1-Second Logo-Swap Test**, and can execute directly against an independent model family via `--exec claude` or `--exec codex`.
+   - **v3.1 Craft, UX & Squint Checks:** Captures a grayscale + slight-blur **`squint.png`** fold render for color-independent hierarchy review, flags **WCAG 1.4.1 color-only status dots**, **competing solid-accent primary CTAs per viewport band**, **mode-calibrated `h1ToBodyRatio` floors**, **missing keyboard `Tab` `:focus-visible` rings**, **hover-only touch traps**, **high-friction above-fold forms (`>= 6` required fields)**, consecutive identical section grids (**Section-Rhythm Monotony**), **Wave-2 Editorial Slop**, untraced numerals, and vague CTAs (`Submit`, `Continue`, `Get Started`).
+6. **5-Second Stranger Check & Tool-Blind Cross-Vendor Judge (`noslop judge` & `noslop compare`)**
+   - Emits both `stranger-prompt.md` (**100% tool-blind AND brief-blind** using `desktop.png`, `mobile.png`, and `squint.png` to eliminate the "curse of knowledge") and `judge-prompt.md` (100% tool-blind `H, D1–D6` rubric with the **1-Second Logo-Swap Test**), with optional `--stranger` and `--exec claude|codex` cross-vendor execution.
 
 ---
 
@@ -172,15 +173,17 @@ npx noslop media \
   --count 4 \
   --role atmospheric
 
-# 5. Run single-pass Playwright audit (Gate 1 + Empty-Shell + Design Slop Cop + Slop Distance)
+# 5. Run single-pass Playwright audit (Gate 1 + Closed-Loop Contract + Squint + Design Slop Cop + Slop Distance)
 npx noslop audit ./index.html \
   --mode persuade \
   --proof photo-led \
+  --contract DESIGN.md \
   --brief "Family-owned U.S. customs broker and international freight forwarder"
 
-# 6. Capture screenshots and run a blinded cross-vendor visual review
+# 6. Capture screenshots and run a brief-blind 5-Second Stranger test or full blinded review
 npx noslop judge ./index.html \
   --brief "Family-owned U.S. customs broker and international freight forwarder" \
+  --stranger \
   --exec claude
 
 # 7. Compare Before vs. After in one browser pass + generate randomized A/B blind judge prompt
@@ -199,8 +202,8 @@ npx noslop compare before.html after.html \
 | `noslop genome` | Samples orthogonal Visual Worlds & Chrome Silhouettes, excluding recent runs. | `-b, --brief <text>` (required), `-m, --mode persuade\|operate\|read\|experience`, `--proof photo-led\|artifact-led\|editorial-led`, `-c, --count <n>`, `--exclude-last`, `--seed <text>`, `--ledger <path>`, `--json` |
 | `noslop lint [file]` | Lints `DESIGN.md` YAML tokens, WCAG contrast ratios, and Wave-1/Wave-2 slop tells before coding. | `[file]` (defaults to `DESIGN.md`), `--json` |
 | `noslop media` | Downloads licensed commercial photography locally with `media.json` provenance. | `-q, --query <text>` (required), `-c, --count <1-8>`, `--orientation landscape\|portrait\|square`, `--role atmospheric\|evidentiary`, `-o, --out <dir>`, `--json` |
-| `noslop audit <target>` | Runs Gate 1, `@axe-core/playwright`, Empty Data-Shell Detector, 14-signal Design Slop Cop, and Perceptual Slop Distance. | `<target>` (URL or local HTML path), `-m, --mode`, `--proof auto\|photo-led\|artifact-led\|editorial-led`, `-b, --brief <text>`, `-o, --out <dir>`, `--tablet`, `--ledger <path>`, `--json` |
-| `noslop judge <target>` | Captures screenshots and emits a 100% tool-blind visual critique prompt (optional cross-vendor execution). | `<target>`, `-m, --mode`, `-b, --brief <text>`, `-o, --out <dir>`, `--tablet`, `--exec claude\|codex` |
+| `noslop audit <target>` | Runs Gate 1, `@axe-core/playwright`, `--contract` Spec-to-DOM check, `squint.png`, reduced-motion sweep, 14-signal Design Slop Cop, and Perceptual Slop Distance. | `<target>` (URL or local HTML path), `-m, --mode`, `--proof auto\|photo-led\|artifact-led\|editorial-led`, `--contract <DESIGN.md>`, `-b, --brief <text>`, `-o, --out <dir>`, `--tablet`, `--ledger <path>`, `--json` |
+| `noslop judge <target>` | Captures screenshots (`desktop.png`, `mobile.png`, `squint.png`) and emits `stranger-prompt.md` (brief-blind) + `judge-prompt.md` (tool-blind). | `<target>`, `-m, --mode`, `-b, --brief <text>`, `-o, --out <dir>`, `--tablet`, `--stranger`, `--exec claude\|codex` |
 | `noslop compare <before> <after>` | Audits two targets in one browser session, diffs Gate 1 + Slop Cop + axe, and creates a randomized A/B blind judge prompt. | `<before> <after>`, `-m, --mode`, `-b, --brief <text>`, `-o, --out <dir>`, `--tablet`, `--ledger <path>`, `--json` |
 
 ---
@@ -260,20 +263,23 @@ noslop/
 ├── src/
 │   ├── cli.ts                    # Commander CLI entry point (7 commands)
 │   ├── analyzers/
-│   │   ├── design-lint.ts        # Pre-code DESIGN.md YAML + WCAG + Wave-1/2 linter
-│   │   ├── gate1.ts              # Hard pass/fail checks + Empty Data-Shell Detector
+│   │   ├── design-lint.ts        # Pre-code DESIGN.md YAML + WCAG + Dark-Mode + Wave-1/2 linter
+│   │   ├── contract.ts           # Closed-loop Spec-to-DOM DESIGN.md vs Playwright verifier
+│   │   ├── gate1.ts              # Hard pass/fail checks + Reduced-Motion + Empty Data-Shell
 │   │   ├── slop-cop.ts           # Exact 14-signal Design Slop Cop scorer
-│   │   ├── copy.ts               # Copy honesty + Wave-2 editorial slop detector
+│   │   ├── copy.ts               # Copy honesty, WCAG 1.4.1, H1 scale, focus, friction & Wave-2
 │   │   ├── contrast.ts           # WCAG 2.1 luminance & contrast math
 │   │   ├── layout.ts             # Layout, overflow, and rhythm checks
 │   │   ├── typography.ts         # Font audit & templated font detection
 │   │   └── compare.ts            # Single-browser Before vs. After diff
-│   ├── browser/inspect.ts        # Playwright + axe-core inspector & ephemeral HTTP server
+│   ├── browser/inspect.ts        # Playwright + axe-core + squint.png + keyboard/reduced-motion
 │   ├── genome/sampler.ts         # 5 Visual Worlds + ledger anti-repetition + Slop Distance
 │   ├── media/pipeline.ts         # Zero-API-key Pexels/Openverse/Wikimedia fetcher
 │   ├── commands/                 # init, genome, lint, media, audit, judge, compare
 │   └── report/                   # Terminal + HTML report generators
-├── tests/                        # 22 Vitest tests across 5 test files
+├── evals/
+│   └── routing.json              # W1 skill line-budget, module-routing & a1..a6 binary eval spec
+├── tests/                        # 32 Vitest tests across 6 test files
 ├── bench/                        # Reusable cross-vendor brute-test & Elo arena scripts
 ├── showcases/
 │   ├── gallagher-transport/      # Live logistics redesign + 3-direction explorer + Tweaks Bar
@@ -292,7 +298,7 @@ noslop/
 ```bash
 npm run typecheck   # Strict TypeScript type checking
 npm run build       # Compile TypeScript to dist/
-npm test            # Run all 22 Vitest tests across 5 suites
+npm test            # Run all 32 Vitest tests across 6 suites (including W1 behavioral evals)
 npm pack --dry-run  # Inspect published package contents (dist/, skills/, README.md, LICENSE)
 ```
 

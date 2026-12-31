@@ -650,6 +650,63 @@ function extractDesign({ fonts, mode }: { fonts: readonly string[]; mode: Surfac
     if (curStreak > repeatedSectionGridStreak) repeatedSectionGridStreak = curStreak;
   }
 
+  // v3.1 WCAG 1.4.1 color-only status indicators (dot/badge with colored fill/border and no text, aria-label, or SVG icon)
+  let colorOnlyStatusCount = 0;
+  for (const el of body.querySelectorAll('[role="status"], [class*="status"], [class*="badge"], [class*="dot"]')) {
+    if (!visible(el) || el.closest("pre, code, svg")) continue;
+    const st = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    if (r.width > 40 || r.height > 40 || (r.width < 4 && r.height < 4)) continue;
+    const hasText = text(el).length > 0;
+    const hasA11y = Boolean(el.getAttribute("aria-label") || el.getAttribute("title") || el.getAttribute("aria-labelledby"));
+    const hasIcon = Boolean(el.querySelector("svg, img"));
+    const parentHasText = Boolean(el.parentElement && text(el.parentElement).length > 0 && el.parentElement.getBoundingClientRect().height <= 44);
+    const c = color(st.backgroundColor);
+    if (!hasText && !hasA11y && !hasIcon && !parentHasText && c.alpha >= 0.4 && c.saturation >= 0.3) {
+      colorOnlyStatusCount++;
+    }
+  }
+
+  // v3.1 Competing solid-accent primary CTAs per 900px vertical band (excluding pricing tables, toolbars, nav/header/footer)
+  const ctaBandCounts = new Map<number, number>();
+  for (const el of links) {
+    if (el.closest("nav, header, footer, [role=navigation], [role=toolbar], [class*=pricing], [class*=plan], table")) continue;
+    const r = el.getBoundingClientRect();
+    if (r.height < 32 || r.width < 64) continue;
+    const st = getComputedStyle(el);
+    const bgc = color(st.backgroundColor);
+    if (bgc.alpha >= 0.7 && bgc.saturation >= 0.35 && bgc.delta >= 35) {
+      const band = Math.floor((r.top + window.scrollY) / 900);
+      ctaBandCounts.set(band, (ctaBandCounts.get(band) ?? 0) + 1);
+    }
+  }
+  const competingPrimaryCtaBands = [...ctaBandCounts.values()].filter((count) => count >= 3).length;
+
+  // v3.1 Hover-only interactive touch traps (buttons/links inside visible cards sitting at opacity < 0.05 at rest)
+  let hoverOnlyInteractiveCount = 0;
+  for (const el of body.querySelectorAll("button, a[href], [role=button]")) {
+    if (el.closest("nav, header, [hidden], [aria-hidden=true], dialog:not([open]), [role=menu], [role=listbox], .dropdown, .sr-only")) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 20 || r.height < 20) continue;
+    const st = getComputedStyle(el);
+    const parent = el.parentElement;
+    if (st.visibility === "visible" && parseFloat(st.opacity) < 0.05 && parent && visible(parent)) {
+      hoverOnlyInteractiveCount++;
+    }
+  }
+
+  // v3.1 Above-the-fold high-friction form required field count
+  let aboveFoldFormRequiredFields = 0;
+  for (const form of Array.from(document.forms)) {
+    if (!visible(form)) continue;
+    const r = form.getBoundingClientRect();
+    if (r.top < innerHeight) {
+      const reqCount = Array.from(form.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]), select, textarea"))
+        .filter((f) => visible(f) && (f.hasAttribute("required") || f.getAttribute("aria-required") === "true")).length;
+      if (reqCount > aboveFoldFormRequiredFields) aboveFoldFormRequiredFields = reqCount;
+    }
+  }
+
   const heroDark = effectiveHeroLum < 0.3;
   const polarity: DesignFingerprint["polarity"] =
     heroDark && !dark ? "color-blocked" : dark ? "dark" : "light";
@@ -665,6 +722,10 @@ function extractDesign({ fonts, mode }: { fonts: readonly string[]; mode: Surfac
       chromeSilhouette,
       emptyDataShellCount,
       repeatedSectionGridStreak,
+      colorOnlyStatusCount,
+      competingPrimaryCtaBands,
+      hoverOnlyInteractiveCount,
+      aboveFoldFormRequiredFields,
     },
   };
   return {
@@ -753,6 +814,43 @@ async function inspectViewport(page: Page, metrics: ViewportMetrics, snapshot: P
 
   if (viewport === "desktop") {
     snapshot.loadedFontFamilies = sweep.loadedFonts;
+
+    // v3.1 prefers-reduced-motion: reduce resilience sweep
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.waitForTimeout(80);
+    const reducedMotionHiddenCount = await page.evaluate(() => {
+      const blocks = "main, section, article, main > div, [data-reveal], .reveal, .fade-in, [data-aos]";
+      return Array.from(document.querySelectorAll(blocks)).filter((el) => {
+        if (el.closest('[hidden], [aria-hidden=true], [inert], [role=tabpanel]:not([aria-hidden=false]), dialog:not([open])')) return false;
+        const r = el.getBoundingClientRect();
+        const st = getComputedStyle(el);
+        return r.width > 0 && r.height >= 60 && st.visibility === "visible" && parseFloat(st.opacity) < 0.05;
+      }).length;
+    });
+    await page.emulateMedia({ reducedMotion: null });
+
+    // v3.1 Keyboard Tab :focus-visible probe (tests up to 3 interactive elements)
+    let missingFocusVisibleCount = 0;
+    for (let i = 0; i < 3; i++) {
+      await page.keyboard.press("Tab");
+      const hasVisibleFocus = await page.evaluate(() => {
+        const active = document.activeElement as HTMLElement | null;
+        if (!active || active === document.body || active === document.documentElement) return null;
+        const r = active.getBoundingClientRect();
+        if (r.width <= 2 && r.height <= 2) return null; // skip sr-only
+        const st = getComputedStyle(active);
+        const outlineVisible = st.outlineStyle !== "none" && parseFloat(st.outlineWidth) > 0;
+        const shadowVisible = st.boxShadow !== "none" && st.boxShadow.trim().length > 0;
+        return outlineVisible || shadowVisible;
+      });
+      if (hasVisibleFocus === false) missingFocusVisibleCount++;
+    }
+
+    if (snapshot.fingerprint.perceptual) {
+      snapshot.fingerprint.perceptual.reducedMotionHiddenCount = reducedMotionHiddenCount;
+      snapshot.fingerprint.perceptual.missingFocusVisibleCount = missingFocusVisibleCount;
+    }
+
     // This context is disposable. Block outgoing requests and navigations before interacting.
     await page.context().setOffline(true);
     await page.context().route("**/*", (route) => route.abort());
@@ -812,14 +910,40 @@ export async function inspectPage(options: InspectOptions): Promise<PageSnapshot
           await page.evaluate(async () => { await document.fonts.ready; });
           await page.waitForTimeout(250);
         }
+        let squintShotPath: string | undefined;
         if (screenshotDir) {
           metrics.screenshotPath = path.join(screenshotDir, vp.name + ".png");
           await page.screenshot({ path: metrics.screenshotPath, animations: "disabled" });
           if (vp.name === "desktop") {
             await page.screenshot({ path: path.join(screenshotDir, "desktop-full.png"), fullPage: true, animations: "disabled" });
+            // v3.1 Grayscale + Blur Squint Fold Render (exposes color-crutch hierarchy cheaply)
+            squintShotPath = path.join(screenshotDir, "squint.png");
+            await page.evaluate(() => {
+              document.documentElement.dataset.prevFilter = document.documentElement.style.filter;
+              document.documentElement.style.filter = "grayscale(1) blur(2px)";
+            });
+            await page.screenshot({ path: squintShotPath, animations: "disabled" });
+            await page.evaluate(() => {
+              document.documentElement.style.filter = document.documentElement.dataset.prevFilter ?? "";
+              delete document.documentElement.dataset.prevFilter;
+            });
           }
         }
         if (!screenshotsOnly) await inspectViewport(page, metrics, snapshot, mode);
+        if (vp.name === "desktop" && squintShotPath) {
+          if (snapshot.fingerprint.perceptual) {
+            snapshot.fingerprint.perceptual.squintScreenshotPath = squintShotPath;
+          } else {
+            snapshot.fingerprint.perceptual = {
+              meanLuminance: 0.5,
+              heroMediaCoverage: 0,
+              layoutBoxHash: "",
+              crudeSvgIllustrationCount: 0,
+              chromeSilhouette: "minimal-inline-header",
+              squintScreenshotPath: squintShotPath,
+            };
+          }
+        }
         snapshot.viewports.push(metrics);
       } finally {
         await context.close();

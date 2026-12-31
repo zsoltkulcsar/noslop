@@ -90,6 +90,16 @@ export function evaluateGate1(
     }
   }
 
+  const mobile = viewports.find((vp) => vp.name === "mobile");
+  if (mobile && mode === "persuade" && !mobile.primaryCtaVisibleAboveFold) {
+    issues.push({
+      id: "primary-cta-mobile", severity: "warn", source: "journey", viewport: "mobile",
+      title: "Primary action missing above the mobile fold",
+      detail: "First-time phone visitors cannot reach the main action without scrolling.",
+      fix: "Keep the headline concise on 390px viewports and place the primary CTA above the fold.",
+    });
+  }
+
   const floor = mode === "operate" ? 12 : 14;
   if (snapshot.bodyFontSizePx < floor) {
     issues.push({
@@ -106,8 +116,19 @@ export function evaluateGate1(
     });
   }
 
-  // Domain-driven visual proof checks (ONLY enforced on photo-led businesses — never forces photos on artifact-led or editorial-led sites!)
+  // Domain-driven visual proof & reduced-motion resilience checks
   const perceptual = snapshot.fingerprint.perceptual;
+  if (perceptual && (perceptual.reducedMotionHiddenCount ?? 0) > 0) {
+    issues.push({
+      id: "reduced-motion-hidden",
+      severity: "error",
+      source: "layout",
+      viewport: "desktop",
+      title: `Content hidden under prefers-reduced-motion (${perceptual.reducedMotionHiddenCount} block(s))`,
+      detail: "One or more sections stayed transparent when prefers-reduced-motion: reduce was emulated.",
+      fix: "Keep content at opacity: 1 by default and disable entrance opacity hides inside @media (prefers-reduced-motion: reduce).",
+    });
+  }
   if (perceptual && (perceptual.emptyDataShellCount ?? 0) > 0) {
     issues.push({
       id: "empty-data-shell",

@@ -1,9 +1,9 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "target": "file:///D:/Projects/noslop/showcases/bench/runs/yasf-dashboard__noslop-v3-verified/site/index.html",
   "mode": "operate",
   "proofClass": "artifact-led",
-  "timestamp": "2026-12-30T21:00:36.747Z",
+  "timestamp": "2026-12-31T09:46:52.972Z",
   "gate1": {
     "passed": true,
     "hardErrorCount": 0,
@@ -145,9 +145,16 @@
       "crudeSvgIllustrationCount": 0,
       "chromeSilhouette": "compact-utility-bar",
       "emptyDataShellCount": 0,
-      "repeatedSectionGridStreak": 0
+      "repeatedSectionGridStreak": 0,
+      "colorOnlyStatusCount": 0,
+      "competingPrimaryCtaBands": 0,
+      "hoverOnlyInteractiveCount": 0,
+      "aboveFoldFormRequiredFields": 0,
+      "reducedMotionHiddenCount": 0,
+      "missingFocusVisibleCount": 0,
+      "squintScreenshotPath": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__noslop-v3-verified\\report\\screenshots\\squint.png"
     },
-    "signatureHash": "60ae9120bd36af48c7512a4c28a6ec790bf37db285f54342e6d31318c0cf23b2"
+    "signatureHash": "a4fc2bd6c871a6e69433f0a684cffa72485f4bb07e647bfbf8b06f587f4236f8"
   },
   "metrics": {
     "h1ToBodyRatio": 2.14,
@@ -212,7 +219,9 @@
         "stuckHiddenElements": 0,
         "screenshotPath": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__noslop-v3-verified\\report\\screenshots\\mobile.png"
       }
-    ]
+    ],
+    "squintScreenshotPath": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__noslop-v3-verified\\report\\screenshots\\squint.png"
   },
-  "judgePromptPath": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__noslop-v3-verified\\report\\judge-prompt.md"
+  "judgePromptPath": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__noslop-v3-verified\\report\\judge-prompt.md",
+  "strangerPromptPath": "D:\\Projects\\noslop\\showcases\\bench\\runs\\yasf-dashboard__noslop-v3-verified\\report\\stranger-prompt.md"
 }

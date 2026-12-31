@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { verifyContractAgainstSnapshot } from "../analyzers/contract.js";
 import { analyzeAdvisories } from "../analyzers/copy.js";
 import { evaluateGate1 } from "../analyzers/gate1.js";
 import { evaluateSlopCop } from "../analyzers/slop-cop.js";
@@ -8,12 +9,13 @@ import { computeSlopDistance } from "../genome/sampler.js";
 import { renderAuditHtml } from "../report/html.js";
 import { formatAuditTerminal } from "../report/terminal.js";
 import type { AuditResult, ProofClass, SurfaceMode } from "../types.js";
-import { buildBlindedVisualJudgePrompt } from "./judge.js";
+import { buildBlindedVisualJudgePrompt, buildFiveSecondStrangerPrompt } from "./judge.js";
 
 export interface AuditCommandOptions {
   mode?: SurfaceMode;
   proof?: ProofClass;
   brief?: string;
+  contract?: string;
   out?: string;
   tablet?: boolean;
   json?: boolean;
@@ -25,19 +27,35 @@ export function evaluateFullAudit(
   mode: SurfaceMode,
   brief?: string,
   ledgerPath?: string,
-  proofClass: ProofClass = "auto"
+  proofClass: ProofClass = "auto",
+  contract?: { path: string; content: string }
 ): AuditResult {
   const gate1 = evaluateGate1(snapshot, mode, proofClass);
   const slopCop = evaluateSlopCop(snapshot.slopCopRaw);
   const slopDistance = computeSlopDistance(snapshot.fingerprint, ledgerPath);
-  const advisories = analyzeAdvisories(snapshot, brief);
+  const advisories = analyzeAdvisories(snapshot, brief, mode);
+  const contractCheck = contract
+    ? verifyContractAgainstSnapshot(contract.content, snapshot, contract.path)
+    : undefined;
+
+  if (contractCheck && !contractCheck.passed) {
+    advisories.push({
+      id: "contract-drift",
+      kind: "contract-drift",
+      title: `Rendered page drifted from ${contractCheck.contractPath} (${contractCheck.drifts.length} token mismatch(es))`,
+      detail: contractCheck.drifts.map((d) => d.detail).join(" "),
+      fix: `Update the page CSS/fonts to obey ${contractCheck.contractPath}, or intentionally update ${contractCheck.contractPath} and re-run 'npx noslop lint'.`,
+      evidence: contractCheck.drifts.map((d) => `${d.token}: expected ${d.expected}, got ${d.actual}`).join(" · "),
+    });
+  }
+
   const h1ToBodyRatio =
     snapshot.bodyFontSizePx > 0
       ? Number((snapshot.h1FontSizePx / snapshot.bodyFontSizePx).toFixed(2))
       : 0;
 
   return {
-    version: "3.0.0",
+    version: "3.1.0",
     target: snapshot.url,
     mode,
     proofClass,
@@ -46,6 +64,7 @@ export function evaluateFullAudit(
     slopCop,
     slopDistance,
     advisories,
+    contractCheck,
     journey: snapshot.journey,
     fingerprint: snapshot.fingerprint,
     metrics: {
@@ -57,6 +76,7 @@ export function evaluateFullAudit(
       meanLuminance: snapshot.fingerprint.perceptual?.meanLuminance ?? 0.5,
       loadedFontFamilies: snapshot.loadedFontFamilies,
       viewports: snapshot.viewports,
+      squintScreenshotPath: snapshot.fingerprint.perceptual?.squintScreenshotPath,
     },
   };
 }
@@ -78,18 +98,32 @@ export async function runAuditCommand(
     inspectionMode: "full",
   });
 
+  let contractArg: { path: string; content: string } | undefined;
+  if (options.contract) {
+    const resolvedContract = path.resolve(options.contract);
+    if (!fs.existsSync(resolvedContract)) {
+      throw new Error(`Contract file not found: ${resolvedContract}`);
+    }
+    contractArg = {
+      path: options.contract,
+      content: fs.readFileSync(resolvedContract, "utf-8"),
+    };
+  }
+
   const result = evaluateFullAudit(
     snapshot,
     mode,
     options.brief,
     options.ledger,
-    options.proof ?? "auto"
+    options.proof ?? "auto",
+    contractArg
   );
 
   fs.mkdirSync(outDir, { recursive: true });
   const desktopShot = snapshot.viewports.find((v) => v.name === "desktop")?.screenshotPath;
   const desktopFullCandidate = path.join(shotsDir, "desktop-full.png");
   const desktopFullShot = fs.existsSync(desktopFullCandidate) ? desktopFullCandidate : undefined;
+  const squintShot = snapshot.fingerprint.perceptual?.squintScreenshotPath;
   const mobileShot = snapshot.viewports.find((v) => v.name === "mobile")?.screenshotPath;
   const tabletShot = snapshot.viewports.find((v) => v.name === "tablet")?.screenshotPath;
 
@@ -100,12 +134,25 @@ export async function runAuditCommand(
       brief: options.brief,
       desktopShot,
       desktopFullShot,
+      squintShot,
       mobileShot,
       tabletShot,
     }),
     "utf-8"
   );
   result.judgePromptPath = judgePromptPath;
+
+  const strangerPromptPath = path.join(outDir, "stranger-prompt.md");
+  fs.writeFileSync(
+    strangerPromptPath,
+    buildFiveSecondStrangerPrompt({
+      desktopShot,
+      mobileShot,
+      squintShot,
+    }),
+    "utf-8"
+  );
+  result.strangerPromptPath = strangerPromptPath;
 
   const jsonPath = path.join(outDir, "audit.json");
   const htmlPath = path.join(outDir, "report.html");

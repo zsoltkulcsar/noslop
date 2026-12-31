@@ -27,6 +27,10 @@ export const GENERIC_CTAS = [
   "explore now",
   "discover more",
   "click here",
+  "submit",
+  "continue",
+  "send",
+  "sign up",
 ];
 
 const FABRICATED_PROOF_PATTERNS: Array<{ label: string; regex: RegExp }> = [
@@ -134,7 +138,11 @@ export function detectWave2EditorialSlop(snapshot: PageSnapshot): string[] {
   return [];
 }
 
-export function analyzeAdvisories(snapshot: PageSnapshot, brief?: string): AdvisoryFinding[] {
+export function analyzeAdvisories(
+  snapshot: PageSnapshot,
+  brief?: string,
+  mode: "persuade" | "operate" | "read" | "experience" = "persuade"
+): AdvisoryFinding[] {
   const { proseText, ctaTexts, slopCopRaw, journey } = snapshot;
   const findings: AdvisoryFinding[] = [];
   function advise(kind: AdvisoryFinding["kind"], evidence: string[], title: string, detail: string, fix: string) {
@@ -194,5 +202,68 @@ export function analyzeAdvisories(snapshot: PageSnapshot, brief?: string): Advis
       "Break the rhythm with an asymmetric split, horizontal route timeline, full-width visual strip, or single featured spotlight band."
     );
   }
+
+  // v3.1 deterministic craft & UX advisories (from 6-agent consensus)
+  const perceptual = snapshot.fingerprint.perceptual;
+  if ((perceptual?.colorOnlyStatusCount ?? 0) > 0) {
+    advise(
+      "color-only-status",
+      [`${perceptual!.colorOnlyStatusCount} status indicator(s) rely on color alone`],
+      "Color-only status indicators (WCAG 1.4.1)",
+      "Status dots or badges without a visible word, aria-label, or shape/icon fail color-blind and monochrome legibility.",
+      "Pair every status color with a short label, icon, or distinct shape."
+    );
+  }
+  if ((perceptual?.competingPrimaryCtaBands ?? 0) > 0) {
+    advise(
+      "competing-primary-ctas",
+      [`${perceptual!.competingPrimaryCtaBands} viewport band(s) have 3+ solid accent CTAs`],
+      "Multiple competing primary CTAs in the same band",
+      "Giving multiple actions equal filled accent weight flattens visual hierarchy and slows user decisions.",
+      "Keep one primary solid-accent action per band and demote secondary actions to outlined or text-link styles."
+    );
+  }
+  if (snapshot.h1FontSizePx > 0 && snapshot.bodyFontSizePx > 0) {
+    const ratio = Number((snapshot.h1FontSizePx / snapshot.bodyFontSizePx).toFixed(2));
+    const minRatio =
+      mode === "experience" ? 2.5 : mode === "persuade" ? 2.0 : mode === "read" ? 1.8 : 1.35;
+    if (ratio < minRatio) {
+      advise(
+        "timid-h1-scale",
+        [`H1/body ratio ${ratio}x (${Math.round(snapshot.h1FontSizePx)}px / ${Math.round(snapshot.bodyFontSizePx)}px; floor ${minRatio}x for ${mode})`],
+        "Timid headline-to-body scale contrast",
+        "Weak display scale makes the page scan flat in grayscale and lowers perceived hierarchy.",
+        `Increase H1 size to at least ${minRatio}x the body size for ${mode} mode with tight heading line-height (1.05–1.2).`
+      );
+    }
+  }
+  if ((perceptual?.missingFocusVisibleCount ?? 0) > 0) {
+    advise(
+      "missing-focus-visible",
+      [`${perceptual!.missingFocusVisibleCount} tabbed control(s) showed no visible focus ring`],
+      "Missing visible keyboard focus indicator",
+      "Stripping default outlines without an on-brand :focus-visible ring harms keyboard usability and craft finish.",
+      "Add a clear :focus-visible outline or ring (2px solid with offset) on all interactive links and buttons."
+    );
+  }
+  if ((perceptual?.hoverOnlyInteractiveCount ?? 0) > 0) {
+    advise(
+      "hover-only-touch-trap",
+      [`${perceptual!.hoverOnlyInteractiveCount} control(s) appear hidden at rest until hover`],
+      "Hover-gated controls unreachable on touch screens",
+      "Actions hidden at opacity: 0 until desktop :hover cannot be discovered by phone and tablet visitors.",
+      "Keep essential actions visible at rest or expose them on tap/focus inside @media (hover: none)."
+    );
+  }
+  if (mode === "persuade" && (perceptual?.aboveFoldFormRequiredFields ?? 0) >= 6) {
+    advise(
+      "high-friction-form",
+      [`${perceptual!.aboveFoldFormRequiredFields} required fields inside an above-the-fold form`],
+      "High-friction intake form before first value",
+      "Demanding 6+ required fields immediately on arrival spikes drop-off before visitors experience value.",
+      "Deliver a concrete answer, preview, or lightweight 1-to-3 field interactive step before requesting full contact details."
+    );
+  }
+
   return findings;
 }

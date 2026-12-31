@@ -9,14 +9,16 @@ export interface DesignLintIssue {
 }
 
 export interface DesignLintResult {
-  version: "3.0.0";
+  version: "3.1.0";
   file: string;
   passed: boolean;
   errorCount: number;
   warningCount: number;
   lineCount: number;
   extracted: {
+    surfaceMode?: string;
     bg?: string;
+    surface?: string;
     ink?: string;
     accent?: string;
     accentInk?: string;
@@ -28,19 +30,26 @@ export interface DesignLintResult {
   issues: DesignLintIssue[];
 }
 
-function parseHexRgb(hex: string): [number, number, number] | null {
+export function parseHexRgb(hex: string): [number, number, number] | null {
   const clean = hex.trim().replace(/^#/, "");
   if (!/^[0-9a-f]{6}$/i.test(clean)) return null;
   const n = parseInt(clean, 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-function relLuminance([r, g, b]: [number, number, number]): number {
+export function relLuminance([r, g, b]: [number, number, number]): number {
   const lin = (c: number) => {
     const s = c / 255;
     return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
   };
   return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+export function rgbDistance(hexA: string, hexB: string): number | null {
+  const a = parseHexRgb(hexA);
+  const b = parseHexRgb(hexB);
+  if (!a || !b) return null;
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 }
 
 export function contrastRatioHex(hexA: string, hexB: string): number | null {
@@ -89,12 +98,17 @@ export function lintDesignMarkdown(content: string, filePath = "DESIGN.md"): Des
   const issues: DesignLintIssue[] = [];
   const lineCount = content.split(/\r?\n/).filter((l) => l.trim().length > 0).length;
 
+  const surfaceMode = extractField(content, ["surfaceMode", "mode"])?.toLowerCase();
   const bg = extractField(content, ["bodyBg", "bg", "background", "neutral", "canvas"]);
+  const surface = extractField(content, ["surface", "cardBg", "panelBg", "elevatedBg"]);
   const ink = extractField(content, ["ink", "primary", "text", "foreground", "heroInk"]);
   const accent = extractField(content, ["accent", "tertiary", "cta", "brand"]);
   const accentInk = extractField(content, ["accentInk", "onAccent", "buttonText"]) ?? "#FFFFFF";
   const displayFont = extractField(content, ["display", "displayFont", "headingFont"]);
   const bodyFont = extractField(content, ["body", "bodyFont", "sansFont"]);
+  const statusSuccess = extractField(content, ["success", "statusSuccess"]);
+  const statusWarning = extractField(content, ["warning", "statusWarning"]);
+  const statusDanger = extractField(content, ["danger", "error", "statusDanger", "statusError"]);
 
   // Validate required tokens
   const missingTokens: string[] = [];
@@ -200,6 +214,56 @@ export function lintDesignMarkdown(content: string, filePath = "DESIGN.md"): Des
     });
   }
 
+  // Dark-mode craft: avoid pure #000000 halation and require elevation by lightness (surface > bodyBg)
+  const bgRgb = bg ? parseHexRgb(bg) : null;
+  if (bg && bgRgb) {
+    const bgLum = relLuminance(bgRgb);
+    if (bgRgb[0] === 0 && bgRgb[1] === 0 && bgRgb[2] === 0) {
+      issues.push({
+        id: "dark-mode-pure-black",
+        severity: "warn",
+        message: `Pure black background (${bg}) causes text halation on OLED/high-DPI screens.`,
+        fix: "Use a tinted near-black canvas (e.g., #09090B or #0B111A) instead of #000000.",
+        evidence: bg,
+      });
+    }
+    const surfaceRgb = surface ? parseHexRgb(surface) : null;
+    if (bgLum < 0.12 && surface && surfaceRgb) {
+      const surfaceLum = relLuminance(surfaceRgb);
+      if (surfaceLum <= bgLum + 0.004) {
+        issues.push({
+          id: "dark-mode-flat-elevation",
+          severity: "warn",
+          message: `Dark-mode surface (${surface}) is not lighter than bodyBg (${bg}); drop shadows disappear on dark themes.`,
+          fix: "Convey dark-mode elevation with lighter surface steps (e.g., #09090B base -> #18181B card -> #27272A raised panel).",
+          evidence: `bodyBg=${bg}, surface=${surface}`,
+        });
+      }
+    }
+  }
+
+  // Operate-mode semantic color-role separation: action color != status color (scoped to operate so green-brand persuade sites never false-positive)
+  if (surfaceMode === "operate" && accent) {
+    const statusTokens: Array<[string, string | undefined]> = [
+      ["success", statusSuccess],
+      ["warning", statusWarning],
+      ["danger", statusDanger],
+    ];
+    for (const [role, hex] of statusTokens) {
+      if (!hex) continue;
+      const dist = rgbDistance(accent, hex);
+      if (dist !== null && dist < 28) {
+        issues.push({
+          id: "action-status-color-collision",
+          severity: "warn",
+          message: `Operate-mode action accent (${accent}) collides with ${role} status color (${hex}).`,
+          fix: "Give each color one job: separate interactive CTA accent hue from semantic status colors, and always pair status hues with words or icons.",
+          evidence: `accent=${accent} vs ${role}=${hex}`,
+        });
+      }
+    }
+  }
+
   // Conciseness check (prevents bloated multi-page style specs that hurt Slop Bench scores)
   if (lineCount > 45) {
     issues.push({
@@ -215,14 +279,16 @@ export function lintDesignMarkdown(content: string, filePath = "DESIGN.md"): Des
   const warningCount = issues.length - errorCount;
 
   return {
-    version: "3.0.0",
+    version: "3.1.0",
     file: filePath,
     passed: errorCount === 0,
     errorCount,
     warningCount,
     lineCount,
     extracted: {
+      surfaceMode,
       bg,
+      surface,
       ink,
       accent,
       accentInk,

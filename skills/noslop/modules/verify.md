@@ -5,9 +5,9 @@ Load this module only when verifying a built page. Never mistake passing a hygie
 ## Step 1: Gate 1 + Design Slop Cop + Slop Distance (Single Browser Pass)
 
 ```bash
-npx noslop audit <url-or-file> --mode <persuade|operate|read|experience> --brief "<plain-English brief>" --out .noslop-report
+npx noslop audit <url-or-file> --mode <persuade|operate|read|experience> --contract DESIGN.md --brief "<plain-English brief>" --out .noslop-report
 ```
-*(Pass `--tablet` only when tablet `820x1180` layout matters.)*
+*(Pass `--tablet` only when tablet `820x1180` layout matters. `--contract DESIGN.md` closes the loop by verifying rendered colors and loaded fonts match your linted `DESIGN.md`.)*
 
 Review all 4 outputs in `.noslop-report/audit.json`:
 1. **Gate 1 (Hard Pass/Fail — must be `0` errors):**
@@ -20,9 +20,9 @@ Review all 4 outputs in `.noslop-report/audit.json`:
 4. **Tier 2 Advisories & Functional Honesty:**
    - Check untraced numerals (every metric must trace to the brief), simulated forms (label local/demo forms honestly rather than claiming a fake submission succeeded), `U1–U7` copy clutter, and hype verbs.
 
-## Step 2: Gate 2 — Explicit 3-Tier Blinded Visual Judge (`H, D1–D6`)
+## Step 2: Gate 2 — 5-Second Stranger Check & Blinded Visual Judge (`H, D1–D6`)
 
-`audit` automatically writes a **100% tool-blind** `.noslop-report/judge-prompt.md` (zero mention of `noslop`, scores, or linter status). Execute the highest tier available:
+`audit` writes both `.noslop-report/stranger-prompt.md` (**100% tool-blind AND brief-blind** — tests whether a cold stranger understands the offer and main CTA in 5 seconds using `desktop.png`, `mobile.png`, and grayscale `squint.png`) and `.noslop-report/judge-prompt.md` (100% tool-blind full `H, D1–D6` rubric). Execute the highest tier available:
 
 - **Tier 1 (Preferred — Cross-Vendor or Zero-History Vision Subagent):**
   - If local cross-vendor CLI is available: run `npx noslop judge <url-or-file> --brief "<brief>" --exec claude` (or `--exec codex`, always picking a **different model family** than the builder to eliminate self-preference!).

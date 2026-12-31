@@ -1,9 +1,9 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "target": "file:///D:/Projects/noslop/showcases/gallagher-transport/index.html",
   "mode": "persuade",
   "proofClass": "photo-led",
-  "timestamp": "2026-12-30T20:59:01.847Z",
+  "timestamp": "2026-12-31T09:46:48.805Z",
   "gate1": {
     "passed": true,
     "hardErrorCount": 0,
@@ -107,22 +107,27 @@
   },
   "advisories": [
     {
-      "id": "untraced-numerals",
-      "kind": "untraced-numerals",
-      "title": "Metrics missing from the brief",
-      "detail": "These claims need a source.",
-      "fix": "Verify the numbers before publishing or remove them.",
-      "evidence": "$2,500"
-    },
-    {
       "id": "simulated-form",
       "kind": "simulated-form",
       "title": "Form appears to simulate submission",
       "detail": "The handler appears to keep submissions local.",
       "fix": "Label the form as a demo or local-only before users enter data.",
       "evidence": "Local submit handler"
+    },
+    {
+      "id": "competing-primary-ctas",
+      "kind": "competing-primary-ctas",
+      "title": "Multiple competing primary CTAs in the same band",
+      "detail": "Giving multiple actions equal filled accent weight flattens visual hierarchy and slows user decisions.",
+      "fix": "Keep one primary solid-accent action per band and demote secondary actions to outlined or text-link styles.",
+      "evidence": "1 viewport band(s) have 3+ solid accent CTAs"
     }
   ],
+  "contractCheck": {
+    "contractPath": "showcases/gallagher-transport/DESIGN.md",
+    "passed": true,
+    "drifts": []
+  },
   "journey": {
     "primaryCtaFound": true,
     "clicksToPrimaryAction": 1,
@@ -150,9 +155,16 @@
       "crudeSvgIllustrationCount": 0,
       "chromeSilhouette": "minimal-inline-header",
       "emptyDataShellCount": 0,
-      "repeatedSectionGridStreak": 2
+      "repeatedSectionGridStreak": 2,
+      "colorOnlyStatusCount": 0,
+      "competingPrimaryCtaBands": 1,
+      "hoverOnlyInteractiveCount": 0,
+      "aboveFoldFormRequiredFields": 0,
+      "reducedMotionHiddenCount": 0,
+      "missingFocusVisibleCount": 0,
+      "squintScreenshotPath": "D:\\Projects\\noslop\\showcases\\gallagher-transport\\after-report\\screenshots\\squint.png"
     },
-    "signatureHash": "977640364c9a8ad08bb176dd14126bd1d14e803a6f2f4eea2350b584f55194a4"
+    "signatureHash": "7f0c91efd8507a0bc1513aa5caa982d9e232a195c5f942edb72c8d875e4b4da3"
   },
   "metrics": {
     "h1ToBodyRatio": 3.75,
@@ -204,7 +216,9 @@
         "stuckHiddenElements": 0,
         "screenshotPath": "D:\\Projects\\noslop\\showcases\\gallagher-transport\\after-report\\screenshots\\mobile.png"
       }
-    ]
+    ],
+    "squintScreenshotPath": "D:\\Projects\\noslop\\showcases\\gallagher-transport\\after-report\\screenshots\\squint.png"
   },
-  "judgePromptPath": "D:\\Projects\\noslop\\showcases\\gallagher-transport\\after-report\\judge-prompt.md"
+  "judgePromptPath": "D:\\Projects\\noslop\\showcases\\gallagher-transport\\after-report\\judge-prompt.md",
+  "strangerPromptPath": "D:\\Projects\\noslop\\showcases\\gallagher-transport\\after-report\\stranger-prompt.md"
 }

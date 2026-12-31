@@ -86,7 +86,14 @@ export interface AdvisoryFinding {
     | "simulated-form"
     | "crude-svg-placeholder"
     | "wave2-editorial-slop"
-    | "section-rhythm-monotony";
+    | "section-rhythm-monotony"
+    | "color-only-status"
+    | "competing-primary-ctas"
+    | "timid-h1-scale"
+    | "missing-focus-visible"
+    | "high-friction-form"
+    | "hover-only-touch-trap"
+    | "contract-drift";
   title: string;
   detail: string;
   fix: string;
@@ -139,6 +146,33 @@ export interface PerceptualMetrics {
   emptyDataShellCount?: number;
   /** Longest consecutive streak of main sections sharing the exact same multi-column grid (e.g. 3-col -> 3-col -> 3-col). */
   repeatedSectionGridStreak?: number;
+  /** Status dots/badges relying on color alone without text, aria-label, or icon (WCAG 1.4.1). */
+  colorOnlyStatusCount?: number;
+  /** Count of 900px vertical viewport bands containing >= 3 competing solid-accent primary CTAs. */
+  competingPrimaryCtaBands?: number;
+  /** Interactive elements tested via Tab key that lacked a visible :focus-visible outline or ring. */
+  missingFocusVisibleCount?: number;
+  /** Interactive controls hidden at opacity 0 at rest until hover (unreachable on touch devices). */
+  hoverOnlyInteractiveCount?: number;
+  /** Content sections/blocks stuck at opacity < 0.05 under prefers-reduced-motion: reduce. */
+  reducedMotionHiddenCount?: number;
+  /** Max number of visible required fields inside a single above-the-fold form. */
+  aboveFoldFormRequiredFields?: number;
+  /** Path to grayscale + slight-blur squint fold screenshot for color-independent hierarchy review. */
+  squintScreenshotPath?: string;
+}
+
+export interface ContractDriftItem {
+  token: "bodyBg" | "accent" | "displayFont" | "bodyFont";
+  expected: string;
+  actual: string;
+  detail: string;
+}
+
+export interface ContractDriftResult {
+  contractPath: string;
+  passed: boolean;
+  drifts: ContractDriftItem[];
 }
 
 export interface DesignFingerprint {
@@ -256,7 +290,7 @@ export interface PageSnapshot {
 }
 
 export interface AuditResult {
-  version: "3.0.0";
+  version: "3.1.0";
   target: string;
   mode: SurfaceMode;
   proofClass: ProofClass;
@@ -272,6 +306,7 @@ export interface AuditResult {
   slopCop: SlopCopResult;
   slopDistance: SlopDistanceResult;
   advisories: AdvisoryFinding[];
+  contractCheck?: ContractDriftResult;
   journey: JourneyProbeResult;
   fingerprint: DesignFingerprint;
   metrics: {
@@ -283,12 +318,14 @@ export interface AuditResult {
     meanLuminance: number;
     loadedFontFamilies: string[];
     viewports: ViewportMetrics[];
+    squintScreenshotPath?: string;
   };
   judgePromptPath?: string;
+  strangerPromptPath?: string;
 }
 
 export interface CompareResult {
-  version: "3.0.0";
+  version: "3.1.0";
   mode: SurfaceMode;
   timestamp: string;
   before: AuditResult;
