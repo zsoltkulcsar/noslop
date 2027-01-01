@@ -117,11 +117,12 @@ function makeSnapshot(overrides: Partial<PageSnapshot> = {}): PageSnapshot {
 }
 
 describe("noslop v4.0 — Emotional Congruence, Popular Styles, Plywood Veto & Anti-Stuffing", () => {
-  it("supports all 7 Popular Style presets and brief-aware warm emotional affinity", () => {
+  it("supports all 8 Popular Style presets and brief-aware warm emotional affinity", () => {
     const styles = listPopularStyles();
-    expect(styles.length).toBe(7);
+    expect(styles.length).toBe(8);
     expect(styles.map((s) => s.id)).toEqual(
       expect.arrayContaining([
+        "human-care",
         "warm-craft",
         "sunlit-editorial",
         "modern-enterprise",
@@ -145,7 +146,7 @@ describe("noslop v4.0 — Emotional Congruence, Popular Styles, Plywood Veto & A
       proofClass: "photo-led",
       count: 3,
     });
-    expect(["warm-craft", "sunlit-editorial"]).toContain(autoWarm[0].styleId);
+    expect(["human-care", "warm-craft", "sunlit-editorial", "split-cinema"]).toContain(autoWarm[0].styleId);
   });
 
   it("context-gates Wave-2 warm cream+rust: allows it on clinics/cafes, flags it on B2B SaaS", () => {

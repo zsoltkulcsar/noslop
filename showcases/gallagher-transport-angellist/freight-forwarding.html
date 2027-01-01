@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freight Forwarding &amp; Global Logistics | Gallagher Transport International</title>
+  <meta name="description" content="Global ocean FCL/LCL, air freight, ground trucking, rail intermodal, and warehousing coordinated directly with licensed U.S. customs brokerage.">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/webp" href="./assets/ocean-containers.webp" fetchpriority="high">
+  <link rel="stylesheet" href="./site.css">
+  <style>
+    .mega-guide-badge {
+      display: grid; place-items: center; width: 76px; height: 60px; border-radius: 8px;
+      background: var(--teal-deep); color: var(--accent-mint);
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em;
+    }
+
+
+    .band-head { max-width: 66ch; margin-bottom: 36px; }
+    .band-lead { margin: 12px 0 0; color: var(--ink-muted); font-size: 1.025rem; }
+
+    /* Shared pill filter bar */
+    .seg-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .seg-tab {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px;
+      border-radius: 999px; border: 1px solid var(--border-strong);
+      background: #FFFFFF; color: var(--ink);
+      font-family: var(--font-display); font-size: 0.875rem; font-weight: 600; cursor: pointer;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .seg-tab:hover { border-color: var(--ink); background: var(--stone-tint); }
+    .seg-tab[aria-pressed="true"] {
+      background: var(--teal-deep); color: #FFFFFF; border-color: var(--teal-deep);
+    }
+
+    /* 5-Mode Freight Explorer */
+    .mode-grid {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 40px; align-items: start;
+    }
+    .mode-code {
+      display: inline-block; margin-bottom: 10px;
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);
+      background: var(--accent-soft); padding: 4px 10px; border-radius: 999px;
+    }
+    .mode-summary { margin: 12px 0 24px; color: var(--ink-muted); font-size: 1rem; }
+    .spec-list { margin: 0; }
+    .spec-row {
+      display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px;
+      padding: 13px 0; border-top: 1px solid var(--border-light); font-size: 0.9375rem;
+    }
+    .spec-row:last-child { border-bottom: 1px solid var(--border-light); }
+    .spec-row dt { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); padding-top: 2px; }
+    .spec-row dd { margin: 0; color: var(--ink); font-weight: 500; }
+
+    .mode-side h4 { font-size: 1.05rem; margin-bottom: 12px; color: var(--ink); }
+    .coord-list { list-style: none; padding: 0; margin: 0 0 24px; }
+    .coord-list li {
+      position: relative; padding: 11px 0 11px 18px;
+      border-top: 1px solid var(--border-light); font-size: 0.9375rem; color: var(--ink);
+    }
+    .coord-list li:last-child { border-bottom: 1px solid var(--border-light); }
+    .coord-list li::before {
+      content: ""; position: absolute; left: 0; top: 19px;
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    }
+    .mode-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    /* Incoterms 2020 Matrix */
+    .inco-header {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
+      padding-bottom: 22px; border-bottom: 1px solid var(--teal-border); margin-bottom: 28px;
+    }
+    .inco-title-wrap h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); color: #FFFFFF; margin-top: 6px; }
+    .inco-subtitle { color: var(--ink-on-dark-muted); margin: 8px 0 0; max-width: 58ch; font-size: 0.9625rem; }
+    .inco-legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.85rem; }
+    .legend-chip { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-on-dark); }
+    .legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+    .dot-seller { background: var(--accent-cyan); }
+    .dot-buyer { background: var(--accent-mint); }
+
+    .inco-bar-visual {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 26px;
+    }
+    .inco-stage {
+      border: 1px solid var(--teal-border); padding: 14px 12px;
+      background: rgba(255, 255, 255, 0.04); border-radius: 12px;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+    .inco-stage.is-buyer { background: rgba(91, 227, 176, 0.08); border-color: rgba(91, 227, 176, 0.34); }
+    .inco-stage-name {
+      display: block; font-family: var(--font-display); font-size: 0.875rem; font-weight: 700; color: #FFFFFF;
+    }
+    .inco-stage-owner {
+      display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 0.72rem;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      background: rgba(92, 214, 232, 0.16); color: var(--accent-cyan);
+    }
+    .inco-stage.is-buyer .inco-stage-owner { background: rgba(91, 227, 176, 0.18); color: var(--accent-mint); }
+
+    .inco-split-bar {
+      display: flex; height: 10px; border-radius: 999px; overflow: hidden;
+      background: rgba(255,255,255,0.1); margin-bottom: 24px;
+    }
+    .inco-split-seller { background: var(--accent-cyan); transition: width 260ms var(--ease); }
+    .inco-split-buyer { background: var(--accent-mint); transition: width 260ms var(--ease); }
+
+    .inco-footer-row {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      padding-top: 22px; border-top: 1px solid var(--teal-border);
+    }
+    .inco-handoff { margin: 0; font-size: 0.9375rem; color: var(--ink-on-dark-muted); max-width: 56ch; }
+    .inco-handoff strong { color: #FFFFFF; }
+    .inco-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    @media (max-width: 1080px) {
+      .mode-grid { grid-template-columns: 1fr; }
+      .inco-bar-visual { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .inco-bar-visual { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spec-row { grid-template-columns: 1fr; gap: 4px; }
+      .hero-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body class="inner-cinematic">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand" href="index.html" aria-label="Gallagher Transport International — Home">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#12333B" stroke="rgba(255,255,255,0.22)"/>
+          <path d="M9 12.5H27M9 18H23.5M9 23.5H19" stroke="#5BE3B0" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="25.5" cy="23.5" r="2.75" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Gallagher Transport</span>
+          <span class="brand-sub">Est. 1990</span>
+        </span>
+      </a>
+
+      <nav class="nav-pill-shell" aria-label="Primary">
+        <button type="button" class="pill-trigger is-current" data-mega="services" aria-expanded="false" aria-controls="mega-services">
+          Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button type="button" class="pill-trigger" data-mega="guides" aria-expanded="false" aria-controls="mega-guides">
+          Trade Guides
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a class="pill-link" href="about.html">About</a>
+        <a class="pill-link" href="offices.html">Offices</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="tel:3033651000" class="header-tel">303-365-1000</a>
+        <a href="offices.html#quote" class="btn btn-nav-cta">Request a quote</a>
+      </div>
+
+      <div class="mobile-controls">
+        <a href="tel:3033651000" class="mobile-call-btn">Call</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
+    </div>
+
+    <!-- Expandable Mega-Menu Host (Zero <img> tags — crisp geometric SVG emblems only) -->
+    <div class="mega-host">
+      <!-- Mega-Menu 1: 3 Core Services + Slim Utility Bar -->
+      <div class="mega-panel" id="mega-services" data-mega-panel="services" hidden aria-hidden="true">
+        <div class="mega-services-grid">
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>U.S. Customs Brokerage</h3>
+              <p class="mega-service-desc">Licensed CBP clearance across every U.S. ocean, air, and land port via Remote Location Filing.</p>
+              <ul class="mega-service-bullets">
+                <li>ISF 10+2 &amp; Continuous Bonds</li>
+                <li>FDA, EPA, USDA &amp; DOT Releases</li>
+                <li>Duty Drawback &amp; HTS Audits</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="customs-brokerage.html">Explore Customs Brokerage <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7-5H9L2 8z"/><path d="M12 3v19"/><path d="M2 12h20"/></svg>
+              </div>
+              <h3>Global Freight &amp; Logistics</h3>
+              <p class="mega-service-desc">Door-to-door ocean, air, and inland transport tied directly to your customs release file.</p>
+              <ul class="mega-service-bullets">
+                <li>Ocean FCL &amp; Consolidated LCL</li>
+                <li>Priority Global Air Cargo</li>
+                <li>Port Drayage, Rail &amp; Warehousing</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="freight-forwarding.html">Explore Freight &amp; Logistics <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10"/><path d="M7 13h6"/><circle cx="16.5" cy="14.5" r="2"/></svg>
+              </div>
+              <h3>All-Risk Cargo Insurance</h3>
+              <p class="mega-service-desc">Warehouse-to-warehouse marine, air, and ground transit protection beyond carrier weight caps.</p>
+              <ul class="mega-service-bullets">
+                <li>CIF + 10% Full Landed Value</li>
+                <li>General Average Protection</li>
+                <li>Direct Broker Claims Support</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="cargo-insurance.html">Explore Cargo Insurance <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+
+        <div class="mega-utility-bar">
+          <span class="mega-utility-label">Interactive Trade Tools</span>
+          <div class="mega-utility-links">
+            <a class="mega-utility-link" href="index.html#trade-map">U.S. Port Map <span aria-hidden="true">&rarr;</span></a>
+            <a class="mega-utility-link" href="index.html#readiness">10-Second Shipment Readiness Check <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mega-Menu 2: All 6 Long-Form Trade Guides + Right Summary Panel -->
+      <div class="mega-panel" id="mega-guides" data-mega-panel="guides" hidden aria-hidden="true">
+        <div class="mega-guides-layout">
+          <div class="mega-col">
+            <p class="mega-col-title">Customs &amp; Compliance</p>
+            <a class="mega-item" href="guides.html#isf-10-2">
+              <strong>ISF 10+2 Filing Rules</strong>
+              <span>24-hour ocean pre-lading elements &amp; penalties</span>
+            </a>
+            <a class="mega-item" href="guides.html#customs-bonds">
+              <strong>Customs Bonds Explained</strong>
+              <span>Continuous annual vs. single-entry breakeven</span>
+            </a>
+            <a class="mega-item" href="guides.html#fda-pga">
+              <strong>FDA, EPA &amp; DOT Holds</strong>
+              <span>Prior Notice and Partner Agency release steps</span>
+            </a>
+          </div>
+
+          <div class="mega-col">
+            <p class="mega-col-title">Trade &amp; Operations</p>
+            <a class="mega-item" href="guides.html#duty-drawback">
+              <strong>Duty Drawback Claims</strong>
+              <span>Reclaim up to 99% of duties on exported goods</span>
+            </a>
+            <a class="mega-item" href="guides.html#incoterms">
+              <strong>Incoterms 2020 Guide</strong>
+              <span>EXW, FOB, CIF, and DDP cost &amp; risk boundaries</span>
+            </a>
+            <a class="mega-item" href="guides.html#marine-vessels">
+              <strong>Marine &amp; Fishing Vessels</strong>
+              <span>Yacht imports, vessel bonds &amp; PNW port rules</span>
+            </a>
+          </div>
+
+          <div class="mega-guides-summary">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </div>
+              <h3>Broker-Written Trade Library</h3>
+              <p>Six practical U.S. import playbooks maintained by our licensed compliance desks since 1990.</p>
+            </div>
+            <div class="mega-summary-actions">
+              <a class="mega-summary-btn mega-summary-btn-primary" href="guides.html">Browse all 6 trade guides <span aria-hidden="true">&rarr;</span></a>
+              <a class="mega-summary-btn mega-summary-btn-secondary" href="offices.html#quote">Ask a licensed broker <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <div class="mobile-drawer-body">
+          <div>
+            <p class="mob-group-title">Services</p>
+            <div class="mob-links">
+              <a href="customs-brokerage.html">U.S. Customs Brokerage</a>
+              <a href="freight-forwarding.html">Global Freight &amp; Logistics</a>
+              <a href="cargo-insurance.html">All-Risk Cargo Insurance</a>
+              <a href="index.html#trade-map">U.S. Port Map</a>
+              <a href="index.html#readiness">10-Second Shipment Readiness Check</a>
+            </div>
+          </div>
+          <div>
+            <p class="mob-group-title">Trade Guides</p>
+            <div class="mob-links">
+              <a href="guides.html">Browse All 6 Trade Guides</a>
+              <a href="guides.html#isf-10-2">ISF 10+2 Filing Rules</a>
+              <a href="guides.html#customs-bonds">Customs Bonds Explained</a>
+              <a href="guides.html#fda-pga">FDA, EPA &amp; DOT Holds</a>
+              <a href="guides.html#duty-drawback">Duty Drawback Claims</a>
+              <a href="guides.html#incoterms">Incoterms 2020 Guide</a>
+              <a href="guides.html#marine-vessels">Marine &amp; Fishing Vessels</a>
+            </div>
+          </div>
+          <div>
+            <p class="mob-group-title">Company</p>
+            <div class="mob-links">
+              <a href="about.html">About Gallagher (Est. 1990)</a>
+              <a href="offices.html">Six U.S. Offices</a>
+              <a href="offices.html#quote">Request a Quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="mega-backdrop" id="megaBackdrop" aria-hidden="true"></div>
+
+  <main id="main">
+    <section class="inner-hero-cinematic dark-surface">
+      <div class="inner-hero-bg">
+        <picture>
+          <source srcset="./assets/ocean-containers.webp" type="image/webp">
+          <img
+            src="./assets/ocean-containers.jpg"
+            alt="Stacked intermodal shipping containers secured on the deck of an ocean vessel crossing open water"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+          >
+        </picture>
+      </div>
+      <div class="inner-hero-scrim" data-scrim="true" aria-hidden="true"></div>
+      <div class="container inner-hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Freight Forwarding</span>
+        </nav>
+
+        <p class="kicker">Global Freight &amp; Logistics · Est. 1990</p>
+        <h1>Coordinated ocean, air, ground, and rail under one roof.</h1>
+        <p class="hero-lead">
+          Pair international freight forwarding directly with in-house U.S. customs brokerage so arrival notices, ISF filings, port drayage, and final delivery move on one shared schedule.
+        </p>
+        <div class="hero-actions">
+          <a href="offices.html?service=freight#quote" class="btn btn-mint">
+            Request a freight quote <span class="arr" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="tel:3033651000" class="btn btn-outline-light">Call Denver HQ: 303-365-1000</a>
+        </div>
+        <div class="inner-hero-meta" aria-label="Freight capabilities">
+          <span>Ocean FCL &amp; LCL</span>
+          <span>Global Air &amp; Intermodal Rail</span>
+          <span>Integrated U.S. Customs</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="stone-sheet">
+      <!-- Band 1: Interactive 5-Mode Freight Explorer -->
+      <section class="sheet-band" aria-labelledby="modes-heading">
+        <div class="container">
+          <div class="band-head">
+            <p class="kicker">5-Mode Freight Explorer</p>
+            <h2 id="modes-heading">Select a transport mode to review routing &amp; customs coordination</h2>
+            <p class="band-lead">
+              Move single pallets, full containers, urgent air freight, or inland rail shipments without splitting responsibility between separate forwarders and customs brokers.
+            </p>
+          </div>
+
+          <div class="seg-tabs" role="group" aria-label="Select transport mode">
+            <button type="button" class="seg-tab" data-mode="ocean" aria-pressed="true">Ocean FCL / LCL</button>
+            <button type="button" class="seg-tab" data-mode="air" aria-pressed="false">Global Air Freight</button>
+            <button type="button" class="seg-tab" data-mode="ground" aria-pressed="false">Ground Trucking &amp; Drayage</button>
+            <button type="button" class="seg-tab" data-mode="rail" aria-pressed="false">Rail Intermodal</button>
+            <button type="button" class="seg-tab" data-mode="warehousing" aria-pressed="false">Warehousing &amp; Distribution</button>
+          </div>
+
+          <div class="sheet-card-white">
+            <div class="mode-grid">
+              <div>
+                <span class="mode-code" id="modeCode">OCEAN FREIGHT · FCL &amp; LCL</span>
+                <h3 id="modeTitle">Ocean FCL / LCL Container Shipping</h3>
+                <p class="mode-summary" id="modeSummary">
+                  Full-container (20ft, 40ft, high-cube, reefer) and consolidated LCL ocean freight across global trade lanes, synced directly with mandatory ISF 10+2 and U.S. CBP entry filing.
+                </p>
+                <dl class="spec-list">
+                  <div class="spec-row">
+                    <dt>Best For</dt>
+                    <dd id="modeBestFor">Scheduled inventory replenishment, oversized equipment, and cost-effective global volume.</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>Customs Sync</dt>
+                    <dd id="modeCustoms">ISF 10+2 transmitted 24+ hours prior to lading; CBP entry prepared ahead of vessel arrival.</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>Key Handoff</dt>
+                    <dd id="modeHandoff">Carrier arrival notice, customs release, and port drayage dispatch managed by one desk.</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="mode-side">
+                <h4>What our desk coordinates</h4>
+                <ul class="coord-list" id="modeList"></ul>
+                <div class="mode-cta-row">
+                  <a href="offices.html?service=freight#quote" class="btn btn-dark">
+                    Quote this mode <span class="arr" aria-hidden="true">&rarr;</span>
+                  </a>
+                  <a href="guides.html#isf-10-2" class="guide-ref-pill" id="modeGuideLink">ISF 10+2 guide <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 2: Interactive Incoterms 2020 Responsibility Matrix -->
+      <section id="incoterms-matrix" class="sheet-band" aria-labelledby="inco-heading">
+        <div class="container">
+          <div class="band-head">
+            <p class="kicker">Incoterms 2020 Explorer</p>
+            <h2 id="inco-heading">See exactly where Seller responsibility ends and Buyer risk begins</h2>
+            <p class="band-lead">
+              Compare six widely used Incoterms 2020 rules across international transport, cargo insurance, and U.S. customs clearance.
+            </p>
+          </div>
+
+          <div class="seg-tabs" role="group" aria-label="Select Incoterm 2020 rule">
+            <button type="button" class="seg-tab" data-inco="EXW" aria-pressed="false">EXW</button>
+            <button type="button" class="seg-tab" data-inco="FOB" aria-pressed="true">FOB</button>
+            <button type="button" class="seg-tab" data-inco="CFR" aria-pressed="false">CFR</button>
+            <button type="button" class="seg-tab" data-inco="CIF" aria-pressed="false">CIF</button>
+            <button type="button" class="seg-tab" data-inco="DAP" aria-pressed="false">DAP</button>
+            <button type="button" class="seg-tab" data-inco="DDP" aria-pressed="false">DDP</button>
+          </div>
+
+          <div class="sheet-card-dark dark-surface">
+            <div class="inco-header">
+              <div class="inco-title-wrap">
+                <span class="mono" style="color: var(--accent-mint); font-size: 0.78rem;" id="incoCode">INCOTERMS 2020 · FOB</span>
+                <h3 id="incoTitle">FOB — Free On Board (Named Port of Shipment)</h3>
+                <p class="inco-subtitle" id="incoSubtitle">
+                  Seller clears export customs and loads cargo onto the vessel at origin. Buyer controls ocean freight, cargo insurance, U.S. customs clearance, and final delivery.
+                </p>
+              </div>
+              <div class="inco-legend" aria-label="Responsibility legend">
+                <span class="legend-chip"><span class="legend-dot dot-seller" aria-hidden="true"></span>Seller responsibility</span>
+                <span class="legend-chip"><span class="legend-dot dot-buyer" aria-hidden="true"></span>Buyer responsibility</span>
+              </div>
+            </div>
+
+            <div class="inco-split-bar" aria-hidden="true">
+              <div class="inco-split-seller" id="incoSellerBar" style="width: 17%;"></div>
+              <div class="inco-split-buyer" id="incoBuyerBar" style="width: 83%;"></div>
+            </div>
+
+            <div class="inco-bar-visual" id="incoStages" aria-live="polite"></div>
+
+            <div class="inco-footer-row">
+              <p class="inco-handoff" id="incoHandoff">
+                <strong>Brokerage note:</strong> FOB gives U.S. importers control over ocean routing, carrier selection, and transparent origin-to-door freight costs.
+              </p>
+              <div class="inco-actions">
+                <a href="guides.html#incoterms" class="guide-ref-pill">Full Incoterms 2020 guide <span aria-hidden="true">&rarr;</span></a>
+                <a href="offices.html?service=freight#quote" class="btn btn-mint">Request freight quote <span class="arr" aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-statement">
+          <h2>Direct U.S. customs clearance from six regional offices.</h2>
+          <div class="footer-cta-row">
+            <a href="offices.html#quote" class="btn btn-mint">Request a quote <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a href="tel:3033651000" class="btn btn-outline-light">Call 303-365-1000</a>
+          </div>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <p class="footer-col-title">Services</p>
+            <ul class="footer-list">
+              <li><a href="customs-brokerage.html">Customs Brokerage</a></li>
+              <li><a href="freight-forwarding.html">Freight Forwarding</a></li>
+              <li><a href="cargo-insurance.html">Cargo Insurance</a></li>
+              <li><a href="offices.html#quote">Free Quote</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Trade Guides</p>
+            <ul class="footer-list">
+              <li><a href="guides.html">All Trade Guides</a></li>
+              <li><a href="guides.html#isf-10-2">ISF 10+2 Filing</a></li>
+              <li><a href="guides.html#customs-bonds">Customs Bonds</a></li>
+              <li><a href="guides.html#incoterms">Incoterms 2020</a></li>
+              <li><a href="guides.html#fda-pga">FDA &amp; PGA Clearances</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Company</p>
+            <ul class="footer-list">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="offices.html">Six U.S. Offices</a></li>
+              <li><a href="index.html#trade-map">U.S. Trade Map</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Direct Desks</p>
+            <ul class="footer-list">
+              <li><a href="tel:3033651000">Denver HQ · 303-365-1000</a></li>
+              <li><a href="tel:3103223228">Los Angeles · 310-322-3228</a></li>
+              <li><a href="tel:5032558101">Portland · 503-255-8101</a></li>
+              <li><a href="tel:2814459779">Houston · 281-445-9779</a></li>
+              <li><a href="mailto:info@gallaghertransport.com">info@gallaghertransport.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 1990–2026 Gallagher Transport International, Inc. Licensed U.S. Customs Broker &amp; Freight Forwarder.</span>
+        <span>Denver Home Office · 4700 Oakland Street, Suite 140, Denver, CO 80239</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site.js"></script>
+  <script>
+    (() => {
+      const MODES = {
+        ocean: {
+          code: 'OCEAN FREIGHT · FCL & LCL',
+          title: 'Ocean FCL / LCL Container Shipping',
+          summary: 'Full-container (20ft, 40ft, high-cube, reefer) and consolidated LCL ocean freight across global trade lanes, synced directly with mandatory ISF 10+2 and U.S. CBP entry filing.',
+          bestFor: 'Scheduled inventory replenishment, heavy industrial machinery, and cost-efficient global volume.',
+          customs: 'ISF 10+2 transmitted 24+ hours before foreign lading; CBP entry prepared before vessel arrival.',
+          handoff: 'Carrier arrival notice, customs release, and port drayage dispatch managed by one desk.',
+          guideHref: 'guides.html#isf-10-2',
+          guideLabel: 'ISF 10+2 guide',
+          items: [
+            '20ft, 40ft, high-cube, open-top, and temperature-controlled FCL bookings',
+            'Weekly consolidated LCL services for palletized and crated cargo',
+            'Origin export coordination and bill of lading verification',
+            'Port drayage scheduling to beat demurrage and detention clocks'
+          ]
+        },
+        air: {
+          code: 'AIR CARGO · PRIORITY & CONSOLIDATED',
+          title: 'Global Air Freight',
+          summary: 'Time-critical airport-to-airport and door-to-door air cargo routed through major U.S. air gateways including Denver (DEN), Los Angeles (LAX), San Francisco (SFO), Houston (IAH), and Seattle/Portland.',
+          bestFor: 'Urgent production parts, perishables, medical devices, and high-value seasonal merchandise.',
+          customs: 'Pre-arrival air manifest review and immediate CBP/PGA transmission so cargo releases shortly after touchdown.',
+          handoff: 'Airline warehouse transfer coordinated straight to dedicated recovery trucking.',
+          guideHref: 'guides.html#fda-pga',
+          guideLabel: 'FDA & PGA guide',
+          items: [
+            'Direct priority and consolidated air freight routings worldwide',
+            'Pre-arrival customs clearance while freight is still in transit',
+            'Cold-chain and perishable priority handling through gateway airports',
+            'Airport recovery and time-definite final mile delivery'
+          ]
+        },
+        ground: {
+          code: 'DOMESTIC TRUCKING · FTL, LTL & DRAYAGE',
+          title: 'Ground Trucking & Port Drayage',
+          summary: 'Container drayage out of U.S. ocean ports and rail ramps paired with full-truckload (FTL) and less-than-truckload (LTL) domestic distribution.',
+          bestFor: 'Moving cleared containers from coastal terminals and distributing palletized imports inland.',
+          customs: 'Delivery orders issued immediately upon CBP release and steamship line availability.',
+          handoff: 'Chassis availability, terminal appointments, and empty container return tracked end-to-end.',
+          guideHref: 'guides.html#incoterms',
+          guideLabel: 'Incoterms 2020 guide',
+          items: [
+            'Ocean terminal and rail ramp container drayage nationwide',
+            'FTL dry van, flatbed, and temperature-controlled linehaul',
+            'LTL palletized freight from deconsolidation warehouses',
+            'Appointment-based dock delivery with POD confirmation'
+          ]
+        },
+        rail: {
+          code: 'INLAND INTERMODAL · IPI & DOMESTIC RAIL',
+          title: 'Rail Intermodal',
+          summary: 'Cost-effective ocean-to-rail Inland Point Intermodal (IPI) and domestic intermodal container moves linking coastal ports to Denver, St. Louis, and Midwest hubs.',
+          bestFor: 'Inland importers moving full containers from West or Gulf Coast ports to Mountain and Midwest markets.',
+          customs: 'Clear cargo at first port of arrival or via in-bond IT movement to inland CBP ports.',
+          handoff: 'Seamless ramp arrival monitoring and local drayage from inland rail terminals.',
+          guideHref: 'guides.html#customs-bonds',
+          guideLabel: 'Customs bonds guide',
+          items: [
+            'Ocean IPI routing into Denver, St. Louis, Chicago, and Dallas ramps',
+            'In-bond (IT) customs coordination when clearing at inland ports',
+            '53ft domestic intermodal transload options from coastal ports',
+            'Ramp free-time monitoring and local drayage dispatch'
+          ]
+        },
+        warehousing: {
+          code: 'STORAGE & TRANSLOADING · PORT & INLAND',
+          title: 'Warehousing & Distribution',
+          summary: 'Container devanning, palletizing, short-term storage, and regional order distribution coordinated alongside your customs clearance schedule.',
+          bestFor: 'Importers breaking down ocean containers for multi-destination U.S. distribution or inspection staging.',
+          customs: 'Bonded and general order coordination plus CES exam support when CBP selects containers.',
+          handoff: 'Devanning reports, piece-count verification, and outbound LTL/FTL dispatch.',
+          guideHref: 'guides.html#duty-drawback',
+          guideLabel: 'Duty drawback guide',
+          items: [
+            'Container transloading from 40ft ocean boxes to 53ft domestic trailers',
+            'Palletizing, shrink-wrapping, labeling, and inventory tallying',
+            'Short-term staging near West Coast, Gulf, and Denver hubs',
+            'Coordinated outbound distribution to regional fulfillment centers'
+          ]
+        }
+      };
+
+      const modeBtns = Array.from(document.querySelectorAll('[data-mode]'));
+      const modeCode = document.getElementById('modeCode');
+      const modeTitle = document.getElementById('modeTitle');
+      const modeSummary = document.getElementById('modeSummary');
+      const modeBestFor = document.getElementById('modeBestFor');
+      const modeCustoms = document.getElementById('modeCustoms');
+      const modeHandoff = document.getElementById('modeHandoff');
+      const modeList = document.getElementById('modeList');
+      const modeGuideLink = document.getElementById('modeGuideLink');
+
+      function renderMode(key) {
+        const m = MODES[key];
+        modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === key)));
+        modeCode.textContent = m.code;
+        modeTitle.textContent = m.title;
+        modeSummary.textContent = m.summary;
+        modeBestFor.textContent = m.bestFor;
+        modeCustoms.textContent = m.customs;
+        modeHandoff.textContent = m.handoff;
+        modeGuideLink.setAttribute('href', m.guideHref);
+        modeGuideLink.textContent = m.guideLabel + ' \u2192';
+        modeList.textContent = '';
+        m.items.forEach((txt) => {
+          const li = document.createElement('li');
+          li.textContent = txt;
+          modeList.appendChild(li);
+        });
+      }
+      modeBtns.forEach((b) => b.addEventListener('click', () => renderMode(b.dataset.mode)));
+      renderMode('ocean');
+
+      // Incoterms 2020 Matrix
+      const STAGES = ['Origin & Export', 'Main Carriage', 'Cargo Insurance', 'Import Customs', 'Duties & Taxes', 'Final Delivery'];
+      const INCOTERMS = {
+        EXW: {
+          title: 'EXW — Ex Works (Named Place of Delivery)',
+          subtitle: 'Seller makes packaged goods available at their factory or warehouse. Buyer arranges export clearance, international freight, insurance, U.S. customs, and delivery.',
+          owners: ['buyer', 'buyer', 'buyer', 'buyer', 'buyer', 'buyer'],
+          note: 'EXW places maximum logistics and export-licensing responsibility on the U.S. buyer; confirm your supplier can legally clear export customs if needed.'
+        },
+        FOB: {
+          title: 'FOB — Free On Board (Named Port of Shipment)',
+          subtitle: 'Seller clears export customs and loads cargo onto the vessel at origin. Buyer controls ocean freight, cargo insurance, U.S. customs clearance, and final delivery.',
+          owners: ['seller', 'buyer', 'buyer', 'buyer', 'buyer', 'buyer'],
+          note: 'FOB gives U.S. importers control over ocean routing, carrier selection, and transparent origin-to-door freight costs.'
+        },
+        CFR: {
+          title: 'CFR — Cost and Freight (Named Port of Destination)',
+          subtitle: 'Seller pays main ocean freight to the named U.S. port, but transit risk shifts to the Buyer once cargo is loaded at origin. Buyer handles insurance and U.S. customs.',
+          owners: ['seller', 'seller', 'buyer', 'buyer', 'buyer', 'buyer'],
+          note: 'Even though Seller pays ocean freight under CFR, risk passes at the foreign loading port—arrange All-Risk cargo insurance before sailing.'
+        },
+        CIF: {
+          title: 'CIF — Cost, Insurance and Freight (Named Port of Destination)',
+          subtitle: 'Seller pays ocean freight and minimum marine insurance to the U.S. port. Buyer handles U.S. customs clearance, destination terminal fees, duties, and inland delivery.',
+          owners: ['seller', 'seller', 'seller', 'buyer', 'buyer', 'buyer'],
+          note: 'Seller-provided CIF policies often carry minimum Institute Cargo Clauses (C) coverage; verify whether All-Risk protection is needed.'
+        },
+        DAP: {
+          title: 'DAP — Delivered at Place (Named Destination)',
+          subtitle: 'Seller bears freight cost and transit risk all the way to the named U.S. destination, while Buyer remains responsible for U.S. customs entry, duties, and unloading.',
+          owners: ['seller', 'seller', 'seller', 'buyer', 'buyer', 'seller'],
+          note: 'Because Buyer still clears U.S. customs under DAP, coordinate early with Gallagher Transport so Seller’s trucker is not delayed at the port.'
+        },
+        DDP: {
+          title: 'DDP — Delivered Duty Paid (Named Destination)',
+          subtitle: 'Seller assumes full responsibility for international freight, U.S. import customs clearance, duties, taxes, and delivery to the buyer’s door.',
+          owners: ['seller', 'seller', 'seller', 'seller', 'seller', 'seller'],
+          note: 'Under DDP, foreign sellers must hold a U.S. customs bond and importer registration (Foreign Importer of Record) to file CBP entries legally.'
+        }
+      };
+
+      const incoBtns = Array.from(document.querySelectorAll('[data-inco]'));
+      const incoCode = document.getElementById('incoCode');
+      const incoTitle = document.getElementById('incoTitle');
+      const incoSubtitle = document.getElementById('incoSubtitle');
+      const incoStages = document.getElementById('incoStages');
+      const incoSellerBar = document.getElementById('incoSellerBar');
+      const incoBuyerBar = document.getElementById('incoBuyerBar');
+      const incoHandoff = document.getElementById('incoHandoff');
+
+      function renderInco(code) {
+        const d = INCOTERMS[code];
+        incoBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.inco === code)));
+        incoCode.textContent = 'INCOTERMS 2020 \u00B7 ' + code;
+        incoTitle.textContent = d.title;
+        incoSubtitle.textContent = d.subtitle;
+
+        const sellerCount = d.owners.filter((o) => o === 'seller').length;
+        const sellerPct = Math.round((sellerCount / STAGES.length) * 100);
+        incoSellerBar.style.width = sellerPct + '%';
+        incoBuyerBar.style.width = (100 - sellerPct) + '%';
+
+        incoStages.textContent = '';
+        STAGES.forEach((label, idx) => {
+          const isBuyer = d.owners[idx] === 'buyer';
+          const box = document.createElement('div');
+          box.className = 'inco-stage' + (isBuyer ? ' is-buyer' : '');
+          const name = document.createElement('span');
+          name.className = 'inco-stage-name';
+          name.textContent = label;
+          const owner = document.createElement('span');
+          owner.className = 'inco-stage-owner';
+          owner.textContent = isBuyer ? 'Buyer' : 'Seller';
+          box.appendChild(name);
+          box.appendChild(owner);
+          incoStages.appendChild(box);
+        });
+
+        incoHandoff.textContent = '';
+        const strong = document.createElement('strong');
+        strong.textContent = 'Brokerage note: ';
+        incoHandoff.appendChild(strong);
+        incoHandoff.appendChild(document.createTextNode(d.note));
+      }
+
+      incoBtns.forEach((b) => b.addEventListener('click', () => renderInco(b.dataset.inco)));
+      renderInco('FOB');
+    })();
+  </script>
+</body>
+</html>

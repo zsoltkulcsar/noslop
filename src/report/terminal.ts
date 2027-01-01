@@ -24,7 +24,7 @@ export function formatAuditTerminal(result: AuditResult, reportDir?: string): st
     : `${ANSI.red}${ANSI.bold}BLOCKED (${result.gate1.hardErrorCount} hard error(s))${ANSI.reset}`;
 
   lines.push("");
-  lines.push(`${ANSI.bold}noslop v4.0 — Hygiene Floor, Contract, Feel & Taste Audit${ANSI.reset}`);
+  lines.push(`${ANSI.bold}noslop v6.0 — Context-Adaptive Design Director Audit${ANSI.reset}`);
   lines.push(`${ANSI.dim}Target:${ANSI.reset}        ${result.target}`);
   lines.push(`${ANSI.dim}Surface Mode:${ANSI.reset}  ${result.mode} · Proof Class: ${result.proofClass ?? "auto"}`);
   lines.push(`${ANSI.dim}Gate 1 (A11y):${ANSI.reset} ${gateStatus} · ${result.gate1.warningCount} warning(s) · ${result.gate1.axeViolations.length} axe rule(s)`);

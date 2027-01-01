@@ -33,7 +33,7 @@ export function evaluateFullAudit(
   const gate1 = evaluateGate1(snapshot, mode, proofClass);
   const slopCop = evaluateSlopCop(snapshot.slopCopRaw);
   const slopDistance = computeSlopDistance(snapshot.fingerprint, ledgerPath);
-  const advisories = analyzeAdvisories(snapshot, brief, mode);
+  const advisories = analyzeAdvisories(snapshot, brief, mode, proofClass);
   const contractCheck = contract
     ? verifyContractAgainstSnapshot(contract.content, snapshot, contract.path)
     : undefined;
@@ -55,7 +55,7 @@ export function evaluateFullAudit(
       : 0;
 
   return {
-    version: "4.0.0",
+    version: "6.0.0",
     target: snapshot.url,
     mode,
     proofClass,

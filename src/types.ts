@@ -1,6 +1,15 @@
 export type SurfaceMode = "persuade" | "operate" | "read" | "experience";
-export type ProofClass = "auto" | "photo-led" | "artifact-led" | "editorial-led";
+export type ProofClass = "auto" | "photo-led" | "artifact-led" | "data-viz-led" | "editorial-led";
+export type ArchetypeId = "story-brand" | "local-commerce" | "product-saas" | "workspace-dashboard";
+export type MotionIntensity = "minimal" | "subtle" | "choreographed" | "kinetic";
 export type MotionGrammar = "calm-organic" | "tactile-physical" | "kinetic-precision";
+export type ShapeLanguage = "organic-soft" | "architectural-crisp" | "editorial-framed";
+export type ScrollChoreography =
+  | "image-expand-scroll"
+  | "sticky-overlap-reveal"
+  | "hover-wave-gallery"
+  | "horizontal-showcase-band"
+  | "interactive-domain-widget";
 export type ChromeSilhouette =
   | "transparent-overlay-nav"
   | "editorial-masthead"
@@ -98,7 +107,11 @@ export interface AdvisoryFinding {
     | "nested-box-soup"
     | "cramped-section-padding"
     | "static-lifeless-page"
-    | "photo-quality-mismatch";
+    | "photo-quality-mismatch"
+    | "hairline-text-monotony"
+    | "duplicate-photo-reuse"
+    | "italic-heading-spam"
+    | "dashboard-viz-missing";
   title: string;
   detail: string;
   fix: string;
@@ -189,6 +202,20 @@ export interface PerceptualMetrics {
   cssKeyframeCount?: number;
   /** Concrete image craft defects (upscaling, aspect squashing, low-res hero < 1000px). */
   photoQualityIssues?: string[];
+  /** Longest consecutive streak of main sections collapsing into flat hairline text lists with zero tonal shift or visual/icon contrast. */
+  hairlineOnlySectionStreak?: number;
+  /** Distinct surface background lightness bands across main > section elements. */
+  tonalSurfaceVarietyCount?: number;
+  /** Number of visible content photos whose exact src is repeated across >= 2 cards/slots. */
+  duplicatePhotoSrcCount?: number;
+  /** Sample filenames of duplicated visible content photos. */
+  duplicatePhotoSamples?: string[];
+  /** Count of visible h1/h2 headings using colored/italic display emphasis spans (catches Wave-3 italic spam when >= 4). */
+  italicHeadingCount?: number;
+  /** Count of real rendered data-visualization plots (non-empty <canvas> or multi-primitive <svg> charts). */
+  dataVizElementCount?: number;
+  /** Whether tabular-nums is applied on numeric tables, KPIs, or dashboard cells. */
+  tabularNumsApplied?: boolean;
 }
 
 export interface ContractDriftItem {
@@ -242,6 +269,7 @@ export interface DesignGenome {
   repeatedSectionGridStreak?: number;
   macrostructure: string;
   polarity:
+    | "human-care"
     | "warm-craft"
     | "sunlit-editorial"
     | "crisp-enterprise"
@@ -251,6 +279,13 @@ export interface DesignGenome {
     | "dark-material"
     | "bold-zine";
   styleId?: string;
+  archetype?: ArchetypeId;
+  motionIntensity?: MotionIntensity;
+  shapeLanguage?: ShapeLanguage;
+  scrollChoreography?: ScrollChoreography;
+  favoriteFrameRule?: string;
+  vizStrategy?: string;
+  businessScaffolds?: string[];
   typographySystem: {
     family: string;
     display: string;
@@ -328,7 +363,7 @@ export interface PageSnapshot {
 }
 
 export interface AuditResult {
-  version: "4.0.0";
+  version: "6.0.0";
   target: string;
   mode: SurfaceMode;
   proofClass: ProofClass;
@@ -365,7 +400,7 @@ export interface AuditResult {
 }
 
 export interface CompareResult {
-  version: "4.0.0";
+  version: "6.0.0";
   mode: SurfaceMode;
   timestamp: string;
   before: AuditResult;

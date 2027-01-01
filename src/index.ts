@@ -11,6 +11,7 @@ export * from "./analyzers/compare.js";
 export * from "./browser/inspect.js";
 export * from "./commands/init.js";
 export * from "./commands/genome.js";
+export * from "./commands/inspire.js";
 export * from "./commands/lint.js";
 export * from "./commands/media.js";
 export * from "./commands/audit.js";

@@ -13,11 +13,20 @@ showcases/businesses/
 showcases/kova-lighting/
 showcases/portfolio/
 
-# Redundant intermediate audit reports & duplicated blind-judge image pools
+# Redundant intermediate audit reports, zips & duplicated blind-judge pools
+*.zip
+**/report*/
 showcases/gallagher-transport/compare-report/
 showcases/gallagher-transport/report-a/
 showcases/gallagher-transport/report-b/
 showcases/gallagher-transport/report-c/
+showcases/gallagher-transport-angellist/guides-concepts.html
+showcases/gallagher-transport-v6/
+showcases/gallagher-transport-modern/
+showcases/boutique-hotel/
+showcases/nordfreight-dispatch/
+showcases/physio-clinic/
+showcases/velo-and-grain/
 showcases/bench/blind/
 showcases/bench/runs/*
 !showcases/bench/runs/yasf-dashboard__noslop-v3-verified/

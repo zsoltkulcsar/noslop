@@ -1,0 +1,2317 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallagher Transport International — U.S. Customs Brokerage &amp; Global Freight</title>
+  <meta name="description" content="Licensed U.S. customs brokerage, global freight forwarding, and cargo insurance across all U.S. ports of entry. Founded 1990 with six regional offices.">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,600,700&amp;f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="preload" as="image" type="image/webp" href="./assets/hero-port.webp" fetchpriority="high">
+  <link rel="stylesheet" href="./site.css">
+  <style>
+    /* Homepage: Full-bleed photographic hero + sticky curtain scroll choreography */
+    body.home-cinematic .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: transparent;
+      border-bottom-color: transparent;
+      transition: background-color 260ms var(--ease), border-color 260ms var(--ease);
+    }
+    body.home-cinematic .site-header.is-solid {
+      background: var(--teal-deep);
+      border-bottom-color: var(--teal-border);
+    }
+    body.home-cinematic .nav-pill-shell {
+      background: rgba(7, 26, 31, 0.72);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .hero-cinematic {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      background: var(--teal-deep);
+      color: var(--ink-on-dark);
+      isolation: isolate;
+    }
+    .hero-bg-media {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+    .hero-bg-media picture,
+    .hero-bg-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      transform: scale(1.04);
+      animation: heroKenBurns 22s ease-in-out infinite alternate;
+    }
+    @keyframes heroKenBurns {
+      0% { transform: scale(1.02) translate3d(0, 0, 0); }
+      100% { transform: scale(1.09) translate3d(-1.2%, -0.8%, 0); }
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(7, 26, 31, 0.68) 0%, rgba(7, 26, 31, 0.26) 36%, rgba(7, 26, 31, 0.62) 72%, rgba(7, 26, 31, 0.9) 100%),
+        linear-gradient(90deg, rgba(7, 26, 31, 0.72) 0%, rgba(7, 26, 31, 0.22) 58%, rgba(7, 26, 31, 0.08) 100%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding-top: 120px;
+      padding-bottom: 36px;
+      will-change: transform, opacity;
+    }
+    .hero-header {
+      max-width: 760px;
+      margin: 0;
+      text-align: left;
+    }
+    .hero-header .kicker {
+      justify-content: flex-start;
+      margin-bottom: 14px;
+    }
+    .hero-header h1 {
+      color: #FFFFFF;
+      font-size: clamp(2.65rem, 5.2vw, 4.55rem);
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+    .hero-lead {
+      margin: 18px 0 0;
+      max-width: 58ch;
+      font-size: 1.08rem;
+      line-height: 1.55;
+      color: #E7F1F3;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    /* Bottom hero credential strip + gentle scroll cue */
+    .hero-bottom-bar {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .fact-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, auto));
+      gap: 28px;
+    }
+    .fact-cell {
+      padding: 0;
+      text-align: left;
+    }
+    .fact-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+    .fact-sub {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #E8F3F5;
+      letter-spacing: 0.02em;
+    }
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 4px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #E9F7F1;
+      transition: color 160ms var(--ease);
+    }
+    .scroll-cue:hover { color: #FFFFFF; }
+    .scroll-cue-arrow {
+      display: inline-block;
+      animation: scrollCueBob 2s var(--ease) infinite;
+    }
+    @keyframes scrollCueBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* Warm Stone Sheet glides UP over the sticky full-bleed hero */
+    body.home-cinematic .stone-sheet {
+      position: relative;
+      z-index: 5;
+      box-shadow: 0 -24px 64px rgba(7, 26, 31, 0.42);
+    }
+    body.home-cinematic .site-footer {
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Silky GPU scroll-down choreography (keeps text at full contrast opacity: 1 for WCAG AA/AAA) */
+    .js-scroll-motion [data-anim="rise"] {
+      transform: translate3d(0, 42px, 0);
+      transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .js-scroll-motion [data-anim="rise"].is-in-view {
+      transform: translate3d(0, 0, 0);
+    }
+    .js-scroll-motion [data-anim="photo"] {
+      clip-path: inset(8% 0 0 0 round 20px);
+      transition: clip-path 860ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: clip-path;
+    }
+    .js-scroll-motion [data-anim="photo"].is-in-view {
+      clip-path: inset(0 0 0 0 round 20px);
+    }
+    .js-scroll-motion [data-anim="photo"] img {
+      transform: scale(1.1);
+      transition: transform 960ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .js-scroll-motion [data-anim="photo"].is-in-view img {
+      transform: scale(1);
+    }
+
+    @media (max-width: 960px) {
+      .fact-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 20px;
+        width: 100%;
+      }
+      .hero-inner {
+        padding-top: 104px;
+        padding-bottom: 28px;
+      }
+      .hero-bottom-bar { margin-top: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg-media img, .scroll-cue-arrow { animation: none !important; transform: none !important; }
+      .js-scroll-motion [data-anim="rise"],
+      .js-scroll-motion [data-anim="photo"],
+      .js-scroll-motion [data-anim="photo"] img {
+        transform: none !important;
+        clip-path: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+      }
+    }
+
+    /* Chapter headers */
+    .chapter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .chapter-head-copy { max-width: 680px; }
+    .chapter-head-copy p.lead {
+      margin: 12px 0 0;
+      color: var(--ink-muted);
+      font-size: 1.03125rem;
+    }
+    .dark-surface .chapter-head-copy p.lead { color: var(--ink-on-dark-muted); }
+
+    /* Chapter 1: Interactive Expanding Photo Blades (3 Core Services) */
+    .service-blades {
+      display: flex;
+      gap: 14px;
+      height: 580px;
+      align-items: stretch;
+    }
+    .service-blade {
+      position: relative;
+      flex: 1 1 0%;
+      min-width: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--teal-deep);
+      color: #FFFFFF;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: flex-grow 540ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms var(--ease);
+      border: 1px solid rgba(11, 31, 36, 0.14);
+    }
+    .service-blade.is-active {
+      flex-grow: 2.45;
+      cursor: default;
+      border-color: rgba(11, 31, 36, 0.28);
+    }
+    .blade-media {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      margin: 0;
+      overflow: hidden;
+    }
+    .blade-media picture,
+    .blade-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.07);
+      transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .service-blade.is-active .blade-media img {
+      transform: scale(1);
+    }
+    .service-blade:not(.is-active):hover .blade-media img {
+      transform: scale(1.03);
+    }
+    .blade-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(7, 26, 31, 0.38) 0%, rgba(7, 26, 31, 0.56) 46%, rgba(7, 26, 31, 0.94) 100%);
+      transition: opacity 320ms var(--ease);
+      pointer-events: none;
+    }
+    .service-blade.is-active .blade-scrim {
+      background:
+        linear-gradient(180deg, rgba(7, 26, 31, 0.22) 0%, rgba(7, 26, 31, 0.45) 42%, rgba(7, 26, 31, 0.93) 100%),
+        linear-gradient(90deg, rgba(7, 26, 31, 0.68) 0%, rgba(7, 26, 31, 0.14) 70%);
+    }
+
+    .blade-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 22px 24px 0;
+    }
+    .blade-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #A6F2D4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .blade-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(7, 26, 31, 0.62);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform 300ms var(--ease);
+    }
+    .blade-toggle:hover {
+      background: rgba(15, 58, 68, 0.9);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+    .blade-toggle svg {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .service-blade.is-active .blade-toggle {
+      background: #E9F7F1;
+      border-color: #E9F7F1;
+      color: var(--teal-deep);
+      pointer-events: none;
+    }
+    .service-blade.is-active .blade-toggle svg {
+      transform: none;
+    }
+    .blade-toggle-check { display: none; }
+    .service-blade.is-active .blade-toggle-plus { display: none; }
+    .service-blade.is-active .blade-toggle-check { display: block; }
+
+    .blade-bottom {
+      position: relative;
+      z-index: 2;
+      padding: 24px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .blade-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.32rem, 1.9vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.14;
+      color: #FFFFFF;
+      transition: font-size 320ms var(--ease);
+    }
+    .service-blade.is-active .blade-title {
+      font-size: clamp(1.75rem, 2.5vw, 2.2rem);
+    }
+    .blade-preview-sub {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #E4EFF2;
+    }
+    .service-blade.is-active .blade-preview-sub {
+      display: none;
+    }
+
+    .blade-details {
+      display: none;
+      max-width: 560px;
+    }
+    .service-blade.is-active .blade-details {
+      display: block;
+      animation: bladeContentIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes bladeContentIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    .blade-summary {
+      margin: 4px 0 16px;
+      font-size: 0.98rem;
+      line-height: 1.52;
+      color: #ECF4F6;
+      max-width: 52ch;
+    }
+    .blade-scope {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .blade-scope li {
+      position: relative;
+      padding: 9px 0 9px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.9rem;
+      color: #FFFFFF;
+      line-height: 1.42;
+    }
+    .blade-scope li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+    }
+    .blade-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .blade-guide-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(7, 26, 31, 0.56);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: #FFFFFF;
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .blade-guide-link:hover {
+      background: rgba(18, 56, 66, 0.92);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+    .blades-hint {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* Chapter 2: Interactive Animated U.S. Trade-Corridor Map */
+    .map-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 36px;
+      align-items: start;
+    }
+    .map-stage {
+      border: 1px solid var(--teal-border);
+      border-radius: 18px;
+      background: #0A2229;
+      padding: 16px;
+      overflow: hidden;
+    }
+    .map-canvas {
+      position: relative;
+      width: 100%;
+    }
+    .corridor-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .route-ocean {
+      fill: none;
+      stroke: var(--accent-cyan);
+      stroke-width: 1.7;
+      stroke-dasharray: 5 7;
+      stroke-linecap: round;
+      opacity: 0.72;
+      animation: routeFlow 18s linear infinite;
+    }
+    .route-rail {
+      fill: none;
+      stroke: var(--accent-mint);
+      stroke-width: 1.7;
+      stroke-dasharray: 4 7;
+      stroke-linecap: round;
+      opacity: 0.68;
+      animation: routeFlow 22s linear infinite;
+    }
+    .cargo-pulse {
+      filter: drop-shadow(0 0 3px rgba(91, 227, 176, 0.75));
+    }
+    .cargo-pulse-ocean {
+      filter: drop-shadow(0 0 3px rgba(92, 214, 232, 0.8));
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cargo-pulse, .cargo-pulse-ocean { display: none; }
+    }
+    @keyframes routeFlow {
+      from { stroke-dashoffset: 160; }
+      to { stroke-dashoffset: 0; }
+    }
+    .beacon-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: beaconRing 2.6s var(--ease) infinite;
+    }
+    @keyframes beaconRing {
+      0% { transform: scale(1); opacity: 0.85; }
+      100% { transform: scale(2.8); opacity: 0; }
+    }
+
+    /* Accessible >=44px overlay map pins aligned exactly to SVG viewBox */
+    .map-pins-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .map-pin-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+    .map-pin-btn:hover {
+      border-color: rgba(91, 227, 176, 0.55);
+      background: rgba(91, 227, 176, 0.08);
+    }
+    .map-pin-btn[aria-pressed="true"] {
+      border-color: rgba(91, 227, 176, 0.7);
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--teal-border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-on-dark-muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 8px; }
+    .legend-swatch { width: 18px; height: 2px; border-radius: 2px; }
+    .legend-ocean { background: var(--accent-cyan); }
+    .legend-rail { background: var(--accent-mint); }
+
+    .hub-selector-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .hub-chip {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--teal-border);
+      background: var(--teal-mid);
+      color: var(--ink-on-dark-muted);
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .hub-chip:hover { border-color: #FFFFFF; color: #FFFFFF; }
+    .hub-chip[aria-pressed="true"] {
+      background: #E9F7F1;
+      color: var(--teal-deep);
+      border-color: #E9F7F1;
+    }
+
+    /* Hub Intelligence Panel (hairline, zero nested card) */
+    .hub-intel {
+      border-top: 1px solid var(--teal-border);
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: opacity 180ms var(--ease);
+    }
+    .hub-intel.is-fading { opacity: 0.35; }
+    .hub-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-mint);
+      margin: 0;
+    }
+    .hub-intel h3 {
+      font-size: 1.625rem;
+      color: #FFFFFF;
+      margin-top: -10px;
+    }
+    .hub-meta-list {
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--teal-border);
+    }
+    .hub-meta-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--teal-border);
+    }
+    .hub-meta-row dt {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #DCEAE8;
+      margin-bottom: 3px;
+    }
+    .hub-meta-row dd {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-on-dark);
+    }
+    .hub-phone-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hub-phone-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--accent-mint);
+    }
+    .hub-phone-link:hover { text-decoration: underline; }
+
+    /* Chapter 3: 1-Tap Visual Shipment Readiness Timeline (zero dropdowns, zero nested cards) */
+    .readiness-board {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .readiness-controls {
+      padding: 36px;
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .readiness-controls h3 { font-size: 1.35rem; }
+    .readiness-controls .sub {
+      margin: -14px 0 0;
+      font-size: 0.9125rem;
+      color: var(--ink-muted);
+    }
+    .field-group { display: flex; flex-direction: column; gap: 10px; }
+    .field-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .mode-tile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mode-tile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 54px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+    }
+    .mode-tile:hover {
+      border-color: var(--teal-deep);
+      background: var(--stone-canvas);
+    }
+    .mode-tile[aria-pressed="true"] {
+      background: var(--teal-deep);
+      border-color: var(--teal-deep);
+      color: #FFFFFF;
+    }
+    .mode-tile-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--stone-tint);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .mode-tile[aria-pressed="true"] .mode-tile-icon {
+      background: rgba(91, 227, 176, 0.18);
+      color: var(--accent-mint);
+    }
+    .mode-tile-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .mode-tile-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .mode-tile-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+    .mode-tile[aria-pressed="true"] .mode-tile-sub {
+      color: #CFE6E2;
+    }
+
+    .tap-chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tap-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .tap-chip:hover {
+      border-color: var(--teal-deep);
+      background: var(--stone-canvas);
+    }
+    .tap-chip[aria-pressed="true"] {
+      background: var(--teal-deep);
+      border-color: var(--teal-deep);
+      color: #FFFFFF;
+    }
+
+    /* Visual 3-Stage Clearance Timeline inside Readiness Output */
+    .timeline-stages {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 16px 0 18px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .timeline-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .timeline-stage-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .timeline-stage-name {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .filing-list.is-updating li {
+      animation: timelineRowIn 260ms var(--ease) both;
+    }
+    @keyframes timelineRowIn {
+      from { opacity: 0; transform: translate3d(0, 6px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .field-select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 38px 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--stone-canvas);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230A1D22' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      appearance: none;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .field-select:hover { border-color: var(--ink); }
+    .field-select:focus-visible { border-color: var(--accent); background-color: #FFFFFF; }
+
+    .readiness-output {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .output-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 500;
+      margin: 0 0 6px;
+    }
+    .output-title {
+      font-size: 1.375rem;
+      margin-bottom: 14px;
+    }
+    .filing-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border-light);
+    }
+    .filing-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.9375rem;
+    }
+    .filing-name { font-weight: 600; color: var(--ink); }
+    .filing-timing {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .readiness-note {
+      margin: 14px 0 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+    .desk-match-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+    }
+    .desk-match-meta { display: flex; flex-direction: column; gap: 2px; }
+    .desk-match-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+    }
+    .desk-match-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+    .desk-match-phone {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    .desk-match-phone:hover { text-decoration: underline; }
+
+    /* Chapter 4: Direct Broker Accountability & Trade Guides */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .split-media {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      background: var(--stone-tint);
+      margin: 0;
+    }
+    .split-media img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .split-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .story-copy p {
+      margin: 14px 0 0;
+      color: var(--ink-muted);
+      font-size: 1rem;
+      max-width: 54ch;
+    }
+    .story-copy p strong { color: var(--ink); font-weight: 600; }
+
+    /* Featured Trade Guides — Editorial Photo Blog Preview matching guides.html (zero duplicate photos) */
+    .guides-preview-wrap {
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border-light);
+    }
+    .home-guides-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+    }
+    .home-guide-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .home-guide-thumb {
+      margin: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--border-light);
+      background: var(--stone-tint);
+    }
+    .home-guide-thumb picture,
+    .home-guide-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 420ms var(--ease);
+    }
+    .home-guide-card:hover .home-guide-thumb img {
+      transform: scale(1.04);
+    }
+    .home-guide-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .home-guide-tag {
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .home-guide-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1 1 auto;
+    }
+    .home-guide-body h3 {
+      font-size: 1.15rem;
+      line-height: 1.26;
+      color: var(--ink);
+      margin: 0;
+    }
+    .home-guide-body p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.52;
+      color: var(--ink-muted);
+    }
+    .guide-editorial-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      margin-top: auto;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .guide-editorial-link:hover { text-decoration: underline; }
+    @media (max-width: 1080px) {
+      .home-guides-grid { grid-template-columns: 1fr; }
+    }
+
+    .footer-list-desks a {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1080px) {
+      .readiness-board,
+      .map-grid,
+      .split-editorial { grid-template-columns: 1fr; }
+      .service-blades {
+        flex-direction: column;
+        height: auto;
+        gap: 12px;
+      }
+      .service-blade {
+        flex: none;
+        min-height: 138px;
+      }
+      .service-blade.is-active {
+        min-height: 440px;
+      }
+      .blade-bottom {
+        padding: 20px 22px 24px;
+      }
+      .readiness-controls {
+        border-right: 0;
+        border-bottom: 1px solid var(--border-light);
+      }
+    }
+    @media (max-width: 760px) {
+      .hero-header h1 { font-size: clamp(2.15rem, 8.8vw, 2.8rem); }
+      .hero-lead { font-size: 0.98rem; }
+      .readiness-controls,
+      .readiness-output { padding: 24px 20px; }
+      .mode-tile-grid { grid-template-columns: 1fr; }
+      .timeline-stages { grid-template-columns: 1fr; gap: 10px; }
+      .map-pins-layer { display: none; }
+      .hub-selector-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-editorial { gap: 28px; }
+    }
+  </style>
+</head>
+<body class="home-cinematic">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand" href="index.html" aria-label="Gallagher Transport International — Home">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#12333B" stroke="rgba(255,255,255,0.22)"/>
+          <path d="M9 12.5H27M9 18H23.5M9 23.5H19" stroke="#5BE3B0" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="25.5" cy="23.5" r="2.75" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Gallagher Transport</span>
+          <span class="brand-sub">Est. 1990</span>
+        </span>
+      </a>
+
+      <nav class="nav-pill-shell" aria-label="Primary">
+        <button type="button" class="pill-trigger" data-mega="services" aria-expanded="false" aria-controls="mega-services">
+          Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button type="button" class="pill-trigger" data-mega="guides" aria-expanded="false" aria-controls="mega-guides">
+          Trade Guides
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a class="pill-link" href="about.html">About</a>
+        <a class="pill-link" href="offices.html">Offices</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="tel:3033651000" class="header-tel">303-365-1000</a>
+        <a href="offices.html#quote" class="btn btn-nav-cta">Request a quote</a>
+      </div>
+
+      <div class="mobile-controls">
+        <a href="tel:3033651000" class="mobile-call-btn">Call</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
+    </div>
+
+    <!-- Expandable Mega-Menu Host (Zero <img> tags — crisp geometric SVG emblems only) -->
+    <div class="mega-host">
+      <!-- Mega-Menu 1: 3 Core Services + Slim Utility Bar -->
+      <div class="mega-panel" id="mega-services" data-mega-panel="services" hidden aria-hidden="true">
+        <div class="mega-services-grid">
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>U.S. Customs Brokerage</h3>
+              <p class="mega-service-desc">Licensed CBP clearance across every U.S. ocean, air, and land port via Remote Location Filing.</p>
+              <ul class="mega-service-bullets">
+                <li>ISF 10+2 &amp; Continuous Bonds</li>
+                <li>FDA, EPA, USDA &amp; DOT Releases</li>
+                <li>Duty Drawback &amp; HTS Audits</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="customs-brokerage.html">Explore Customs Brokerage <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7-5H9L2 8z"/><path d="M12 3v19"/><path d="M2 12h20"/></svg>
+              </div>
+              <h3>Global Freight &amp; Logistics</h3>
+              <p class="mega-service-desc">Door-to-door ocean, air, and inland transport tied directly to your customs release file.</p>
+              <ul class="mega-service-bullets">
+                <li>Ocean FCL &amp; Consolidated LCL</li>
+                <li>Priority Global Air Cargo</li>
+                <li>Port Drayage, Rail &amp; Warehousing</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="freight-forwarding.html">Explore Freight &amp; Logistics <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10"/><path d="M7 13h6"/><circle cx="16.5" cy="14.5" r="2"/></svg>
+              </div>
+              <h3>All-Risk Cargo Insurance</h3>
+              <p class="mega-service-desc">Warehouse-to-warehouse marine, air, and ground transit protection beyond carrier weight caps.</p>
+              <ul class="mega-service-bullets">
+                <li>CIF + 10% Full Landed Value</li>
+                <li>General Average Protection</li>
+                <li>Direct Broker Claims Support</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="cargo-insurance.html">Explore Cargo Insurance <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+
+        <div class="mega-utility-bar">
+          <span class="mega-utility-label">Interactive Trade Tools</span>
+          <div class="mega-utility-links">
+            <a class="mega-utility-link" href="index.html#trade-map">U.S. Port Map <span aria-hidden="true">&rarr;</span></a>
+            <a class="mega-utility-link" href="index.html#readiness">10-Second Shipment Readiness Check <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mega-Menu 2: All 6 Long-Form Trade Guides + Right Summary Panel -->
+      <div class="mega-panel" id="mega-guides" data-mega-panel="guides" hidden aria-hidden="true">
+        <div class="mega-guides-layout">
+          <div class="mega-col">
+            <p class="mega-col-title">Customs &amp; Compliance</p>
+            <a class="mega-item" href="guides.html#isf-10-2">
+              <strong>ISF 10+2 Filing Rules</strong>
+              <span>24-hour ocean pre-lading elements &amp; penalties</span>
+            </a>
+            <a class="mega-item" href="guides.html#customs-bonds">
+              <strong>Customs Bonds Explained</strong>
+              <span>Continuous annual vs. single-entry breakeven</span>
+            </a>
+            <a class="mega-item" href="guides.html#fda-pga">
+              <strong>FDA, EPA &amp; DOT Holds</strong>
+              <span>Prior Notice and Partner Agency release steps</span>
+            </a>
+          </div>
+
+          <div class="mega-col">
+            <p class="mega-col-title">Trade &amp; Operations</p>
+            <a class="mega-item" href="guides.html#duty-drawback">
+              <strong>Duty Drawback Claims</strong>
+              <span>Reclaim up to 99% of duties on exported goods</span>
+            </a>
+            <a class="mega-item" href="guides.html#incoterms">
+              <strong>Incoterms 2020 Guide</strong>
+              <span>EXW, FOB, CIF, and DDP cost &amp; risk boundaries</span>
+            </a>
+            <a class="mega-item" href="guides.html#marine-vessels">
+              <strong>Marine &amp; Fishing Vessels</strong>
+              <span>Yacht imports, vessel bonds &amp; PNW port rules</span>
+            </a>
+          </div>
+
+          <div class="mega-guides-summary">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </div>
+              <h3>Broker-Written Trade Library</h3>
+              <p>Six practical U.S. import playbooks maintained by our licensed compliance desks since 1990.</p>
+            </div>
+            <div class="mega-summary-actions">
+              <a class="mega-summary-btn mega-summary-btn-primary" href="guides.html">Browse all 6 trade guides <span aria-hidden="true">&rarr;</span></a>
+              <a class="mega-summary-btn mega-summary-btn-secondary" href="offices.html#quote">Ask a licensed broker <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <div class="mobile-drawer-body">
+          <div>
+            <p class="mob-group-title">Services</p>
+            <div class="mob-links">
+              <a href="customs-brokerage.html">U.S. Customs Brokerage</a>
+              <a href="freight-forwarding.html">Global Freight &amp; Logistics</a>
+              <a href="cargo-insurance.html">All-Risk Cargo Insurance</a>
+              <a href="index.html#trade-map">U.S. Port Map</a>
+              <a href="index.html#readiness">10-Second Shipment Readiness Check</a>
+            </div>
+          </div>
+          <div>
+            <p class="mob-group-title">Trade Guides</p>
+            <div class="mob-links">
+              <a href="guides.html">Browse All 6 Trade Guides</a>
+              <a href="guides.html#isf-10-2">ISF 10+2 Filing Rules</a>
+              <a href="guides.html#customs-bonds">Customs Bonds Explained</a>
+              <a href="guides.html#fda-pga">FDA, EPA &amp; DOT Holds</a>
+              <a href="guides.html#duty-drawback">Duty Drawback Claims</a>
+              <a href="guides.html#incoterms">Incoterms 2020 Guide</a>
+              <a href="guides.html#marine-vessels">Marine &amp; Fishing Vessels</a>
+            </div>
+          </div>
+          <div>
+            <p class="mob-group-title">Company</p>
+            <div class="mob-links">
+              <a href="about.html">About Gallagher (Est. 1990)</a>
+              <a href="offices.html">Six U.S. Offices</a>
+              <a href="offices.html#quote">Request a Quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="mega-backdrop" id="megaBackdrop" aria-hidden="true"></div>
+
+  <main id="main">
+    <!-- Full-Bleed Sticky Photographic Hero (100svh) -->
+    <section class="hero-cinematic dark-surface" id="heroCinematic" aria-labelledby="hero-heading">
+      <div class="hero-bg-media" id="heroBgMedia">
+        <picture>
+          <source srcset="./assets/hero-port.webp" type="image/webp">
+          <img src="./assets/hero-port.jpg" alt="Container ship berthed beneath blue gantry cranes at a U.S. deepwater port terminal at dawn" width="1280" height="720" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="hero-scrim" data-scrim="true" aria-hidden="true"></div>
+
+      <div class="container hero-inner" id="heroInner">
+        <div class="hero-header">
+          <p class="kicker">Licensed U.S. Customs Broker &amp; Global Forwarder</p>
+          <h1 id="hero-heading">Clear U.S. customs without port holds or call-center queues.</h1>
+          <p class="hero-lead">Licensed customs brokerage, global freight forwarding, and cargo insurance across every U.S. port, backed by six regional desks since 1990.</p>
+          <div class="hero-actions">
+            <a class="btn btn-mint" data-cta="primary" href="offices.html#quote">Request a quote <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-outline-light" href="#services">Explore our services <span aria-hidden="true">&darr;</span></a>
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <div class="fact-strip" role="list" aria-label="Verified company credentials">
+            <div class="fact-cell" role="listitem">
+              <span class="fact-label">Est. 1990</span>
+              <span class="fact-sub">Portland, OR · Denver HQ</span>
+            </div>
+            <div class="fact-cell" role="listitem">
+              <span class="fact-label">All U.S. Ports</span>
+              <span class="fact-sub">Remote Location Filing</span>
+            </div>
+            <div class="fact-cell" role="listitem">
+              <span class="fact-label">6 Regional Desks</span>
+              <span class="fact-sub">Direct broker phone lines</span>
+            </div>
+            <div class="fact-cell" role="listitem">
+              <span class="fact-label">ISF 10+2 &amp; PGA</span>
+              <span class="fact-sub">CBP, FDA, EPA &amp; DOT</span>
+            </div>
+          </div>
+
+          <a class="scroll-cue" href="#services" aria-label="Scroll down to explore services">
+            <span>Scroll to explore</span>
+            <span class="scroll-cue-arrow" aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stacked Rounded-Top Warm Stone Sheet (glides up smoothly over the full-bleed hero) -->
+    <div class="stone-sheet" id="stoneSheet">
+      <!-- Chapter 1: Visual 3-Pillar Expanding Photo Blades -->
+      <section class="sheet-band" id="services" aria-labelledby="services-heading">
+        <div class="container">
+          <div class="chapter-head" data-anim="rise">
+            <div class="chapter-head-copy">
+              <p class="kicker">Core Services</p>
+              <h2 id="services-heading">Three integrated services. One licensed team from port to dock.</h2>
+              <p class="lead">Every shipment moves on one shared compliance file, eliminating handoff gaps between overseas booking, U.S. CBP entry, and final inland delivery.</p>
+            </div>
+            <p class="blades-hint">Select any panel to inspect scope &amp; guides</p>
+          </div>
+
+          <div class="service-blades" id="serviceBlades" data-anim="rise">
+            <!-- Blade 1: U.S. Customs Brokerage -->
+            <article class="service-blade is-active" data-blade="customs">
+              <figure class="blade-media">
+                <picture>
+                  <source srcset="./assets/customs-broker.webp" type="image/webp">
+                  <img src="./assets/customs-broker.jpg" alt="Licensed Gallagher Transport customs broker speaking directly with an importer while reviewing tariff documentation" width="1152" height="864">
+                </picture>
+              </figure>
+              <div class="blade-scrim" data-scrim="true" aria-hidden="true"></div>
+
+              <div class="blade-top">
+                <span class="blade-tag">All U.S. Ports</span>
+                <button type="button" class="blade-toggle" aria-expanded="true" aria-controls="blade-details-customs" aria-label="Toggle U.S. Customs Brokerage details">
+                  <svg class="blade-toggle-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  <svg class="blade-toggle-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </button>
+              </div>
+
+              <div class="blade-bottom">
+                <h3 class="blade-title">U.S. Customs Brokerage</h3>
+                <p class="blade-preview-sub">RLF clearance, ISF 10+2, bonds &amp; PGA releases</p>
+                <div class="blade-details" id="blade-details-customs">
+                  <p class="blade-summary">Clear commercial entries at any U.S. port of arrival with pre-audited invoices, active bonds, and direct Partner Government Agency coordination.</p>
+                  <ul class="blade-scope">
+                    <li>Remote Location Filing (RLF) across every U.S. ocean, air, and border port</li>
+                    <li>ISF 10+2 pre-lading filings, continuous &amp; single-entry bonds, and duty drawback</li>
+                    <li>FDA, EPA, USDA, and DOT compliance clearances managed before vessel arrival</li>
+                  </ul>
+                  <div class="blade-actions">
+                    <a class="btn btn-mint" href="customs-brokerage.html">Explore Customs Brokerage <span class="arr" aria-hidden="true">&rarr;</span></a>
+                    <a class="blade-guide-link" href="guides.html#isf-10-2">ISF 10+2 Guide</a>
+                    <a class="blade-guide-link" href="guides.html#fda-pga">FDA &amp; PGA Guide</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Blade 2: Global Freight & Logistics -->
+            <article class="service-blade" data-blade="freight">
+              <figure class="blade-media">
+                <picture>
+                  <source srcset="./assets/intermodal-hub.webp" type="image/webp">
+                  <img src="./assets/intermodal-hub.jpg" alt="Wide-body cargo freighter aircraft beside an intermodal rail container yard and Mountain West logistics hub" width="1280" height="720">
+                </picture>
+              </figure>
+              <div class="blade-scrim" data-scrim="true" aria-hidden="true"></div>
+
+              <div class="blade-top">
+                <span class="blade-tag">Ocean · Air · Rail</span>
+                <button type="button" class="blade-toggle" aria-expanded="false" aria-controls="blade-details-freight" aria-label="Toggle Global Freight and Logistics details">
+                  <svg class="blade-toggle-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  <svg class="blade-toggle-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </button>
+              </div>
+
+              <div class="blade-bottom">
+                <h3 class="blade-title">Global Freight &amp; Logistics</h3>
+                <p class="blade-preview-sub">FCL/LCL ocean, global air, drayage &amp; rail</p>
+                <div class="blade-details" id="blade-details-freight">
+                  <p class="blade-summary">Synchronize international ocean, air, and inland transport with your customs release so containers leave the terminal before demurrage clocks start.</p>
+                  <ul class="blade-scope">
+                    <li>Ocean FCL container contracts and consolidated LCL sailings worldwide</li>
+                    <li>Time-definite global air cargo with priority airport customs clearance</li>
+                    <li>Port drayage, domestic intermodal rail, transloading, and regional warehousing</li>
+                  </ul>
+                  <div class="blade-actions">
+                    <a class="btn btn-mint" href="freight-forwarding.html">Explore Freight &amp; Logistics <span class="arr" aria-hidden="true">&rarr;</span></a>
+                    <a class="blade-guide-link" href="guides.html#incoterms">Incoterms 2020 Guide</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Blade 3: All-Risk Cargo Insurance -->
+            <article class="service-blade" data-blade="insurance">
+              <figure class="blade-media">
+                <picture>
+                  <source srcset="./assets/air-cargo-load.webp" type="image/webp">
+                  <img src="./assets/air-cargo-load.jpg" alt="Cargo ground crew securing high-value freight pallets beside a wide-body aircraft nose bay" width="1280" height="720">
+                </picture>
+              </figure>
+              <div class="blade-scrim" data-scrim="true" aria-hidden="true"></div>
+
+              <div class="blade-top">
+                <span class="blade-tag">CIF + 10% All-Risk</span>
+                <button type="button" class="blade-toggle" aria-expanded="false" aria-controls="blade-details-insurance" aria-label="Toggle All-Risk Cargo Insurance details">
+                  <svg class="blade-toggle-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  <svg class="blade-toggle-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </button>
+              </div>
+
+              <div class="blade-bottom">
+                <h3 class="blade-title">All-Risk Cargo Insurance</h3>
+                <p class="blade-preview-sub">Full landed value &amp; General Average coverage</p>
+                <div class="blade-details" id="blade-details-insurance">
+                  <p class="blade-summary">Protect full landed shipment value door-to-door, closing the financial gap left by statutory ocean and air carrier weight limits.</p>
+                  <ul class="blade-scope">
+                    <li>Warehouse-to-warehouse marine, air, and ground all-risk transit coverage</li>
+                    <li>Covers commercial invoice, freight, and 10% valuation beyond carrier liability caps</li>
+                    <li>General Average protection with direct broker-managed claims coordination</li>
+                  </ul>
+                  <div class="blade-actions">
+                    <a class="btn btn-mint" href="cargo-insurance.html">Explore Cargo Insurance <span class="arr" aria-hidden="true">&rarr;</span></a>
+                    <a class="blade-guide-link" href="guides.html#customs-bonds">Customs Bonds Guide</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 2: Interactive Animated U.S. Port & Corridor Map -->
+      <section class="sheet-band" id="trade-map" aria-labelledby="map-heading">
+        <div class="container">
+          <div class="sheet-card-dark dark-surface">
+            <div class="chapter-head">
+              <div class="chapter-head-copy">
+                <p class="kicker">Six Regional Desks · All U.S. Ports (RLF)</p>
+                <h2 id="map-heading">One licensed network anchored at six U.S. trade hubs.</h2>
+                <p class="lead">Remote Location Filing lets any Gallagher desk clear cargo at every U.S. port, backed by regional offices positioned at West Coast, Gulf, Mountain, and Midwest gateways.</p>
+              </div>
+              <a class="btn btn-outline-light" href="offices.html">View all 6 offices <span class="arr" aria-hidden="true">&rarr;</span></a>
+            </div>
+
+            <div class="map-grid">
+              <div>
+                <div class="map-stage" data-map="true">
+                  <div class="map-canvas">
+                    <svg class="corridor-svg" viewBox="0 0 760 440" role="img" aria-label="Cartographic U.S. trade corridor map showing ocean routes, inland rail corridors, animated cargo pulses, and six Gallagher Transport regional offices">
+                      <defs>
+                        <linearGradient id="usLand" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#17424C"/>
+                          <stop offset="100%" stop-color="#0E2C34"/>
+                        </linearGradient>
+                      </defs>
+
+                      <!-- Subtle Cartographic Graticule & Longitude Ticks -->
+                      <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+                        <line x1="0" y1="110" x2="760" y2="110"/>
+                        <line x1="0" y1="220" x2="760" y2="220"/>
+                        <line x1="0" y1="330" x2="760" y2="330"/>
+                        <line x1="140" y1="0" x2="140" y2="440"/>
+                        <line x1="302" y1="0" x2="302" y2="440"/>
+                        <line x1="474" y1="0" x2="474" y2="440"/>
+                        <line x1="648" y1="0" x2="648" y2="440"/>
+                      </g>
+                      <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="rgba(215,232,235,0.45)">
+                        <text x="144" y="18">120°W</text>
+                        <text x="306" y="18">105°W</text>
+                        <text x="478" y="18">90°W</text>
+                        <text x="652" y="18">75°W</text>
+                      </g>
+
+                      <!-- Geographically Faithful Continental U.S. Silhouette (Pacific, Gulf, Florida, Atlantic & Great Lakes) -->
+                      <path d="M 98 64 L 116 62 L 118 74 L 126 60 L 185 60 L 258 62 L 336 64 L 408 66 L 444 68 L 454 78 L 486 80 L 494 94 L 516 98 L 502 118 L 512 142 L 526 138 L 534 114 L 548 112 L 558 134 L 548 150 L 574 146 L 598 132 L 614 128 L 634 114 L 656 106 L 672 78 L 690 80 L 702 104 L 686 122 L 674 136 L 680 148 L 668 154 L 654 166 L 644 176 L 638 194 L 626 206 L 632 222 L 616 242 L 598 264 L 582 292 L 574 308 L 588 346 L 594 378 L 582 384 L 570 364 L 558 334 L 536 324 L 512 326 L 494 334 L 478 346 L 464 340 L 440 342 L 424 356 L 414 382 L 398 380 L 384 356 L 366 340 L 348 348 L 328 328 L 288 322 L 246 318 L 204 308 L 154 294 L 144 276 L 128 264 L 114 248 L 106 226 L 96 202 L 90 176 L 86 154 L 96 122 L 102 92 Z" fill="url(#usLand)" stroke="rgba(255,255,255,0.24)" stroke-width="1.5" stroke-linejoin="round"/>
+
+                      <!-- Subtle Interior Regional Divider Lines -->
+                      <g stroke="rgba(255,255,255,0.06)" stroke-width="1" fill="none">
+                        <path d="M 218 62 L 204 308"/>
+                        <path d="M 358 65 L 348 348"/>
+                        <path d="M 486 80 L 478 346"/>
+                      </g>
+
+                      <!-- Animated Pacific, Gulf & Atlantic Ocean Approach Lanes -->
+                      <path id="lanePnw" class="route-ocean" d="M 8 78 Q 62 84 116 94"/>
+                      <path id="laneSf" class="route-ocean" d="M 6 204 Q 52 204 98 202"/>
+                      <path id="laneLa" class="route-ocean" d="M 8 296 Q 74 286 136 266"/>
+                      <path id="laneGulf" class="route-ocean" d="M 508 432 Q 478 382 436 336"/>
+                      <path id="laneAtl" class="route-ocean" d="M 752 162 Q 702 164 648 172"/>
+                      <path id="laneSav" class="route-ocean" d="M 752 316 Q 668 308 582 294"/>
+
+                      <!-- Animated Inland Rail & RLF Intermodal Corridors -->
+                      <path id="railPnwDen" class="route-rail" d="M 116 94 Q 208 136 302 200"/>
+                      <path id="railSfDen" class="route-rail" d="M 98 202 Q 200 192 302 200"/>
+                      <path id="railLaDen" class="route-rail" d="M 136 266 Q 222 240 302 200"/>
+                      <path id="railDenStl" class="route-rail" d="M 302 200 Q 388 198 474 212"/>
+                      <path id="railDenHou" class="route-rail" d="M 302 200 Q 372 272 436 336"/>
+                      <path id="railHouStl" class="route-rail" d="M 436 336 Q 456 276 474 212"/>
+                      <path id="railStlNy" class="route-rail" d="M 474 212 Q 564 196 648 172"/>
+                      <path id="railStlSav" class="route-rail" d="M 474 212 Q 536 254 582 294"/>
+
+                      <!-- Live Moving Cargo Pulses Along Ocean & Rail Corridors -->
+                      <circle class="cargo-pulse-ocean" r="3" fill="#5CD6E8">
+                        <animateMotion dur="4.8s" repeatCount="indefinite"><mpath href="#laneLa"/></animateMotion>
+                      </circle>
+                      <circle class="cargo-pulse-ocean" r="2.8" fill="#5CD6E8">
+                        <animateMotion dur="5.6s" begin="1.4s" repeatCount="indefinite"><mpath href="#lanePnw"/></animateMotion>
+                      </circle>
+                      <circle class="cargo-pulse-ocean" r="3" fill="#5CD6E8">
+                        <animateMotion dur="5.2s" begin="0.8s" repeatCount="indefinite"><mpath href="#laneGulf"/></animateMotion>
+                      </circle>
+                      <circle class="cargo-pulse-ocean" r="2.8" fill="#5CD6E8">
+                        <animateMotion dur="4.6s" begin="2.1s" repeatCount="indefinite"><mpath href="#laneAtl"/></animateMotion>
+                      </circle>
+                      <circle class="cargo-pulse" r="3" fill="#5BE3B0">
+                        <animateMotion dur="6.2s" repeatCount="indefinite"><mpath href="#railLaDen"/></animateMotion>
+                      </circle>
+                      <circle class="cargo-pulse" r="3" fill="#5BE3B0">
+                        <animateMotion dur="5.8s" begin="1.6s" repeatCount="indefinite"><mpath href="#railDenStl"/></animateMotion>
+                      </circle>
+                      <circle class="cargo-pulse" r="2.8" fill="#5BE3B0">
+                        <animateMotion dur="6.4s" begin="2.8s" repeatCount="indefinite"><mpath href="#railStlNy"/></animateMotion>
+                      </circle>
+
+                      <!-- Pulsing Active Beacon Ring (moved by JS) -->
+                      <g id="activeBeaconGroup" transform="translate(302, 200)">
+                        <circle class="beacon-pulse" cx="0" cy="0" r="9" fill="none" stroke="#5BE3B0" stroke-width="2"/>
+                        <circle cx="0" cy="0" r="14" fill="rgba(91,227,176,0.16)"/>
+                      </g>
+
+                      <!-- SVG Hub Nodes & Crisp City Labels -->
+                      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#E1EEF0">
+                        <circle data-node="portland" cx="116" cy="94" r="5" fill="#FFFFFF" stroke="#071A1F" stroke-width="2"/>
+                        <text x="128" y="90">PORTLAND / PNW</text>
+
+                        <circle data-node="sf" cx="98" cy="202" r="5" fill="#FFFFFF" stroke="#071A1F" stroke-width="2"/>
+                        <text x="111" y="206">SAN FRANCISCO</text>
+
+                        <circle data-node="la" cx="136" cy="266" r="5" fill="#FFFFFF" stroke="#071A1F" stroke-width="2"/>
+                        <text x="148" y="274">LOS ANGELES</text>
+
+                        <circle data-node="denver" cx="302" cy="200" r="6" fill="#5BE3B0" stroke="#071A1F" stroke-width="2"/>
+                        <text x="315" y="196" fill="#FFFFFF" font-weight="600">DENVER HQ</text>
+
+                        <circle data-node="houston" cx="436" cy="336" r="5" fill="#FFFFFF" stroke="#071A1F" stroke-width="2"/>
+                        <text x="448" y="340">HOUSTON</text>
+
+                        <circle data-node="stlouis" cx="474" cy="212" r="5" fill="#FFFFFF" stroke="#071A1F" stroke-width="2"/>
+                        <text x="486" y="216">ST. LOUIS</text>
+
+                        <circle cx="648" cy="172" r="3.5" fill="#5CD6E8"/>
+                        <text x="580" y="160" fill="#BFE4EA" font-size="10">NY/NJ RLF</text>
+
+                        <circle cx="582" cy="294" r="3.5" fill="#5CD6E8"/>
+                        <text x="592" y="298" fill="#BFE4EA" font-size="10">SAVANNAH</text>
+                      </g>
+                    </svg>
+
+                    <!-- Accessible >=44px Overlay Pin Buttons (exact viewBox % match) -->
+                    <div class="map-pins-layer" aria-label="Select a Gallagher regional office on the map">
+                      <button type="button" class="map-pin-btn" style="left:15.26%;top:21.36%;" data-hub="portland" aria-label="Portland and Pacific Northwest office" aria-pressed="false"></button>
+                      <button type="button" class="map-pin-btn" style="left:12.89%;top:45.91%;" data-hub="sf" aria-label="San Francisco office" aria-pressed="false"></button>
+                      <button type="button" class="map-pin-btn" style="left:17.89%;top:60.45%;" data-hub="la" aria-label="Los Angeles office" aria-pressed="false"></button>
+                      <button type="button" class="map-pin-btn" style="left:39.74%;top:45.45%;" data-hub="denver" aria-label="Denver Home Office" aria-pressed="true"></button>
+                      <button type="button" class="map-pin-btn" style="left:57.37%;top:76.36%;" data-hub="houston" aria-label="Houston office" aria-pressed="false"></button>
+                      <button type="button" class="map-pin-btn" style="left:62.37%;top:48.18%;" data-hub="stlouis" aria-label="St. Louis office" aria-pressed="false"></button>
+                    </div>
+                  </div>
+
+                  <div class="map-legend">
+                    <span class="legend-item"><span class="legend-swatch legend-ocean" aria-hidden="true"></span>Pacific, Gulf &amp; Atlantic Sea Lanes</span>
+                    <span class="legend-item"><span class="legend-swatch legend-rail" aria-hidden="true"></span>Inland Rail &amp; RLF Corridors</span>
+                  </div>
+                </div>
+
+                <!-- Accessible Office Selector Bar -->
+                <div class="hub-selector-bar" role="group" aria-label="Select regional office">
+                  <button type="button" class="hub-chip" data-hub="denver" aria-pressed="true">Denver HQ</button>
+                  <button type="button" class="hub-chip" data-hub="la" aria-pressed="false">Los Angeles</button>
+                  <button type="button" class="hub-chip" data-hub="portland" aria-pressed="false">Portland / PNW</button>
+                  <button type="button" class="hub-chip" data-hub="houston" aria-pressed="false">Houston</button>
+                  <button type="button" class="hub-chip" data-hub="sf" aria-pressed="false">San Francisco</button>
+                  <button type="button" class="hub-chip" data-hub="stlouis" aria-pressed="false">St. Louis</button>
+                </div>
+              </div>
+
+              <!-- Hub Intelligence Panel -->
+              <aside class="hub-intel" id="hubIntelPanel" aria-live="polite" aria-label="Selected regional office details">
+                <p class="hub-tag" id="hubTag">Home Office · Opened 1997</p>
+                <h3 id="hubName">Denver Home Office</h3>
+
+                <dl class="hub-meta-list">
+                  <div class="hub-meta-row">
+                    <dt>Street Address</dt>
+                    <dd id="hubAddress">4700 Oakland Street, Suite 140, Denver, CO 80239</dd>
+                  </div>
+                  <div class="hub-meta-row">
+                    <dt>Corridor &amp; Port Coverage</dt>
+                    <dd id="hubCorridor">National RLF brokerage coordination across all U.S. ports, DEN air cargo, and Mountain West intermodal distribution.</dd>
+                  </div>
+                  <div class="hub-meta-row">
+                    <dt>Direct Desk Phone</dt>
+                    <dd class="hub-phone-links" id="hubPhones">
+                      <a class="hub-phone-link" href="tel:3033651000">303-365-1000</a>
+                    </dd>
+                  </div>
+                </dl>
+
+                <div>
+                  <a class="btn btn-mint" id="hubQuoteBtn" href="offices.html#quote?office=denver">Route quote to this desk <span class="arr" aria-hidden="true">&rarr;</span></a>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 3: Interactive 10-Second Shipment Readiness Check -->
+      <section class="sheet-band" id="readiness" aria-labelledby="readiness-heading">
+        <div class="container">
+          <div class="chapter-head">
+            <div class="chapter-head-copy">
+              <p class="kicker">10-Second Shipment Readiness Check</p>
+              <h2 id="readiness-heading">Check required CBP &amp; PGA filings for your lane.</h2>
+              <p class="lead">Select your transport mode, commodity profile, and entry region to preview mandatory filings and route straight to the desk that handles your corridor.</p>
+            </div>
+          </div>
+
+          <div class="sheet-card-white readiness-board">
+            <div class="readiness-controls">
+              <h3>Build your lane in three taps</h3>
+              <p class="sub">Instant compliance timeline and regional desk match, with no dropdowns or account required.</p>
+
+              <div class="field-group">
+                <span class="field-label" id="modeGroupLabel">Transport Mode</span>
+                <div class="mode-tile-grid" role="group" aria-labelledby="modeGroupLabel">
+                  <button type="button" class="mode-tile" data-mode="ocean" aria-pressed="true">
+                    <span class="mode-tile-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20c2 0 3-1 5-1s3 1 5 1 3-1 5-1 3 1 5 1"/><path d="M4 17 2 12h20l-2 5"/><path d="M6 12V7h12v5"/><path d="M10 7V4h4v3"/></svg>
+                    </span>
+                    <span class="mode-tile-text">
+                      <span class="mode-tile-title">Ocean Freight</span>
+                      <span class="mode-tile-sub">FCL / LCL · ISF</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="mode-tile" data-mode="air" aria-pressed="false">
+                    <span class="mode-tile-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                    </span>
+                    <span class="mode-tile-text">
+                      <span class="mode-tile-title">Air Cargo</span>
+                      <span class="mode-tile-sub">Wheels-up RLF</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="mode-tile" data-mode="ground" aria-pressed="false">
+                    <span class="mode-tile-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="15" height="11" rx="2"/><path d="M16 8h4l3 3v4h-7V8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="18.5" cy="18" r="2"/></svg>
+                    </span>
+                    <span class="mode-tile-text">
+                      <span class="mode-tile-title">Ground &amp; Rail</span>
+                      <span class="mode-tile-sub">ACE eManifest</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="mode-tile" data-mode="vessel" aria-pressed="false">
+                    <span class="mode-tile-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M12 4l7 7h-7"/><path d="M3 17h18l-2 4H5l-2-4z"/></svg>
+                    </span>
+                    <span class="mode-tile-text">
+                      <span class="mode-tile-title">Marine Vessel</span>
+                      <span class="mode-tile-sub">Yachts &amp; hulls</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label" id="commodityGroupLabel">Commodity Profile</span>
+                <div class="tap-chip-group" role="group" aria-labelledby="commodityGroupLabel">
+                  <button type="button" class="tap-chip" data-commodity="general" aria-pressed="true">General Cargo</button>
+                  <button type="button" class="tap-chip" data-commodity="fda" aria-pressed="false">FDA · Food / Med</button>
+                  <button type="button" class="tap-chip" data-commodity="epado" aria-pressed="false">EPA / DOT · Auto</button>
+                  <button type="button" class="tap-chip" data-commodity="textiles" aria-pressed="false">Apparel &amp; Textiles</button>
+                  <button type="button" class="tap-chip" data-commodity="highvalue" aria-pressed="false">High-Value Cargo</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label" id="regionGroupLabel">U.S. Entry Region</span>
+                <div class="tap-chip-group" role="group" aria-labelledby="regionGroupLabel">
+                  <button type="button" class="tap-chip" data-region="denver" aria-pressed="true">Denver HQ</button>
+                  <button type="button" class="tap-chip" data-region="la" aria-pressed="false">Los Angeles</button>
+                  <button type="button" class="tap-chip" data-region="portland" aria-pressed="false">Portland / PNW</button>
+                  <button type="button" class="tap-chip" data-region="houston" aria-pressed="false">Houston</button>
+                  <button type="button" class="tap-chip" data-region="sf" aria-pressed="false">San Francisco</button>
+                  <button type="button" class="tap-chip" data-region="stlouis" aria-pressed="false">St. Louis</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="readiness-output" aria-live="polite">
+              <div>
+                <p class="output-eyebrow" id="readinessEyebrow">Ocean Freight · General Commercial Goods</p>
+                <h3 class="output-title" id="readinessSummary">Core CBP Entry &amp; Pre-Lading Checklist</h3>
+
+                <div class="timeline-stages" id="timelineStages" aria-label="Clearance milestones">
+                  <div class="timeline-stage">
+                    <span class="timeline-stage-tag" id="stage1Tag">T-24h Lading</span>
+                    <span class="timeline-stage-name" id="stage1Name">ISF 10+2 Filed</span>
+                  </div>
+                  <div class="timeline-stage">
+                    <span class="timeline-stage-tag" id="stage2Tag">In Transit</span>
+                    <span class="timeline-stage-name" id="stage2Name">Bond &amp; PGA Audit</span>
+                  </div>
+                  <div class="timeline-stage">
+                    <span class="timeline-stage-tag" id="stage3Tag">Port Arrival</span>
+                    <span class="timeline-stage-name" id="stage3Name">RLF Cargo Release</span>
+                  </div>
+                </div>
+
+                <ul class="filing-list" id="filingList">
+                  <li><span class="filing-name">ISF 10+2 Importer Security Filing</span><span class="filing-timing">24 hrs before vessel lading</span></li>
+                  <li><span class="filing-name">Customs Bond (Continuous or Single Entry)</span><span class="filing-timing">Active before arrival</span></li>
+                  <li><span class="filing-name">CBP Form 7501 Entry Summary &amp; HTS Review</span><span class="filing-timing">Pre-arrival RLF filing</span></li>
+                  <li><span class="filing-name">Commercial Invoice, Packing List &amp; Bill of Lading</span><span class="filing-timing">Prior to vessel arrival</span></li>
+                </ul>
+                <p class="readiness-note" id="readinessNote">Continuous annual bonds generally lower per-entry cost once you clear three or more shipments per year.</p>
+              </div>
+
+              <div class="desk-match-bar">
+                <div class="desk-match-meta">
+                  <span class="desk-match-label">Matched Gallagher Desk</span>
+                  <span class="desk-match-name" id="matchedDeskName">Denver Home Office</span>
+                  <a class="desk-match-phone" id="matchedDeskPhone" href="tel:3033651000">303-365-1000</a>
+                </div>
+                <a class="btn btn-primary" id="useInQuoteLink" href="offices.html#quote?mode=ocean&amp;commodity=general&amp;office=denver">Use in quote <span class="arr" aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 4: Direct Licensed Brokers & Trade Guides -->
+      <section class="sheet-band" aria-labelledby="accountability-heading">
+        <div class="container">
+          <div class="split-editorial">
+            <figure class="split-media">
+              <picture>
+                <source srcset="./assets/trade-desk-team.webp" type="image/webp">
+                <img src="./assets/trade-desk-team.jpg" alt="Two Gallagher Transport trade compliance specialists reviewing import filings together at a sunlit Denver office table" width="1152" height="864">
+              </picture>
+            </figure>
+
+            <div class="story-copy">
+              <p class="kicker">Direct Licensed Brokers · Since 1990</p>
+              <h2 id="accountability-heading">When an FDA hold lands at 4:15 PM on a Friday, you call your broker—not a ticket queue.</h2>
+              <p><strong>A single missing product code or late ISF amendment can stall a container all weekend</strong>, stacking terminal demurrage and chassis detention before Monday morning.</p>
+              <p>Founded in Portland in 1990 and anchored by our Denver Home Office since 1997, Gallagher assigns your shipments to a dedicated regional desk. The licensed specialist answering your call is the same person who audited your commercial invoice, filed your CBP entry, and knows the local port exam station.</p>
+
+              <div class="split-actions">
+                <a class="btn btn-dark" href="about.html">About Gallagher <span class="arr" aria-hidden="true">&rarr;</span></a>
+                <a class="btn btn-outline-dark" href="offices.html">View all 6 offices</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Column Featured Trade Guides (Hairline Editorial Row) -->
+          <div class="guides-preview-wrap" aria-labelledby="guides-preview-heading">
+            <div class="chapter-head" style="margin-bottom:24px;">
+              <div class="chapter-head-copy">
+                <h2 id="guides-preview-heading">Practical U.S. import guides written by working brokers.</h2>
+              </div>
+              <a class="btn btn-outline-dark" href="guides.html">Browse all 6 guides <span class="arr" aria-hidden="true">&rarr;</span></a>
+            </div>
+
+            <div class="home-guides-grid">
+              <article class="home-guide-card">
+                <figure class="home-guide-thumb">
+                  <picture>
+                    <source srcset="./assets/guide-isf-manifest.webp" type="image/webp">
+                    <img src="./assets/guide-isf-manifest.jpg" alt="Container vessel loading beneath gantry cranes at a deepwater terminal prior to departure" width="1280" height="720">
+                  </picture>
+                </figure>
+                <div class="home-guide-body">
+                  <div class="home-guide-meta">
+                    <span class="home-guide-tag">Customs &amp; CBP</span>
+                    <span>&middot;</span>
+                    <span>6 min read</span>
+                  </div>
+                  <h3>ISF 10+2 24-Hour Filing Checklist</h3>
+                  <p>The ten importer data elements required before vessel lading to prevent $5,000 CBP liquidated-damages claims.</p>
+                  <a class="guide-editorial-link" href="guides.html#isf-10-2">Read article <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </article>
+
+              <article class="home-guide-card">
+                <figure class="home-guide-thumb">
+                  <picture>
+                    <source srcset="./assets/guide-fda-coldchain.webp" type="image/webp">
+                    <img src="./assets/guide-fda-coldchain.jpg" alt="Compliance specialist inspecting temperature-controlled food and medical cargo pallets in a port facility" width="1280" height="720">
+                  </picture>
+                </figure>
+                <div class="home-guide-body">
+                  <div class="home-guide-meta">
+                    <span class="home-guide-tag">Regulated PGAs</span>
+                    <span>&middot;</span>
+                    <span>7 min read</span>
+                  </div>
+                  <h3>Navigating FDA, EPA &amp; DOT Holds</h3>
+                  <p>How Prior Notice, manufacturer registration, and accurate PGA codes keep regulated cargo moving through inspection.</p>
+                  <a class="guide-editorial-link" href="guides.html#fda-pga">Read article <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </article>
+
+              <article class="home-guide-card">
+                <figure class="home-guide-thumb">
+                  <picture>
+                    <source srcset="./assets/guide-duty-drawback.webp" type="image/webp">
+                    <img src="./assets/guide-duty-drawback.jpg" alt="Export-bound wooden crates and banded industrial pallets staged inside a sunlit U.S. bonded warehouse" width="1280" height="720">
+                  </picture>
+                </figure>
+                <div class="home-guide-body">
+                  <div class="home-guide-meta">
+                    <span class="home-guide-tag">Customs &amp; CBP</span>
+                    <span>&middot;</span>
+                    <span>5 min read</span>
+                  </div>
+                  <h3>Recovering Duties with Duty Drawback</h3>
+                  <p>Eligibility rules and record-keeping timelines for reclaiming up to 99% of paid customs duties on exported goods.</p>
+                  <a class="guide-editorial-link" href="guides.html#duty-drawback">Read article <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Monumental 4-Column AngelList-Style Dark Teal Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-statement">
+          <h2>Move cargo through every U.S. port with one licensed team.</h2>
+          <div class="footer-cta-row">
+            <a class="btn btn-mint" href="offices.html#quote">Request a quote <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-outline-light" href="tel:3033651000">Call 303-365-1000</a>
+          </div>
+        </div>
+
+        <div class="footer-cols">
+          <div>
+            <p class="footer-col-title">Services</p>
+            <ul class="footer-list">
+              <li><a href="customs-brokerage.html">Customs Brokerage</a></li>
+              <li><a href="freight-forwarding.html">Freight Forwarding</a></li>
+              <li><a href="cargo-insurance.html">Cargo Insurance</a></li>
+              <li><a href="index.html#readiness">Readiness Check</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Trade Guides</p>
+            <ul class="footer-list">
+              <li><a href="guides.html">All Trade Guides</a></li>
+              <li><a href="guides.html#isf-10-2">ISF 10+2 Filing</a></li>
+              <li><a href="guides.html#customs-bonds">Customs Bonds</a></li>
+              <li><a href="guides.html#fda-pga">FDA &amp; PGA Holds</a></li>
+              <li><a href="guides.html#duty-drawback">Duty Drawback</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Company</p>
+            <ul class="footer-list">
+              <li><a href="about.html">About Gallagher</a></li>
+              <li><a href="offices.html">6 U.S. Offices</a></li>
+              <li><a href="index.html#trade-map">Trade Corridor Map</a></li>
+              <li><a href="offices.html#quote">Request a Quote</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Regional Desks</p>
+            <ul class="footer-list footer-list-desks">
+              <li><a href="tel:3033651000">Denver · 303-365-1000</a></li>
+              <li><a href="tel:3103223228">LA · 310-322-3228</a></li>
+              <li><a href="tel:5032558101">Portland · 503-255-8101</a></li>
+              <li><a href="tel:2814459779">Houston · 281-445-9779</a></li>
+              <li><a href="tel:6509523803">SF · 650-952-3803</a></li>
+              <li><a href="tel:3149872211">St. Louis · 314-987-2211</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; Gallagher Transport International, Inc. · Founded 1990 in Portland, OR · Denver Home Office est. 1997</span>
+        <a href="mailto:info@gallaghertransport.com" style="min-height:44px;display:inline-flex;align-items:center;">info@gallaghertransport.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site.js"></script>
+  <script>
+    (() => {
+      const OFFICES = {
+        denver: {
+          name: 'Denver Home Office',
+          tag: 'Home Office · Opened 1997',
+          address: '4700 Oakland Street, Suite 140, Denver, CO 80239',
+          corridor: 'National RLF brokerage coordination across all U.S. ports, DEN air cargo, and Mountain West intermodal distribution.',
+          phones: [{ label: '303-365-1000', href: 'tel:3033651000' }],
+          coords: [302, 200]
+        },
+        la: {
+          name: 'Los Angeles Regional Office',
+          tag: 'San Pedro Bay Gateway',
+          address: '385 Van Ness Ave, Suite 120, Torrance, CA 90501',
+          corridor: 'Ports of Los Angeles and Long Beach container release, LAX air cargo, transloading, and Southern California drayage.',
+          phones: [{ label: '310-322-3228', href: 'tel:3103223228' }],
+          coords: [136, 266]
+        },
+        portland: {
+          name: 'Portland / PNW Office',
+          tag: 'Founding Region · Est. 1990',
+          address: '11719 NE 95th St., Suite K, Vancouver, WA 98682',
+          corridor: 'Columbia River, Port of Portland, Seattle/Tacoma marine terminals, and Pacific Northwest rail & timber/industrial lanes.',
+          phones: [
+            { label: 'OR: 503-255-8101', href: 'tel:5032558101' },
+            { label: 'WA: 360-750-8830', href: 'tel:3607508830' }
+          ],
+          coords: [116, 94]
+        },
+        houston: {
+          name: 'Houston Regional Office',
+          tag: 'Gulf Coast Gateway',
+          address: '3838 N Sam Houston Pkwy E, Suite 110, Houston, TX 77032',
+          corridor: 'Port Houston FCL/LCL and project cargo, IAH air freight, and Gulf Coast industrial, machinery, and energy corridors.',
+          phones: [{ label: '281-445-9779', href: 'tel:2814459779' }],
+          coords: [436, 336]
+        },
+        sf: {
+          name: 'San Francisco Regional Office',
+          tag: 'Northern California Gateway',
+          address: '433 Airport Blvd, Suite 225, Burlingame, CA 94010',
+          corridor: 'Port of Oakland container clearance, SFO priority air cargo, technology equipment, wine/specialty food, and Northern California distribution.',
+          phones: [{ label: '650-952-3803', href: 'tel:6509523803' }],
+          coords: [98, 202]
+        },
+        stlouis: {
+          name: 'St. Louis Regional Office',
+          tag: 'Midwest Intermodal Desk',
+          address: '1330 Riverdale Cir, Chesterfield, MO 63005',
+          corridor: 'Midwest inland rail ramps, STL air entries, and Remote Location Filing for East, Gulf, and West Coast maritime arrivals.',
+          phones: [{ label: '314-987-2211', href: 'tel:3149872211' }],
+          coords: [474, 212]
+        }
+      };
+
+      /* ---- Interactive 1-Tap Shipment Readiness Timeline ---- */
+      const modeButtons = Array.from(document.querySelectorAll('[data-mode]'));
+      const commodityButtons = Array.from(document.querySelectorAll('[data-commodity]'));
+      const regionButtons = Array.from(document.querySelectorAll('[data-region]'));
+      const readinessEyebrow = document.getElementById('readinessEyebrow');
+      const readinessSummary = document.getElementById('readinessSummary');
+      const stage1Tag = document.getElementById('stage1Tag');
+      const stage1Name = document.getElementById('stage1Name');
+      const stage2Tag = document.getElementById('stage2Tag');
+      const stage2Name = document.getElementById('stage2Name');
+      const stage3Tag = document.getElementById('stage3Tag');
+      const stage3Name = document.getElementById('stage3Name');
+      const filingList = document.getElementById('filingList');
+      const readinessNote = document.getElementById('readinessNote');
+      const matchedDeskName = document.getElementById('matchedDeskName');
+      const matchedDeskPhone = document.getElementById('matchedDeskPhone');
+      const useInQuoteLink = document.getElementById('useInQuoteLink');
+
+      let activeMode = 'ocean';
+      let activeCommodity = 'general';
+      let activeRegion = 'denver';
+
+      const MODE_LABELS = {
+        ocean: 'Ocean Freight',
+        air: 'Air Cargo',
+        ground: 'Ground & Rail',
+        vessel: 'Marine Vessel / Personal Effects'
+      };
+      const MODE_STAGES = {
+        ocean: [['T-24h Lading', 'ISF 10+2 Filed'], ['In Transit', 'Bond & PGA Audit'], ['Port Arrival', 'RLF Cargo Release']],
+        air: [['Pre-Uplift', 'AWB & Bond Ready'], ['Wheels-Up', 'CBP Entry Transmitted'], ['Landing', 'Airport Release']],
+        ground: [['Pre-Dispatch', 'ACE eManifest'], ['Border Approach', 'PAPS / PARS Match'], ['Crossing', 'Carrier Cleared']],
+        vessel: [['Pre-Arrival', 'Title & Bond Set'], ['Dockside', 'CBP Hull Review'], ['Clearance', 'Port Entry Issued']]
+      };
+      const COMMODITY_LABELS = {
+        general: 'General Commercial Goods',
+        fda: 'FDA-Regulated Cargo',
+        epado: 'Vehicles, Engines & Machinery',
+        textiles: 'Apparel, Textiles & Footwear',
+        highvalue: 'High-Value Equipment'
+      };
+
+      const MODE_FILINGS = {
+        ocean: [
+          ['ISF 10+2 Importer Security Filing', '24 hrs before vessel lading'],
+          ['Customs Bond (Continuous or Single Entry)', 'Active before arrival'],
+          ['CBP Form 7501 Entry Summary & HTS Review', 'Pre-arrival RLF filing']
+        ],
+        air: [
+          ['Master & House Air Waybill Release', 'Wheels-up pre-filing'],
+          ['Customs Bond & Power of Attorney', 'Prior to uplift'],
+          ['CBP Entry Summary & Airport Transfer', 'Upon flight arrival']
+        ],
+        ground: [
+          ['ACE eManifest & PAPS / PARS Coordination', 'Prior to border crossing'],
+          ['USMCA Certificate of Origin (if eligible)', 'With commercial invoice'],
+          ['CBP Entry & Carrier Release Confirmation', 'Before port approach']
+        ],
+        vessel: [
+          ['CBP Form 3299 or Vessel Entry Documentation', 'Prior to arrival'],
+          ['Title, Bill of Sale & Hull / Serial Verification', 'Before discharge'],
+          ['Single-Entry Customs Bond & Port Release', 'Pre-arrival']
+        ]
+      };
+
+      const COMMODITY_EXTRA = {
+        general: {
+          item: ['Commercial Invoice, Packing List & Bill of Lading', 'Prior to arrival'],
+          note: 'Continuous annual bonds generally lower per-entry cost once you clear three or more shipments per year.'
+        },
+        fda: {
+          item: ['FDA Prior Notice & Product Code Validation', 'Before port arrival'],
+          note: 'Confirm supplier FDA facility registration and product codes before booking to prevent weekend port holds.'
+        },
+        epado: {
+          item: ['EPA Form 3520-1 / 3520-21 & DOT HS-7 Declaration', 'With CBP entry'],
+          note: 'Engine emission labels and manufacturer compliance letters must match VIN or serial numbers on the invoice.'
+        },
+        textiles: {
+          item: ['Fiber Content, Country-of-Origin & Manufacturer ID (MID)', 'With commercial invoice'],
+          note: 'Detailed fabric composition and exact factory MID records are required for accurate HTS classification.'
+        },
+        highvalue: {
+          item: ['All-Risk Cargo Insurance Certificate & Valuation Check', 'Prior to transit'],
+          note: 'Standard ocean and air carrier liability is capped by weight or package; insure full landed value before departure.'
+        }
+      };
+
+      function updateReadiness(animate = false) {
+        const office = OFFICES[activeRegion] || OFFICES.denver;
+        const stages = MODE_STAGES[activeMode] || MODE_STAGES.ocean;
+
+        readinessEyebrow.textContent = MODE_LABELS[activeMode] + ' · ' + COMMODITY_LABELS[activeCommodity];
+        readinessSummary.textContent = activeMode === 'ocean'
+          ? 'Core CBP Entry & Pre-Lading Checklist'
+          : 'Required CBP & Agency Release Checklist';
+
+        stage1Tag.textContent = stages[0][0];
+        stage1Name.textContent = stages[0][1];
+        stage2Tag.textContent = stages[1][0];
+        stage2Name.textContent = stages[1][1];
+        stage3Tag.textContent = stages[2][0];
+        stage3Name.textContent = stages[2][1];
+
+        const rows = [...MODE_FILINGS[activeMode], COMMODITY_EXTRA[activeCommodity].item];
+        filingList.replaceChildren();
+        rows.forEach(([name, timing], idx) => {
+          const li = document.createElement('li');
+          if (animate) li.style.animationDelay = (idx * 35) + 'ms';
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'filing-name';
+          nameSpan.textContent = name;
+          const timeSpan = document.createElement('span');
+          timeSpan.className = 'filing-timing';
+          timeSpan.textContent = timing;
+          li.append(nameSpan, timeSpan);
+          filingList.appendChild(li);
+        });
+        if (animate) {
+          filingList.classList.remove('is-updating');
+          void filingList.offsetWidth;
+          filingList.classList.add('is-updating');
+        }
+
+        readinessNote.textContent = COMMODITY_EXTRA[activeCommodity].note;
+        matchedDeskName.textContent = office.name;
+        matchedDeskPhone.textContent = office.phones[0].label;
+        matchedDeskPhone.href = office.phones[0].href;
+        useInQuoteLink.href = 'offices.html#quote?mode=' + encodeURIComponent(activeMode) + '&commodity=' + encodeURIComponent(activeCommodity) + '&office=' + encodeURIComponent(activeRegion);
+      }
+
+      modeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeMode = btn.dataset.mode;
+          modeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          updateReadiness(true);
+        });
+      });
+      commodityButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCommodity = btn.dataset.commodity;
+          commodityButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          updateReadiness(true);
+        });
+      });
+      regionButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeRegion = btn.dataset.region;
+          regionButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          updateReadiness(true);
+        });
+      });
+      updateReadiness(false);
+
+      /* ---- Interactive U.S. Trade-Corridor Map ---- */
+      const hubButtons = Array.from(document.querySelectorAll('[data-hub]'));
+      const svgNodes = Array.from(document.querySelectorAll('[data-node]'));
+      const beaconGroup = document.getElementById('activeBeaconGroup');
+      const hubIntelPanel = document.getElementById('hubIntelPanel');
+      const hubTag = document.getElementById('hubTag');
+      const hubName = document.getElementById('hubName');
+      const hubAddress = document.getElementById('hubAddress');
+      const hubCorridor = document.getElementById('hubCorridor');
+      const hubPhones = document.getElementById('hubPhones');
+      const hubQuoteBtn = document.getElementById('hubQuoteBtn');
+
+      function selectHub(key) {
+        const office = OFFICES[key];
+        if (!office) return;
+
+        hubButtons.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.hub === key));
+        });
+        svgNodes.forEach((node) => {
+          const isCurrent = node.dataset.node === key;
+          node.setAttribute('fill', isCurrent ? '#5BE3B0' : '#FFFFFF');
+          node.setAttribute('r', isCurrent ? '6' : '5');
+        });
+
+        if (beaconGroup) {
+          beaconGroup.setAttribute('transform', 'translate(' + office.coords[0] + ', ' + office.coords[1] + ')');
+        }
+
+        if (hubIntelPanel) {
+          hubIntelPanel.classList.add('is-fading');
+          window.setTimeout(() => {
+            hubTag.textContent = office.tag;
+            hubName.textContent = office.name;
+            hubAddress.textContent = office.address;
+            hubCorridor.textContent = office.corridor;
+
+            hubPhones.replaceChildren();
+            office.phones.forEach((p) => {
+              const a = document.createElement('a');
+              a.className = 'hub-phone-link';
+              a.href = p.href;
+              a.textContent = p.label;
+              hubPhones.appendChild(a);
+            });
+
+            hubQuoteBtn.href = 'offices.html#quote?office=' + encodeURIComponent(key);
+            hubIntelPanel.classList.remove('is-fading');
+          }, 90);
+        }
+      }
+
+      hubButtons.forEach((btn) => {
+        btn.addEventListener('click', () => selectHub(btn.dataset.hub));
+      });
+
+      /* ---- Expanding Photo Blades (3 Core Services) ---- */
+      const serviceBlades = Array.from(document.querySelectorAll('.service-blade'));
+      let bladeHoverTimer = null;
+
+      function activateBlade(targetBlade) {
+        if (!targetBlade || targetBlade.classList.contains('is-active')) return;
+        serviceBlades.forEach((blade) => {
+          const isCurrent = blade === targetBlade;
+          blade.classList.toggle('is-active', isCurrent);
+          const toggle = blade.querySelector('.blade-toggle');
+          if (toggle) toggle.setAttribute('aria-expanded', String(isCurrent));
+        });
+      }
+
+      const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (min-width: 1081px)').matches;
+      serviceBlades.forEach((blade) => {
+        blade.addEventListener('click', (event) => {
+          if (event.target.closest('a')) return;
+          activateBlade(blade);
+        });
+        if (canHover) {
+          blade.addEventListener('mouseenter', () => {
+            window.clearTimeout(bladeHoverTimer);
+            bladeHoverTimer = window.setTimeout(() => activateBlade(blade), 90);
+          });
+          blade.addEventListener('mouseleave', () => {
+            window.clearTimeout(bladeHoverTimer);
+          });
+        }
+      });
+
+      /* ---- Full-Bleed Sticky Hero Parallax & Smooth Scroll-Down Choreography ---- */
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const siteHeader = document.querySelector('.site-header');
+      const heroCinematic = document.getElementById('heroCinematic');
+      const heroBgMedia = document.getElementById('heroBgMedia');
+      const heroInner = document.getElementById('heroInner');
+
+      // Tag map card, readiness board, and broker/guides sections for smooth scroll motion
+      document.querySelectorAll('.dark-surface:not(.hero-cinematic), .readiness-board, .split-editorial, .guides-preview-wrap').forEach((el) => {
+        el.setAttribute('data-anim', 'rise');
+      });
+      document.querySelectorAll('.split-media').forEach((el) => {
+        el.setAttribute('data-anim', 'photo');
+      });
+
+      let rafPending = false;
+      function updateHeroScroll() {
+        rafPending = false;
+        const y = window.scrollY;
+        const heroH = heroCinematic ? heroCinematic.offsetHeight : window.innerHeight;
+        if (siteHeader) {
+          siteHeader.classList.toggle('is-solid', y > heroH * 0.52);
+        }
+        if (prefersReduced || !heroCinematic) return;
+        const progress = Math.max(0, Math.min(1, y / Math.max(1, heroH)));
+        if (heroBgMedia) {
+          const scale = 1 + progress * 0.08;
+          const shiftY = progress * 48;
+          heroBgMedia.style.transform = 'translate3d(0, ' + shiftY.toFixed(1) + 'px, 0) scale(' + scale.toFixed(4) + ')';
+          heroBgMedia.style.opacity = String(Math.max(0.32, 1 - progress * 0.68).toFixed(3));
+        }
+        if (heroInner) {
+          const textShift = progress * -54;
+          heroInner.style.transform = 'translate3d(0, ' + textShift.toFixed(1) + 'px, 0)';
+          heroInner.style.opacity = String(Math.max(0.15, 1 - progress * 1.15).toFixed(3));
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!rafPending) {
+          rafPending = true;
+          window.requestAnimationFrame(updateHeroScroll);
+        }
+      }, { passive: true });
+      updateHeroScroll();
+
+      if (!prefersReduced) {
+        document.documentElement.classList.add('js-scroll-motion');
+        const animTargets = Array.from(document.querySelectorAll('[data-anim]'));
+        const revealVisible = () => {
+          const threshold = window.innerHeight * 0.94;
+          animTargets.forEach((el) => {
+            if (el.classList.contains('is-in-view')) return;
+            if (el.getBoundingClientRect().top <= threshold) {
+              el.classList.add('is-in-view');
+            }
+          });
+        };
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in-view');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+          animTargets.forEach((el) => io.observe(el));
+        }
+        window.addEventListener('scroll', revealVisible, { passive: true });
+        revealVisible();
+      }
+    })();
+  </script>
+</body>
+</html>

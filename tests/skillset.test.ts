@@ -26,10 +26,16 @@ describe("noslop v2.1.0 lean domain-agnostic skillset structure", () => {
     expect(content.toLowerCase()).not.toContain("alder");
   });
 
-  it("contains strictly the 2 conditional modules (verify.md and remix.md)", () => {
+  it("contains strictly the 3 conditional progressive-disclosure modules (archetypes.md, remix.md, verify.md)", () => {
     const modulesDir = path.join(getPackageRoot(), "skills", "noslop", "modules");
     const files = fs.readdirSync(modulesDir).sort();
-    expect(files).toEqual(["remix.md", "verify.md"]);
+    expect(files).toEqual(["archetypes.md", "remix.md", "verify.md"]);
+
+    const archetypes = fs.readFileSync(path.join(modulesDir, "archetypes.md"), "utf-8");
+    expect(archetypes).toContain("workspace-dashboard");
+    expect(archetypes).toContain("story-brand");
+    expect(archetypes).toContain("product-saas");
+    expect(archetypes).toContain("local-commerce");
 
     const verify = fs.readFileSync(path.join(modulesDir, "verify.md"), "utf-8");
     expect(verify).toContain("Tier 1");
@@ -39,5 +45,6 @@ describe("noslop v2.1.0 lean domain-agnostic skillset structure", () => {
     const remix = fs.readFileSync(path.join(modulesDir, "remix.md"), "utf-8");
     expect(remix).toContain("--exclude-last");
     expect(remix).toContain("diverge.html");
+    expect(remix).toContain("/noslop bolder");
   });
 });

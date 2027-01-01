@@ -4,13 +4,15 @@ import { runAuditCommand } from "./commands/audit.js";
 import { runCompareCommand } from "./commands/compare.js";
 import { runGenomeCommand } from "./commands/genome.js";
 import { runInitCommand, type AgentTarget } from "./commands/init.js";
+import { runInspireCommand } from "./commands/inspire.js";
 import { runJudgeCommand } from "./commands/judge.js";
 import { runLintCommand } from "./commands/lint.js";
 import { runMediaCommand } from "./commands/media.js";
-import type { ProofClass, SurfaceMode } from "./types.js";
+import type { ArchetypeId, ProofClass, SurfaceMode } from "./types.js";
 
 const VALID_MODES = new Set<SurfaceMode>(["persuade", "operate", "read", "experience"]);
-const VALID_PROOFS = new Set<ProofClass>(["auto", "photo-led", "artifact-led", "editorial-led"]);
+const VALID_PROOFS = new Set<ProofClass>(["auto", "photo-led", "artifact-led", "data-viz-led", "editorial-led"]);
+const VALID_ARCHETYPES = new Set<ArchetypeId>(["story-brand", "local-commerce", "product-saas", "workspace-dashboard"]);
 
 function parseMode(val: string): SurfaceMode {
   const normalized = val.toLowerCase() as SurfaceMode;
@@ -23,7 +25,15 @@ function parseMode(val: string): SurfaceMode {
 function parseProof(val: string): ProofClass {
   const normalized = val.toLowerCase() as ProofClass;
   if (!VALID_PROOFS.has(normalized)) {
-    throw new Error(`Invalid --proof '${val}'. Use: auto | photo-led | artifact-led | editorial-led`);
+    throw new Error(`Invalid --proof '${val}'. Use: auto | photo-led | artifact-led | data-viz-led | editorial-led`);
+  }
+  return normalized;
+}
+
+function parseArchetype(val: string): ArchetypeId {
+  const normalized = val.toLowerCase() as ArchetypeId;
+  if (!VALID_ARCHETYPES.has(normalized)) {
+    throw new Error(`Invalid --archetype '${val}'. Use: story-brand | local-commerce | product-saas | workspace-dashboard`);
   }
   return normalized;
 }
@@ -35,7 +45,7 @@ program
   .description(
     "Open-source AI Design Director skillset, Design Genome sampler, Design Slop Cop + axe-core Playwright verifier, and blinded cross-vendor visual judge."
   )
-  .version("4.0.0");
+  .version("6.0.0");
 
 program
   .command("init")
@@ -58,8 +68,10 @@ program
   .description("Sample 3 orthogonal Visual Worlds & Popular Style Presets from your brief, excluding past runs")
   .option("-b, --brief <text>", "Plain-English business outline")
   .option("-m, --mode <mode>", "Surface mode: persuade | operate | read | experience", parseMode, "persuade")
-  .option("--proof <class>", "Visual proof class: photo-led | artifact-led | editorial-led")
-  .option("--style <preset>", "Popular style preset: warm-craft | sunlit-editorial | modern-enterprise | swiss-grid | split-cinema | dark-atelier | bold-zine")
+  .option("--archetype <id>", "Context archetype: story-brand | local-commerce | product-saas | workspace-dashboard", parseArchetype)
+  .option("--proof <class>", "Visual proof class: photo-led | artifact-led | data-viz-led | editorial-led")
+  .option("--style <preset>", "Popular style preset: human-care | warm-craft | sunlit-editorial | modern-enterprise | swiss-grid | split-cinema | dark-atelier | bold-zine")
+  .option("--ref <pathOrUrl>", "Optional visual reference screenshot or inspiration URL to anchor spatial proportions")
   .option("--list-styles", "List all available popular style presets")
   .option("-c, --count <n>", "Number of orthogonal directions to sample", (v) => Number(v), 3)
   .option("--exclude-last", "Exclude last build's chrome silhouette and display font")
@@ -111,7 +123,7 @@ program
   .command("audit <target>")
   .description("Single-pass Playwright audit: Gate 1 (runtime + axe-core + mode/proof checks), Design Slop Cop, Perceptual Slop Distance, and tool-blind judge prompt")
   .option("-m, --mode <mode>", "Surface mode: persuade | operate | read | experience", parseMode, "persuade")
-  .option("--proof <class>", "Visual proof class: auto | photo-led | artifact-led | editorial-led", parseProof, "auto")
+  .option("--proof <class>", "Visual proof class: auto | photo-led | artifact-led | data-viz-led | editorial-led", parseProof, "auto")
   .option("-b, --brief <text>", "Plain-English business outline (populates judge-prompt.md and numeral traceability)")
   .option("--contract <file>", "Verify rendered colors & fonts against a DESIGN.md contract (closed-loop spec-to-DOM check)")
   .option("-o, --out <dir>", "Output directory for audit.json, report.html, judge-prompt.md, stranger-prompt.md, screenshots", ".noslop-report")
@@ -159,6 +171,20 @@ program
       await runCompareCommand(before, after, opts);
     } catch (err) {
       console.error(`noslop compare failed: ${err instanceof Error ? err.message : String(err)}`);
+      process.exitCode = 1;
+    }
+  });
+
+program
+  .command("inspire")
+  .description("Browse curated non-template web design, motion, typography, and mood-board inspiration resources")
+  .option("-c, --category <cat>", "Filter: all | motion | landing | sections | commerce | typography | mood", "all")
+  .option("--json", "Print machine-readable JSON")
+  .action((opts) => {
+    try {
+      runInspireCommand(opts);
+    } catch (err) {
+      console.error(`noslop inspire failed: ${err instanceof Error ? err.message : String(err)}`);
       process.exitCode = 1;
     }
   });

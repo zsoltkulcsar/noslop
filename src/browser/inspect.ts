@@ -824,6 +824,42 @@ function extractDesign({ fonts, mode }: { fonts: readonly string[]; mode: Surfac
     }
   }
 
+  // v5.0 L.I.F.T. Rhythm & Surface Variety check: catch dry 1px hairline text-list monotony
+  let hairlineOnlySectionStreak = 0;
+  let curHairlineStreak = 0;
+  const distinctSurfaceBuckets = new Set<number>();
+  for (const sec of mainSections) {
+    const secRect = sec.getBoundingClientRect();
+    if (secRect.height < 160) continue;
+    const secBg = color(getComputedStyle(sec).backgroundColor);
+    const effectiveBg = secBg.alpha >= 0.4 ? secBg : bg;
+    distinctSurfaceBuckets.add(Math.round(effectiveBg.brightness / 18));
+
+    const hasMedia = Array.from(sec.querySelectorAll("img, video, picture, canvas")).some((m) => {
+      const mr = m.getBoundingClientRect();
+      return visible(m) && mr.width >= 100 && mr.height >= 80;
+    });
+    const hasIcon = Array.from(sec.querySelectorAll("svg")).some((s) => {
+      const sr = s.getBoundingClientRect();
+      return visible(s) && sr.width >= 16 && sr.height >= 16;
+    });
+    const hasTonalCard = Array.from(sec.querySelectorAll("article, div, li")).some((child) => {
+      if (!visible(child)) return false;
+      const cr = child.getBoundingClientRect();
+      if (cr.width < 120 || cr.height < 60) return false;
+      const cbg = color(getComputedStyle(child).backgroundColor);
+      return cbg.alpha >= 0.45 && Math.abs(cbg.brightness - effectiveBg.brightness) >= 8;
+    });
+    const isSameBaseBg = Math.abs(effectiveBg.brightness - bg.brightness) < 10;
+    if (isSameBaseBg && !hasMedia && !hasIcon && !hasTonalCard) {
+      curHairlineStreak++;
+      if (curHairlineStreak > hairlineOnlySectionStreak) hairlineOnlySectionStreak = curHairlineStreak;
+    } else {
+      curHairlineStreak = 0;
+    }
+  }
+  const tonalSurfaceVarietyCount = distinctSurfaceBuckets.size;
+
   // Motion vitality check
   const interactives = Array.from(body.querySelectorAll("a[href], button, [role=button], .card, article")).filter(visible).slice(0, 40);
   let transitionedCount = 0;
@@ -871,6 +907,49 @@ function extractDesign({ fonts, mode }: { fonts: readonly string[]; mode: Surfac
     }
   }
 
+  // v6.0 Wave-3 Slop & Data-Viz Craft metrics
+  const photoCounts = new Map<string, number>();
+  for (const img of Array.from(document.images)) {
+    if (!visible(img) || img.closest("header, nav, footer")) continue;
+    const r = img.getBoundingClientRect();
+    if (r.width < 140 || r.height < 100) continue;
+    const key = (img.currentSrc || img.getAttribute("src") || "").split("?")[0].trim();
+    if (!key) continue;
+    photoCounts.set(key, (photoCounts.get(key) ?? 0) + 1);
+  }
+  const duplicatePhotoSamples = [...photoCounts.entries()]
+    .filter(([, count]) => count >= 2)
+    .map(([src, count]) => `${src.split("/").pop() ?? src} (×${count})`);
+  const duplicatePhotoSrcCount = duplicatePhotoSamples.length;
+
+  let italicHeadingCount = 0;
+  for (const hd of body.querySelectorAll("h1, h2")) {
+    if (!visible(hd)) continue;
+    const hasItalicSpan = Array.from(hd.querySelectorAll("em, i, span")).some((el) => {
+      if (!visible(el) || !text(el) || text(el) === text(hd)) return false;
+      return getComputedStyle(el).fontStyle === "italic";
+    });
+    if (hasItalicSpan) italicHeadingCount++;
+  }
+
+  let dataVizElementCount = 0;
+  for (const cv of document.querySelectorAll("canvas")) {
+    if (!visible(cv)) continue;
+    const r = cv.getBoundingClientRect();
+    if (r.width >= 180 && r.height >= 100) dataVizElementCount++;
+  }
+  for (const svgEl of document.querySelectorAll("svg")) {
+    if (!visible(svgEl) || svgEl.closest("header, nav, footer, button")) continue;
+    const r = svgEl.getBoundingClientRect();
+    if (r.width < 180 || r.height < 100) continue;
+    const primitives = svgEl.querySelectorAll("path, rect, circle, polyline, polygon, line").length;
+    if (svgEl.matches("[data-chart], [role=img]") || primitives >= 5) {
+      dataVizElementCount++;
+    }
+  }
+  const tabularNumsApplied = Array.from(body.querySelectorAll("body, table, td, th, [class*=kpi], [class*=metric], [class*=stat], [data-kpi]"))
+    .some((el) => /tabular-nums/i.test(getComputedStyle(el).fontVariantNumeric));
+
   const heroDark = effectiveHeroLum < 0.3;
   const polarity: DesignFingerprint["polarity"] =
     heroDark && !dark ? "color-blocked" : dark ? "dark" : "light";
@@ -900,6 +979,13 @@ function extractDesign({ fonts, mode }: { fonts: readonly string[]; mode: Surfac
       interactiveWithTransitionRatio,
       cssKeyframeCount,
       photoQualityIssues,
+      hairlineOnlySectionStreak,
+      tonalSurfaceVarietyCount,
+      duplicatePhotoSrcCount,
+      duplicatePhotoSamples,
+      italicHeadingCount,
+      dataVizElementCount,
+      tabularNumsApplied,
     },
   };
   return {

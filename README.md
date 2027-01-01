@@ -2,13 +2,21 @@
 
 **An open-source AI Design Director skillset, pre-code `DESIGN.md` linter, seeded Visual World sampler, Playwright + axe-core verifier, and blinded cross-vendor visual judge for non-designers.**
 
-![Version](https://img.shields.io/badge/version-4.0.0-111827)
+![Version](https://img.shields.io/badge/version-6.0.0-111827)
 ![Node](https://img.shields.io/badge/node-%3E%3D20.0.0-006838)
-![Tests](https://img.shields.io/badge/vitest-37%20passing-006838)
+![Tests](https://img.shields.io/badge/vitest-44%20passing-006838)
 ![Skill Size](https://img.shields.io/badge/SKILL.md-35%20lines-1d4ed8)
 ![License](https://img.shields.io/badge/license-MIT-4b5563)
 
-Give `noslop` a plain-English business outline — or pick a popular style directly via `/noslop style <preset>` (`npx noslop genome --style <id>`). Instead of chasing sterile `0/100` checklists or burying your coding agent in 1,000 lines of rules, **`noslop` v4.0 ("Taste-First Design Director")** puts **emotional congruence, cohesive art direction, breathing room, living motion, and blinded Taste Hillclimb loops** first — backed by deterministic Playwright + axe-core verification.
+Give `noslop` a plain-English business outline — or pick a popular style directly via `/noslop style <preset>` (`npx noslop genome --style <id>`). Instead of forcing one house look onto every product or burying your coding agent in 1,000 lines of rules, **`noslop` v6.0 ("Context-Adaptive Design Director")** routes architecture, visual proof, and motion intensity on **3 axes** (`archetype`, `proofClass`, `motionIntensity`), pairs **14 commercial-safe foundry typefaces**, adds Impeccable-style directional steering (`/noslop bolder|quieter|distill|animate|polish|harden`), and verifies every build with Playwright, `@axe-core/playwright`, Wave-3 & Data-Viz detectors, and blinded visual hillclimb loops.
+
+## What's New in v6.0
+
+- **3-Axis Context Router (`modules/archetypes.md`):** Classifies every brief across **4 Archetypes** (`story-brand`, `local-commerce`, `product-saas`, `workspace-dashboard`), **4 Proof Classes** (`photo-led`, `artifact-led`, `data-viz-led`, `editorial-led`), and **4 Motion Intensities** (`minimal`, `subtle`, `kinetic`, `choreographed`) — so analytics dashboards open directly into live SVG/Canvas charts while flagship brands get choreographed photography.
+- **14 Foundry Typeface Pairings & 8 Style Presets:** Expanded typography pool (including Fontshare `Cabinet Grotesk`, `Satoshi`, `Boska`, `Switzer`, `Sentient`, `General Sans`, `Clash Display`) + `human-care` style preset + `npx noslop inspire` curated inspiration directory.
+- **Directional Steering Commands (`modules/remix.md`):** Surgical refinement passes (`/noslop bolder`, `/noslop quieter`, `/noslop distill`, `/noslop animate`, `/noslop polish`, `/noslop harden`) and `--archetype` / `--ref` flags on `noslop genome`.
+- **Wave-3 & Data-Viz Detectors:** Deterministically catches `duplicate-photo-reuse`, `italic-heading-spam`, `hairline-text-monotony`, and `dashboard-viz-missing`, alongside `docs/DESIGN_CRAFT_PLAYBOOK.md` (synthesizing 37 design/motion/psychology breakdowns).
+- **Field-Verified Craft Upgrades (v6.0.0 Polish):** Encodes full-bleed `100svh` sticky-curtain heroes, WCAG-safe `opacity: 1` transform/clip-path scroll choreography, interactive expanding photo blades, 1-tap visual workbenches (replacing `<select>` walls), palette-graded Esri street mini-maps, sticky-filter editorial blogs with `#hash`-routed single-article readers, and zero-overlap CSS Grid mega-menus — validated across our 3-domain proof hub ([showcases/v6-cross-domain](showcases/v6-cross-domain/index.html)) and 7-page Gallagher Transport flagship build ([showcases/gallagher-transport-angellist](showcases/gallagher-transport-angellist/index.html) — `0` Gate 1 blockers, `0` axe violations, `0/100`–`4/100` Clean `A`/`A+` on `slop-detect`).
 
 ## Contents
 
@@ -113,6 +121,7 @@ Run `npx noslop genome --list-styles` or pick a proven aesthetic direction direc
 
 | Style ID | Aesthetic Direction | Best For |
 | :--- | :--- | :--- |
+| `human-care` | Sunlit warm alabaster, deep botanical slate, soft organic curves (16–24px), clean icons | Boutique hotels, clinics, spas, hospitality, wellness |
 | `warm-craft` | Warm linen, espresso ink, roasted terracotta/brass, organic warmth | Cafes, workshops, bakeries, boutiques, artisan brands |
 | `sunlit-editorial` | Sunlit chalk, deep pine ink, soft oat stone, calm breathing room | Physiotherapy, dental, clinics, wellness, hospitality |
 | `modern-enterprise` | Pure white, cool ice surfaces, maritime navy + brand primary | B2B logistics, finance, SaaS, dispatch, operations |

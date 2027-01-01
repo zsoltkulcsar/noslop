@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Gallagher Transport International</title>
+  <meta name="description" content="Founded in Portland, Oregon in 1990 with our Denver Home Office opened in 1997, Gallagher Transport International clears every U.S. port from six regional offices.">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/webp" href="./assets/intermodal-hub.webp" fetchpriority="high">
+  <link rel="stylesheet" href="./site.css">
+  <style>
+    .mega-guide-badge {
+      display: grid; place-items: center; width: 76px; height: 60px; border-radius: 8px;
+      background: var(--teal-deep); color: var(--accent-mint);
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em;
+    }
+
+
+    .band-head { max-width: 66ch; margin-bottom: 36px; }
+    .band-lead { margin: 12px 0 0; color: var(--ink-muted); font-size: 1.025rem; }
+
+    /* 3-Milestone Hairline History */
+    .milestone-item {
+      border-top: 2px solid var(--teal-deep); padding: 24px 0;
+    }
+    .milestone-year {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+    }
+    .milestone-item h3 { font-size: 1.25rem; color: var(--ink); margin-bottom: 10px; }
+    .milestone-item p { margin: 0; font-size: 0.95rem; color: var(--ink-muted); }
+
+    /* Principles */
+    .principle-item {
+      border-top: 1px solid var(--border-strong); padding: 24px 0;
+    }
+    .principle-item h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--ink); }
+    .principle-item p { margin: 0; color: var(--ink-muted); font-size: 0.95rem; }
+
+    /* Dark Regulated Industries Directory */
+    .industries-head {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
+      gap: 20px; margin-bottom: 32px;
+    }
+    .industries-head h2 { color: #FFFFFF; max-width: 24ch; }
+    .industries-head p { margin: 10px 0 0; color: var(--ink-on-dark-muted); max-width: 54ch; }
+    .industry-item {
+      border-top: 1px solid var(--teal-border); padding: 22px 0;
+    }
+    .industry-agencies {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-mint); margin-bottom: 8px;
+    }
+    .industry-item h3 { font-size: 1.1rem; color: #FFFFFF; margin-bottom: 6px; }
+    .industry-item p { margin: 0; font-size: 0.9125rem; color: var(--ink-on-dark-muted); }
+
+    .industries-foot {
+      margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--teal-border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .industries-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 600px) {
+      .hero-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body class="inner-cinematic">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand" href="index.html" aria-label="Gallagher Transport International — Home">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#12333B" stroke="rgba(255,255,255,0.22)"/>
+          <path d="M9 12.5H27M9 18H23.5M9 23.5H19" stroke="#5BE3B0" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="25.5" cy="23.5" r="2.75" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Gallagher Transport</span>
+          <span class="brand-sub">Est. 1990</span>
+        </span>
+      </a>
+
+      <nav class="nav-pill-shell" aria-label="Primary">
+        <button type="button" class="pill-trigger" data-mega="services" aria-expanded="false" aria-controls="mega-services">
+          Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button type="button" class="pill-trigger" data-mega="guides" aria-expanded="false" aria-controls="mega-guides">
+          Trade Guides
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a class="pill-link" href="about.html" aria-current="page">About</a>
+        <a class="pill-link" href="offices.html">Offices</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="tel:3033651000" class="header-tel">303-365-1000</a>
+        <a href="offices.html#quote" class="btn btn-nav-cta">Request a quote</a>
+      </div>
+
+      <div class="mobile-controls">
+        <a href="tel:3033651000" class="mobile-call-btn">Call</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
+    </div>
+
+    <!-- Expandable Mega-Menu Host (Zero <img> tags — crisp geometric SVG emblems only) -->
+    <div class="mega-host">
+      <!-- Mega-Menu 1: 3 Core Services + Slim Utility Bar -->
+      <div class="mega-panel" id="mega-services" data-mega-panel="services" hidden aria-hidden="true">
+        <div class="mega-services-grid">
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>U.S. Customs Brokerage</h3>
+              <p class="mega-service-desc">Licensed CBP clearance across every U.S. ocean, air, and land port via Remote Location Filing.</p>
+              <ul class="mega-service-bullets">
+                <li>ISF 10+2 &amp; Continuous Bonds</li>
+                <li>FDA, EPA, USDA &amp; DOT Releases</li>
+                <li>Duty Drawback &amp; HTS Audits</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="customs-brokerage.html">Explore Customs Brokerage <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7-5H9L2 8z"/><path d="M12 3v19"/><path d="M2 12h20"/></svg>
+              </div>
+              <h3>Global Freight &amp; Logistics</h3>
+              <p class="mega-service-desc">Door-to-door ocean, air, and inland transport tied directly to your customs release file.</p>
+              <ul class="mega-service-bullets">
+                <li>Ocean FCL &amp; Consolidated LCL</li>
+                <li>Priority Global Air Cargo</li>
+                <li>Port Drayage, Rail &amp; Warehousing</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="freight-forwarding.html">Explore Freight &amp; Logistics <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10"/><path d="M7 13h6"/><circle cx="16.5" cy="14.5" r="2"/></svg>
+              </div>
+              <h3>All-Risk Cargo Insurance</h3>
+              <p class="mega-service-desc">Warehouse-to-warehouse marine, air, and ground transit protection beyond carrier weight caps.</p>
+              <ul class="mega-service-bullets">
+                <li>CIF + 10% Full Landed Value</li>
+                <li>General Average Protection</li>
+                <li>Direct Broker Claims Support</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="cargo-insurance.html">Explore Cargo Insurance <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+
+        <div class="mega-utility-bar">
+          <span class="mega-utility-label">Interactive Trade Tools</span>
+          <div class="mega-utility-links">
+            <a class="mega-utility-link" href="index.html#trade-map">U.S. Port Map <span aria-hidden="true">&rarr;</span></a>
+            <a class="mega-utility-link" href="index.html#readiness">10-Second Shipment Readiness Check <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mega-Menu 2: All 6 Long-Form Trade Guides + Right Summary Panel -->
+      <div class="mega-panel" id="mega-guides" data-mega-panel="guides" hidden aria-hidden="true">
+        <div class="mega-guides-layout">
+          <div class="mega-col">
+            <p class="mega-col-title">Customs &amp; Compliance</p>
+            <a class="mega-item" href="guides.html#isf-10-2">
+              <strong>ISF 10+2 Filing Rules</strong>
+              <span>24-hour ocean pre-lading elements &amp; penalties</span>
+            </a>
+            <a class="mega-item" href="guides.html#customs-bonds">
+              <strong>Customs Bonds Explained</strong>
+              <span>Continuous annual vs. single-entry breakeven</span>
+            </a>
+            <a class="mega-item" href="guides.html#fda-pga">
+              <strong>FDA, EPA &amp; DOT Holds</strong>
+              <span>Prior Notice and Partner Agency release steps</span>
+            </a>
+          </div>
+
+          <div class="mega-col">
+            <p class="mega-col-title">Trade &amp; Operations</p>
+            <a class="mega-item" href="guides.html#duty-drawback">
+              <strong>Duty Drawback Claims</strong>
+              <span>Reclaim up to 99% of duties on exported goods</span>
+            </a>
+            <a class="mega-item" href="guides.html#incoterms">
+              <strong>Incoterms 2020 Guide</strong>
+              <span>EXW, FOB, CIF, and DDP cost &amp; risk boundaries</span>
+            </a>
+            <a class="mega-item" href="guides.html#marine-vessels">
+              <strong>Marine &amp; Fishing Vessels</strong>
+              <span>Yacht imports, vessel bonds &amp; PNW port rules</span>
+            </a>
+          </div>
+
+          <div class="mega-guides-summary">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </div>
+              <h3>Broker-Written Trade Library</h3>
+              <p>Six practical U.S. import playbooks maintained by our licensed compliance desks since 1990.</p>
+            </div>
+            <div class="mega-summary-actions">
+              <a class="mega-summary-btn mega-summary-btn-primary" href="guides.html">Browse all 6 trade guides <span aria-hidden="true">&rarr;</span></a>
+              <a class="mega-summary-btn mega-summary-btn-secondary" href="offices.html#quote">Ask a licensed broker <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <div class="mobile-drawer-body">
+          <div>
+            <p class="mob-group-title">Services</p>
+            <div class="mob-links">
+              <a href="customs-brokerage.html">U.S. Customs Brokerage</a>
+              <a href="freight-forwarding.html">Global Freight &amp; Logistics</a>
+              <a href="cargo-insurance.html">All-Risk Cargo Insurance</a>
+              <a href="index.html#trade-map">U.S. Port Map</a>
+              <a href="index.html#readiness">10-Second Shipment Readiness Check</a>
+            </div>
+          </div>
+          <div>
+            <p class="mob-group-title">Trade Guides</p>
+            <div class="mob-links">
+              <a href="guides.html">Browse All 6 Trade Guides</a>
+              <a href="guides.html#isf-10-2">ISF 10+2 Filing Rules</a>
+              <a href="guides.html#customs-bonds">Customs Bonds Explained</a>
+              <a href="guides.html#fda-pga">FDA, EPA &amp; DOT Holds</a>
+              <a href="guides.html#duty-drawback">Duty Drawback Claims</a>
+              <a href="guides.html#incoterms">Incoterms 2020 Guide</a>
+              <a href="guides.html#marine-vessels">Marine &amp; Fishing Vessels</a>
+            </div>
+          </div>
+          <div>
+            <p class="mob-group-title">Company</p>
+            <div class="mob-links">
+              <a href="about.html">About Gallagher (Est. 1990)</a>
+              <a href="offices.html">Six U.S. Offices</a>
+              <a href="offices.html#quote">Request a Quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="mega-backdrop" id="megaBackdrop" aria-hidden="true"></div>
+
+  <main id="main">
+    <section class="inner-hero-cinematic dark-surface">
+      <div class="inner-hero-bg">
+        <picture>
+          <source srcset="./assets/intermodal-hub.webp" type="image/webp">
+          <img
+            src="./assets/intermodal-hub.jpg"
+            alt="Aerial view of a cargo freighter aircraft beside an intermodal rail container yard and logistics warehouses with Rocky Mountain foothills in the background"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+          >
+        </picture>
+      </div>
+      <div class="inner-hero-scrim" data-scrim="true" aria-hidden="true"></div>
+      <div class="container inner-hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">About Us</span>
+        </nav>
+
+        <p class="kicker">Gallagher Transport International · Est. 1990</p>
+        <h1>Over three decades of U.S. customs expertise, built on personal accountability.</h1>
+        <p class="hero-lead">
+          Founded in Portland, Oregon in 1990 and headquartered in Denver, Colorado since 1997, Gallagher Transport International pairs licensed U.S. customs brokerage with global freight forwarding from six regional U.S. offices.
+        </p>
+        <div class="hero-actions">
+          <a href="offices.html" class="btn btn-mint">
+            View all 6 U.S. offices <span class="arr" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="offices.html#quote" class="btn btn-outline-light">Request a free quote</a>
+        </div>
+        <div class="inner-hero-meta" aria-label="Verified company milestones">
+          <span>Founded 1990 · Portland, OR</span>
+          <span>Denver Home Office · 1997</span>
+          <span>Clearing Every U.S. Port</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="stone-sheet">
+      <!-- Band 1: 3-Milestone Hairline History -->
+      <section class="sheet-band" aria-labelledby="history-heading">
+        <div class="container">
+          <div class="band-head">
+            <p class="kicker">Company History</p>
+            <h2 id="history-heading">Built steadily around U.S. importers and exporters since 1990</h2>
+            <p class="band-lead">
+              Every expansion was shaped around putting licensed brokers and freight coordinators closer to the ports and inland hubs our clients rely on.
+            </p>
+          </div>
+
+          <div class="hairline-grid-3">
+            <article class="milestone-item">
+              <span class="milestone-year">1990 · Pacific Northwest</span>
+              <h3>Founded in Portland, Oregon</h3>
+              <p>Established in 1990 to deliver hands-on U.S. customs clearance, Pacific Northwest maritime and fishing vessel expertise, and responsive importer guidance.</p>
+            </article>
+
+            <article class="milestone-item">
+              <span class="milestone-year">1997 · Mountain West HQ</span>
+              <h3>Denver Home Office Opens</h3>
+              <p>Opened our Denver, Colorado Home Office to support inland air cargo, rail intermodal, accounting, and nationwide Remote Location Filing for importers across the U.S.</p>
+            </article>
+
+            <article class="milestone-item">
+              <span class="milestone-year">Today · Nationwide Desk</span>
+              <h3>Six U.S. Offices Clearing Every Port</h3>
+              <p>Regional teams in Denver, Los Angeles, Portland/PNW, Houston, San Francisco, and St. Louis clear ocean, air, and border freight at every U.S. port of entry.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 2: Direct Broker Accountability Principles -->
+      <section class="sheet-band" aria-labelledby="principles-heading">
+        <div class="container">
+          <div class="band-head">
+            <p class="kicker">Direct Broker Accountability</p>
+            <h2 id="principles-heading">How our regional desks keep shipments moving</h2>
+            <p class="band-lead">
+              When cargo is approaching port or flagged by a federal agency, you need a licensed specialist who knows your file—not an anonymous ticket queue.
+            </p>
+          </div>
+
+          <div class="hairline-grid-2">
+            <article class="principle-item">
+              <h3>Direct regional phone lines</h3>
+              <p>Call Denver, Los Angeles, Portland/PNW, Houston, San Francisco, or St. Louis directly to reach the brokerage and forwarding staff handling your entry.</p>
+            </article>
+
+            <article class="principle-item">
+              <h3>Pre-arrival document review</h3>
+              <p>We review commercial invoices, HTS tariff classifications, ISF 10+2 fields, and agency codes before cargo departs origin so surprises do not surface at discharge.</p>
+            </article>
+
+            <article class="principle-item">
+              <h3>Customs and freight under one roof</h3>
+              <p>Pairing international forwarding with in-house brokerage aligns arrival notices, CBP releases, delivery orders, and drayage schedules on a single file.</p>
+            </article>
+
+            <article class="principle-item">
+              <h3>Nationwide Remote Location Filing</h3>
+              <p>Even if your shipment enters through an East Coast, Gulf, or border port, our licensed team files electronic CBP entries nationwide with consistent standards.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 3: Regulated Industries Directory -->
+      <section class="sheet-band" aria-labelledby="industries-heading">
+        <div class="container">
+          <div class="sheet-card-dark dark-surface">
+            <div class="industries-head">
+              <div>
+                <p class="kicker">Regulated Industries</p>
+                <h2 id="industries-heading">Specialized clearances across federal partner agencies</h2>
+                <p>Beyond standard commercial cargo, our brokers manage complex Partner Government Agency filings and maritime clearances every week.</p>
+              </div>
+              <a href="offices.html#quote" class="btn btn-mint">Discuss your commodity <span class="arr" aria-hidden="true">&rarr;</span></a>
+            </div>
+
+            <div class="hairline-grid-3">
+              <article class="industry-item">
+                <span class="industry-agencies">FDA · USDA · Prior Notice</span>
+                <h3>Food, Beverage &amp; Perishables</h3>
+                <p>Temperature-sensitive air and ocean food imports, FDA facility verification, Prior Notice, and cold-chain coordination.</p>
+              </article>
+
+              <article class="industry-item">
+                <span class="industry-agencies">FDA · Device Listing</span>
+                <h3>Medical &amp; Specialty Equipment</h3>
+                <p>Diagnostic hardware, medical devices, and healthcare supplies requiring FDA establishment and product code validation.</p>
+              </article>
+
+              <article class="industry-item">
+                <span class="industry-agencies">EPA · DOT · NHTSA</span>
+                <h3>Vehicles, Engines &amp; Machinery</h3>
+                <p>Industrial machinery, off-road engines, and vehicles requiring EPA 3520 forms, DOT declarations, and TSCA review.</p>
+              </article>
+
+              <article class="industry-item">
+                <span class="industry-agencies">TTB · COLA · FDA</span>
+                <h3>Wine, Beer &amp; Spirits</h3>
+                <p>Commercial beverage alcohol imports aligning TTB importer permits, COLA label approvals, and federal excise filings.</p>
+              </article>
+
+              <article class="industry-item">
+                <span class="industry-agencies">CBP · USCG · Maritime</span>
+                <h3>Marine &amp; Fishing Vessels</h3>
+                <p>Pacific Northwest and nationwide commercial fishing vessel clearances, vessel repairs, marine gear, and watercraft imports.</p>
+              </article>
+
+              <article class="industry-item">
+                <span class="industry-agencies">CBP · HTS · Origin</span>
+                <h3>Apparel, Consumer &amp; Industrial</h3>
+                <p>High-SKU retail, textiles, hardware, and manufacturing components cleared cleanly with duty optimization and compliance checks.</p>
+              </article>
+            </div>
+
+            <div class="industries-foot">
+              <div class="industries-pills">
+                <a href="guides.html#fda-pga" class="guide-ref-pill">Read FDA &amp; PGA compliance guide <span aria-hidden="true">&rarr;</span></a>
+                <a href="guides.html#marine-vessels" class="guide-ref-pill">Read Marine &amp; Fishing Vessel guide <span aria-hidden="true">&rarr;</span></a>
+              </div>
+              <a href="tel:3033651000" class="btn btn-outline-light">Call Denver HQ: 303-365-1000</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-statement">
+          <h2>Direct U.S. customs clearance from six regional offices.</h2>
+          <div class="footer-cta-row">
+            <a href="offices.html#quote" class="btn btn-mint">Request a quote <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a href="tel:3033651000" class="btn btn-outline-light">Call 303-365-1000</a>
+          </div>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <p class="footer-col-title">Services</p>
+            <ul class="footer-list">
+              <li><a href="customs-brokerage.html">Customs Brokerage</a></li>
+              <li><a href="freight-forwarding.html">Freight Forwarding</a></li>
+              <li><a href="cargo-insurance.html">Cargo Insurance</a></li>
+              <li><a href="offices.html#quote">Free Quote</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Trade Guides</p>
+            <ul class="footer-list">
+              <li><a href="guides.html">All Trade Guides</a></li>
+              <li><a href="guides.html#isf-10-2">ISF 10+2 Filing</a></li>
+              <li><a href="guides.html#customs-bonds">Customs Bonds</a></li>
+              <li><a href="guides.html#incoterms">Incoterms 2020</a></li>
+              <li><a href="guides.html#fda-pga">FDA &amp; PGA Clearances</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Company</p>
+            <ul class="footer-list">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="offices.html">Six U.S. Offices</a></li>
+              <li><a href="index.html#trade-map">U.S. Trade Map</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Direct Desks</p>
+            <ul class="footer-list">
+              <li><a href="tel:3033651000">Denver HQ · 303-365-1000</a></li>
+              <li><a href="tel:3103223228">Los Angeles · 310-322-3228</a></li>
+              <li><a href="tel:5032558101">Portland · 503-255-8101</a></li>
+              <li><a href="tel:2814459779">Houston · 281-445-9779</a></li>
+              <li><a href="mailto:info@gallaghertransport.com">info@gallaghertransport.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 1990–2026 Gallagher Transport International, Inc. Licensed U.S. Customs Broker &amp; Freight Forwarder.</span>
+        <span>Denver Home Office · 4700 Oakland Street, Suite 140, Denver, CO 80239</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site.js"></script>
+</body>
+</html>

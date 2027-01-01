@@ -1,10 +1,10 @@
 {
-  "version": "4.0.0",
+  "version": "6.0.0",
   "skillBudget": {
     "maxSkillLines": 65,
     "targetSkillLines": 45,
-    "maxConditionalModules": 2,
-    "allowedModules": ["verify.md", "remix.md"]
+    "maxConditionalModules": 3,
+    "allowedModules": ["archetypes.md", "verify.md", "remix.md"]
   },
   "routingCases": [
     {

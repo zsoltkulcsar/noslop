@@ -26,7 +26,7 @@ export function buildCompareDiff(
   const afterAdv = new Set(after.advisories.map((a) => a.id));
 
   return {
-    version: "4.0.0",
+    version: "6.0.0",
     mode: after.mode,
     timestamp: new Date().toISOString(),
     before,

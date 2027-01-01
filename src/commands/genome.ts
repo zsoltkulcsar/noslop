@@ -1,11 +1,13 @@
 import { formatGenomeTable, listPopularStyles, sampleGenomes } from "../genome/sampler.js";
-import type { ProofClass, SurfaceMode } from "../types.js";
+import type { ArchetypeId, ProofClass, SurfaceMode } from "../types.js";
 
 export interface GenomeCommandOptions {
   brief?: string;
   mode?: SurfaceMode;
+  archetype?: ArchetypeId;
   proof?: Exclude<ProofClass, "auto">;
   style?: string;
+  ref?: string;
   listStyles?: boolean;
   count?: number;
   excludeLast?: boolean;
@@ -36,8 +38,10 @@ export function runGenomeCommand(options: GenomeCommandOptions): void {
   const genomes = sampleGenomes({
     brief: options.brief,
     mode: options.mode ?? "persuade",
+    archetype: options.archetype,
     proofClass: options.proof,
     style: options.style,
+    referenceHint: options.ref,
     count: options.count ?? 3,
     excludeLast: options.excludeLast ?? false,
     seedOverride: options.seed,

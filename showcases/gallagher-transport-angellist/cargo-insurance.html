@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All-Risk Cargo Insurance | Gallagher Transport International</title>
+  <meta name="description" content="All-Risk marine, air, and inland cargo insurance through Gallagher Transport International. Compare statutory carrier liability limits against real cargo value.">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/webp" href="./assets/air-cargo-load.webp" fetchpriority="high">
+  <link rel="stylesheet" href="./site.css">
+  <style>
+    .mega-guide-badge {
+      display: grid; place-items: center; width: 76px; height: 60px; border-radius: 8px;
+      background: var(--teal-deep); color: var(--accent-mint);
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em;
+    }
+
+
+    .band-head { max-width: 66ch; margin-bottom: 36px; }
+    .band-lead { margin: 12px 0 0; color: var(--ink-muted); font-size: 1.025rem; }
+
+    /* Interactive Exposure Estimator */
+    .estimator-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 28px; align-items: stretch;
+    }
+    .est-group { margin-bottom: 24px; }
+    .est-group:last-child { margin-bottom: 0; }
+    .est-label-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      margin-bottom: 8px;
+    }
+    .est-label {
+      font-family: var(--font-display); font-size: 0.9375rem; font-weight: 600; color: var(--ink);
+    }
+    .est-value-pill {
+      font-family: var(--font-mono); font-size: 0.875rem; font-weight: 500; color: var(--accent);
+    }
+    .est-input {
+      width: 100%; min-height: 46px; padding: 10px 14px;
+      border-radius: 10px; border: 1px solid var(--border-strong); background: var(--stone-canvas);
+      font-family: var(--font-mono); font-size: 1rem; color: var(--ink);
+    }
+    .est-input:focus { border-color: var(--accent); background: #FFFFFF; }
+    .est-range {
+      width: 100%; margin-top: 6px; accent-color: var(--accent); cursor: pointer; min-height: 44px;
+    }
+    .est-hint { margin: 6px 0 0; font-size: 0.825rem; color: var(--ink-muted); }
+
+    .mode-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .mode-pill {
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+      min-height: 58px; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: #FFFFFF; color: var(--ink);
+      cursor: pointer; text-align: left;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .mode-pill:hover { border-color: var(--ink); background: var(--stone-tint); }
+    .mode-pill strong { font-family: var(--font-display); font-size: 0.9rem; line-height: 1.2; }
+    .mode-pill small { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); margin-top: 2px; }
+    .mode-pill[aria-pressed="true"] {
+      background: var(--teal-deep); border-color: var(--teal-deep); color: #FFFFFF;
+    }
+    .mode-pill[aria-pressed="true"] small { color: var(--accent-mint); }
+
+    /* Dark comparison output */
+    .est-output { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+    .est-gap-headline { padding-bottom: 20px; border-bottom: 1px solid var(--teal-border); }
+    .est-gap-label {
+      font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--ink-on-dark-muted);
+    }
+    .est-gap-amount {
+      font-family: var(--font-display); font-size: clamp(2.1rem, 4vw, 3rem); font-weight: 700;
+      color: var(--accent-mint); line-height: 1.05; margin: 6px 0 8px;
+    }
+    .est-gap-sub { margin: 0; font-size: 0.9125rem; color: var(--ink-on-dark-muted); }
+
+    .bar-stack { display: grid; gap: 18px; }
+    .bar-item-head {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      margin-bottom: 7px; font-size: 0.9rem;
+    }
+    .bar-item-head span { color: var(--ink-on-dark-muted); }
+    .bar-item-head strong { font-family: var(--font-mono); color: #FFFFFF; font-size: 0.9375rem; }
+    .bar-track {
+      height: 10px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 999px; transition: width 240ms var(--ease);
+    }
+    .bar-carrier { background: var(--accent-cyan); }
+    .bar-gap { background: #F59E0B; }
+    .bar-allrisk { background: var(--accent-mint); }
+
+    .est-disclaimer {
+      margin: 0; font-size: 0.8rem; color: #9BB8BF; line-height: 1.5;
+      padding-top: 14px; border-top: 1px solid var(--teal-border);
+    }
+    .est-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Open 3-column hairline coverage overview */
+    .coverage-item {
+      border-top: 1px solid var(--border-strong); padding: 24px 0;
+    }
+    .coverage-tag {
+      display: inline-block; margin-bottom: 8px;
+      font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--accent);
+    }
+    .coverage-item h3 { font-size: 1.1875rem; margin-bottom: 8px; color: var(--ink); }
+    .coverage-item p { margin: 0; color: var(--ink-muted); font-size: 0.95rem; }
+    .ref-row {
+      margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-light);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    }
+    .ref-row-label { font-size: 0.9rem; color: var(--ink-muted); font-weight: 500; margin-right: 4px; }
+
+    @media (max-width: 1080px) {
+      .estimator-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .mode-pills { grid-template-columns: 1fr; }
+      .hero-actions .btn, .est-cta-row .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body class="inner-cinematic">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand" href="index.html" aria-label="Gallagher Transport International — Home">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#12333B" stroke="rgba(255,255,255,0.22)"/>
+          <path d="M9 12.5H27M9 18H23.5M9 23.5H19" stroke="#5BE3B0" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="25.5" cy="23.5" r="2.75" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Gallagher Transport</span>
+          <span class="brand-sub">Est. 1990</span>
+        </span>
+      </a>
+
+      <nav class="nav-pill-shell" aria-label="Primary">
+        <button type="button" class="pill-trigger is-current" data-mega="services" aria-expanded="false" aria-controls="mega-services">
+          Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button type="button" class="pill-trigger" data-mega="guides" aria-expanded="false" aria-controls="mega-guides">
+          Trade Guides
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a class="pill-link" href="about.html">About</a>
+        <a class="pill-link" href="offices.html">Offices</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="tel:3033651000" class="header-tel">303-365-1000</a>
+        <a href="offices.html#quote" class="btn btn-nav-cta">Request a quote</a>
+      </div>
+
+      <div class="mobile-controls">
+        <a href="tel:3033651000" class="mobile-call-btn">Call</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
+    </div>
+
+    <!-- Expandable Mega-Menu Host (Zero <img> tags — crisp geometric SVG emblems only) -->
+    <div class="mega-host">
+      <!-- Mega-Menu 1: 3 Core Services + Slim Utility Bar -->
+      <div class="mega-panel" id="mega-services" data-mega-panel="services" hidden aria-hidden="true">
+        <div class="mega-services-grid">
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>U.S. Customs Brokerage</h3>
+              <p class="mega-service-desc">Licensed CBP clearance across every U.S. ocean, air, and land port via Remote Location Filing.</p>
+              <ul class="mega-service-bullets">
+                <li>ISF 10+2 &amp; Continuous Bonds</li>
+                <li>FDA, EPA, USDA &amp; DOT Releases</li>
+                <li>Duty Drawback &amp; HTS Audits</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="customs-brokerage.html">Explore Customs Brokerage <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7-5H9L2 8z"/><path d="M12 3v19"/><path d="M2 12h20"/></svg>
+              </div>
+              <h3>Global Freight &amp; Logistics</h3>
+              <p class="mega-service-desc">Door-to-door ocean, air, and inland transport tied directly to your customs release file.</p>
+              <ul class="mega-service-bullets">
+                <li>Ocean FCL &amp; Consolidated LCL</li>
+                <li>Priority Global Air Cargo</li>
+                <li>Port Drayage, Rail &amp; Warehousing</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="freight-forwarding.html">Explore Freight &amp; Logistics <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10"/><path d="M7 13h6"/><circle cx="16.5" cy="14.5" r="2"/></svg>
+              </div>
+              <h3>All-Risk Cargo Insurance</h3>
+              <p class="mega-service-desc">Warehouse-to-warehouse marine, air, and ground transit protection beyond carrier weight caps.</p>
+              <ul class="mega-service-bullets">
+                <li>CIF + 10% Full Landed Value</li>
+                <li>General Average Protection</li>
+                <li>Direct Broker Claims Support</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="cargo-insurance.html">Explore Cargo Insurance <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+
+        <div class="mega-utility-bar">
+          <span class="mega-utility-label">Interactive Trade Tools</span>
+          <div class="mega-utility-links">
+            <a class="mega-utility-link" href="index.html#trade-map">U.S. Port Map <span aria-hidden="true">&rarr;</span></a>
+            <a class="mega-utility-link" href="index.html#readiness">10-Second Shipment Readiness Check <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mega-Menu 2: All 6 Long-Form Trade Guides + Right Summary Panel -->
+      <div class="mega-panel" id="mega-guides" data-mega-panel="guides" hidden aria-hidden="true">
+        <div class="mega-guides-layout">
+          <div class="mega-col">
+            <p class="mega-col-title">Customs &amp; Compliance</p>
+            <a class="mega-item" href="guides.html#isf-10-2">
+              <strong>ISF 10+2 Filing Rules</strong>
+              <span>24-hour ocean pre-lading elements &amp; penalties</span>
+            </a>
+            <a class="mega-item" href="guides.html#customs-bonds">
+              <strong>Customs Bonds Explained</strong>
+              <span>Continuous annual vs. single-entry breakeven</span>
+            </a>
+            <a class="mega-item" href="guides.html#fda-pga">
+              <strong>FDA, EPA &amp; DOT Holds</strong>
+              <span>Prior Notice and Partner Agency release steps</span>
+            </a>
+          </div>
+
+          <div class="mega-col">
+            <p class="mega-col-title">Trade &amp; Operations</p>
+            <a class="mega-item" href="guides.html#duty-drawback">
+              <strong>Duty Drawback Claims</strong>
+              <span>Reclaim up to 99% of duties on exported goods</span>
+            </a>
+            <a class="mega-item" href="guides.html#incoterms">
+              <strong>Incoterms 2020 Guide</strong>
+              <span>EXW, FOB, CIF, and DDP cost &amp; risk boundaries</span>
+            </a>
+            <a class="mega-item" href="guides.html#marine-vessels">
+              <strong>Marine &amp; Fishing Vessels</strong>
+              <span>Yacht imports, vessel bonds &amp; PNW port rules</span>
+            </a>
+          </div>
+
+          <div class="mega-guides-summary">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </div>
+              <h3>Broker-Written Trade Library</h3>
+              <p>Six practical U.S. import playbooks maintained by our licensed compliance desks since 1990.</p>
+            </div>
+            <div class="mega-summary-actions">
+              <a class="mega-summary-btn mega-summary-btn-primary" href="guides.html">Browse all 6 trade guides <span aria-hidden="true">&rarr;</span></a>
+              <a class="mega-summary-btn mega-summary-btn-secondary" href="offices.html#quote">Ask a licensed broker <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <div class="mobile-drawer-body">
+          <div>
+            <p class="mob-group-title">Services</p>
+            <div class="mob-links">
+              <a href="customs-brokerage.html">U.S. Customs Brokerage</a>
+              <a href="freight-forwarding.html">Global Freight &amp; Logistics</a>
+              <a href="cargo-insurance.html">All-Risk Cargo Insurance</a>
+              <a href="index.html#trade-map">U.S. Port Map</a>
+              <a href="index.html#readiness">10-Second Shipment Readiness Check</a>
+            </div>
+          </div>
+          <div>
+            <p class="mob-group-title">Trade Guides</p>
+            <div class="mob-links">
+              <a href="guides.html">Browse All 6 Trade Guides</a>
+              <a href="guides.html#isf-10-2">ISF 10+2 Filing Rules</a>
+              <a href="guides.html#customs-bonds">Customs Bonds Explained</a>
+              <a href="guides.html#fda-pga">FDA, EPA &amp; DOT Holds</a>
+              <a href="guides.html#duty-drawback">Duty Drawback Claims</a>
+              <a href="guides.html#incoterms">Incoterms 2020 Guide</a>
+              <a href="guides.html#marine-vessels">Marine &amp; Fishing Vessels</a>
+            </div>
+          </div>
+          <div>
+            <p class="mob-group-title">Company</p>
+            <div class="mob-links">
+              <a href="about.html">About Gallagher (Est. 1990)</a>
+              <a href="offices.html">Six U.S. Offices</a>
+              <a href="offices.html#quote">Request a Quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="mega-backdrop" id="megaBackdrop" aria-hidden="true"></div>
+
+  <main id="main">
+    <section class="inner-hero-cinematic dark-surface">
+      <div class="inner-hero-bg">
+        <picture>
+          <source srcset="./assets/air-cargo-load.webp" type="image/webp">
+          <img
+            src="./assets/air-cargo-load.jpg"
+            alt="Air cargo crew securing high-value freight pallets beside a wide-body freighter nose bay"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+          >
+        </picture>
+      </div>
+      <div class="inner-hero-scrim" data-scrim="true" aria-hidden="true"></div>
+      <div class="container inner-hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Cargo Insurance</span>
+        </nav>
+
+        <p class="kicker">All-Risk Marine &amp; Air Cargo Coverage</p>
+        <h1>Close the gap between carrier liability and real cargo value.</h1>
+        <p class="hero-lead">
+          Standard ocean, air, and trucking liability caps protect carriers—not your balance sheet. Add warehouse-to-warehouse All-Risk cargo insurance directly through the same desk managing your shipment.
+        </p>
+        <div class="hero-actions">
+          <a href="offices.html?service=insurance#quote" class="btn btn-mint">
+            Quote cargo insurance <span class="arr" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="tel:3033651000" class="btn btn-outline-light">Call Denver HQ: 303-365-1000</a>
+        </div>
+        <div class="inner-hero-meta" aria-label="Cargo insurance highlights">
+          <span>Ocean, Air &amp; Ground Coverage</span>
+          <span>General Average Protection</span>
+          <span>Single-Shipment or Open Policy</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="stone-sheet">
+      <!-- Band 1: Interactive Carrier Liability vs. All-Risk Estimator -->
+      <section id="liability-estimator" class="sheet-band" aria-labelledby="estimator-heading">
+        <div class="container">
+          <div class="band-head">
+            <p class="kicker">Interactive Exposure Estimator</p>
+            <h2 id="estimator-heading">Carrier Liability vs. All-Risk Protection</h2>
+            <p class="band-lead">
+              Enter your commercial shipment value and transport mode to compare statutory carrier liability ceilings against an uninsured exposure gap.
+            </p>
+          </div>
+
+          <div class="estimator-grid">
+            <div class="sheet-card-white">
+              <div class="est-group">
+                <div class="est-label-row">
+                  <label for="cargoValueInput" class="est-label">Commercial Shipment Value (USD)</label>
+                  <span class="est-value-pill" id="cargoValueLabel">$85,000</span>
+                </div>
+                <input type="number" id="cargoValueInput" class="est-input" min="1000" max="2000000" step="1000" value="85000">
+                <input type="range" id="cargoValueRange" class="est-range" min="5000" max="500000" step="5000" value="85000" aria-label="Adjust shipment value">
+                <p class="est-hint">Use your commercial invoice plus international freight cost (CIF value).</p>
+              </div>
+
+              <div class="est-group">
+                <p class="est-label" style="margin: 0 0 10px;">Transport Mode &amp; Statutory Cap</p>
+                <div class="mode-pills" role="group" aria-label="Select transport mode">
+                  <button type="button" class="mode-pill" data-ins-mode="ocean" aria-pressed="true">
+                    <strong>Ocean</strong>
+                    <small>COGSA $500/pkg</small>
+                  </button>
+                  <button type="button" class="mode-pill" data-ins-mode="air" aria-pressed="false">
+                    <strong>Air Freight</strong>
+                    <small>Montreal ~$26/kg</small>
+                  </button>
+                  <button type="button" class="mode-pill" data-ins-mode="ground" aria-pressed="false">
+                    <strong>Ground</strong>
+                    <small>Domestic ~$1.10/kg</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="est-group">
+                <div class="est-label-row">
+                  <label for="unitCountInput" class="est-label" id="unitCountLabel">Number of Packages / Pallets</label>
+                  <span class="est-value-pill" id="unitCountPill">12 pkgs</span>
+                </div>
+                <input type="number" id="unitCountInput" class="est-input" min="1" max="50000" step="1" value="12">
+                <p class="est-hint" id="unitCountHint">U.S. COGSA limits ocean carrier liability to $500 per customary freight unit unless excess value is declared.</p>
+              </div>
+            </div>
+
+            <div class="sheet-card-dark dark-surface est-output" aria-live="polite">
+              <div class="est-gap-headline">
+                <span class="est-gap-label">Estimated Uninsured Exposure Gap</span>
+                <div class="est-gap-amount" id="gapAmount">$79,000</div>
+                <p class="est-gap-sub" id="gapSub">
+                  Under Ocean COGSA ($500/pkg), carrier liability is capped near 7% of shipment value—and only if carrier negligence is proven.
+                </p>
+              </div>
+
+              <div class="bar-stack">
+                <div>
+                  <div class="bar-item-head">
+                    <span id="carrierCapTitle">Estimated Ocean COGSA Cap</span>
+                    <strong id="carrierCapVal">$6,000</strong>
+                  </div>
+                  <div class="bar-track" aria-hidden="true">
+                    <div class="bar-fill bar-carrier" id="carrierBar" style="width: 7%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="bar-item-head">
+                    <span>Uninsured Exposure Gap</span>
+                    <strong id="gapBarVal">$79,000</strong>
+                  </div>
+                  <div class="bar-track" aria-hidden="true">
+                    <div class="bar-fill bar-gap" id="gapBar" style="width: 93%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="bar-item-head">
+                    <span>All-Risk Policy Coverage (110% CIF Basis)</span>
+                    <strong id="allRiskVal">$93,500</strong>
+                  </div>
+                  <div class="bar-track" aria-hidden="true">
+                    <div class="bar-fill bar-allrisk" id="allRiskBar" style="width: 100%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="est-cta-row">
+                  <a href="offices.html?service=insurance#quote" class="btn btn-mint">
+                    Request All-Risk quote <span class="arr" aria-hidden="true">&rarr;</span>
+                  </a>
+                  <a href="tel:3033651000" class="btn btn-outline-light">Call 303-365-1000</a>
+                </div>
+                <p class="est-disclaimer" style="margin-top: 16px;">
+                  Illustrative statutory comparison only. Actual carrier limits depend on bill of lading terms, SDR exchange rates, and applicable conventions. Policy terms govern coverage.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 2: Open 3-Column Hairline Coverage & Claims Overview -->
+      <section class="sheet-band" aria-labelledby="coverage-heading">
+        <div class="container">
+          <div class="band-head">
+            <p class="kicker">Coverage &amp; Claims</p>
+            <h2 id="coverage-heading">Three practical protections importers rely on</h2>
+            <p class="band-lead">
+              A customs bond protects U.S. Customs &amp; Border Protection for duties—not your merchandise. All-Risk cargo insurance protects your cargo value in transit.
+            </p>
+          </div>
+
+          <div class="hairline-grid-3">
+            <article class="coverage-item">
+              <span class="coverage-tag">Door-to-Door Scope</span>
+              <h3>Warehouse-to-Warehouse Protection</h3>
+              <p>Insures physical loss or damage from external causes across ocean, air, rail, and trucking legs without requiring proof of carrier negligence.</p>
+            </article>
+
+            <article class="coverage-item">
+              <span class="coverage-tag">Maritime Risk</span>
+              <h3>General Average Coverage</h3>
+              <p>When a vessel declares General Average after a fire or grounding, cargo owners share salvage costs—even if their container is undamaged. All-Risk policies respond with the required guarantee.</p>
+            </article>
+
+            <article class="coverage-item">
+              <span class="coverage-tag">Unified Desk</span>
+              <h3>Single-File Certificates &amp; Claims</h3>
+              <p>Certificates are issued directly alongside your freight and customs paperwork, with one team helping assemble survey and invoice documentation if a claim arises.</p>
+            </article>
+          </div>
+
+          <div class="ref-row">
+            <span class="ref-row-label">Related trade guides:</span>
+            <a href="guides.html#customs-bonds" class="guide-ref-pill">Customs Bonds vs. Cargo Insurance <span aria-hidden="true">&rarr;</span></a>
+            <a href="guides.html#incoterms" class="guide-ref-pill">Who insures under FOB vs. CIF? <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-statement">
+          <h2>Direct U.S. customs clearance from six regional offices.</h2>
+          <div class="footer-cta-row">
+            <a href="offices.html#quote" class="btn btn-mint">Request a quote <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a href="tel:3033651000" class="btn btn-outline-light">Call 303-365-1000</a>
+          </div>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <p class="footer-col-title">Services</p>
+            <ul class="footer-list">
+              <li><a href="customs-brokerage.html">Customs Brokerage</a></li>
+              <li><a href="freight-forwarding.html">Freight Forwarding</a></li>
+              <li><a href="cargo-insurance.html">Cargo Insurance</a></li>
+              <li><a href="offices.html#quote">Free Quote</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Trade Guides</p>
+            <ul class="footer-list">
+              <li><a href="guides.html">All Trade Guides</a></li>
+              <li><a href="guides.html#isf-10-2">ISF 10+2 Filing</a></li>
+              <li><a href="guides.html#customs-bonds">Customs Bonds</a></li>
+              <li><a href="guides.html#incoterms">Incoterms 2020</a></li>
+              <li><a href="guides.html#fda-pga">FDA &amp; PGA Clearances</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Company</p>
+            <ul class="footer-list">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="offices.html">Six U.S. Offices</a></li>
+              <li><a href="index.html#trade-map">U.S. Trade Map</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Direct Desks</p>
+            <ul class="footer-list">
+              <li><a href="tel:3033651000">Denver HQ · 303-365-1000</a></li>
+              <li><a href="tel:3103223228">Los Angeles · 310-322-3228</a></li>
+              <li><a href="tel:5032558101">Portland · 503-255-8101</a></li>
+              <li><a href="tel:2814459779">Houston · 281-445-9779</a></li>
+              <li><a href="mailto:info@gallaghertransport.com">info@gallaghertransport.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 1990–2026 Gallagher Transport International, Inc. Licensed U.S. Customs Broker &amp; Freight Forwarder.</span>
+        <span>Denver Home Office · 4700 Oakland Street, Suite 140, Denver, CO 80239</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site.js"></script>
+  <script>
+    (() => {
+      const MODES = {
+        ocean: {
+          label: 'Number of Packages / Pallets',
+          unit: 'pkgs',
+          defaultUnits: 12,
+          rate: 500,
+          capTitle: 'Estimated Ocean COGSA Cap ($500/pkg)',
+          hint: 'U.S. COGSA limits ocean carrier liability to $500 per customary freight unit unless excess value is declared.',
+          regime: 'Ocean COGSA ($500/pkg)'
+        },
+        air: {
+          label: 'Gross Cargo Weight (kg)',
+          unit: 'kg',
+          defaultUnits: 450,
+          rate: 26,
+          capTitle: 'Estimated Air Montreal Cap (~$26/kg)',
+          hint: 'The Montreal Convention caps international air carrier liability near 22 SDR (~$26 per kg gross weight).',
+          regime: 'Air Montreal Convention (~$26/kg)'
+        },
+        ground: {
+          label: 'Gross Cargo Weight (kg)',
+          unit: 'kg',
+          defaultUnits: 2500,
+          rate: 1.1,
+          capTitle: 'Estimated Domestic Ground Cap (~$1.10/kg)',
+          hint: 'Released-value LTL and domestic trucking tariffs frequently limit carrier payout near $0.50/lb (~$1.10/kg).',
+          regime: 'Domestic Ground Tariff (~$1.10/kg)'
+        }
+      };
+
+      let mode = 'ocean';
+      const valInput = document.getElementById('cargoValueInput');
+      const valRange = document.getElementById('cargoValueRange');
+      const valLabel = document.getElementById('cargoValueLabel');
+      const unitInput = document.getElementById('unitCountInput');
+      const unitLabel = document.getElementById('unitCountLabel');
+      const unitPill = document.getElementById('unitCountPill');
+      const unitHint = document.getElementById('unitCountHint');
+      const modeBtns = Array.from(document.querySelectorAll('[data-ins-mode]'));
+
+      const gapAmount = document.getElementById('gapAmount');
+      const gapSub = document.getElementById('gapSub');
+      const carrierCapTitle = document.getElementById('carrierCapTitle');
+      const carrierCapVal = document.getElementById('carrierCapVal');
+      const gapBarVal = document.getElementById('gapBarVal');
+      const allRiskVal = document.getElementById('allRiskVal');
+      const carrierBar = document.getElementById('carrierBar');
+      const gapBar = document.getElementById('gapBar');
+
+      const fmtUSD = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+      function updateCalc() {
+        const cfg = MODES[mode];
+        const value = Math.max(1000, Number(valInput.value) || 0);
+        const units = Math.max(1, Number(unitInput.value) || 1);
+        const rawCap = units * cfg.rate;
+        const cap = Math.min(value, rawCap);
+        const gap = Math.max(0, value - cap);
+        const allRisk = Math.round(value * 1.1);
+        const capPct = Math.round((cap / value) * 100);
+        const gapPct = Math.max(0, 100 - capPct);
+
+        valLabel.textContent = fmtUSD(value);
+        unitPill.textContent = units.toLocaleString('en-US') + ' ' + cfg.unit;
+        carrierCapTitle.textContent = cfg.capTitle;
+        carrierCapVal.textContent = fmtUSD(cap);
+        gapAmount.textContent = fmtUSD(gap);
+        gapBarVal.textContent = fmtUSD(gap);
+        allRiskVal.textContent = fmtUSD(allRisk);
+        carrierBar.style.width = Math.max(capPct, cap > 0 ? 3 : 0) + '%';
+        gapBar.style.width = Math.max(gapPct, gap > 0 ? 3 : 0) + '%';
+
+        gapSub.textContent = gap > 0
+          ? 'Under ' + cfg.regime + ', carrier liability is capped near ' + capPct + '% of shipment value—and only if carrier negligence is proven.'
+          : 'Estimated statutory cap meets invoice value, but carriers still exclude Acts of God, General Average, and non-negligent transit loss.';
+      }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mode = btn.dataset.insMode;
+          const cfg = MODES[mode];
+          modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.insMode === mode)));
+          unitLabel.textContent = cfg.label;
+          unitHint.textContent = cfg.hint;
+          unitInput.value = cfg.defaultUnits;
+          updateCalc();
+        });
+      });
+
+      valInput.addEventListener('input', () => {
+        const clamped = Math.min(500000, Math.max(5000, Number(valInput.value) || 5000));
+        valRange.value = clamped;
+        updateCalc();
+      });
+      valRange.addEventListener('input', () => {
+        valInput.value = valRange.value;
+        updateCalc();
+      });
+      unitInput.addEventListener('input', updateCalc);
+
+      updateCalc();
+    })();
+  </script>
+</body>
+</html>

@@ -112,7 +112,7 @@ export function evaluateGate1(
     issues.push({
       id: "form-endpoint", severity: "warn", source: "journey", title: "Unconfirmed form destination",
       detail: "No explicit submission endpoint was found.",
-      fix: "Verify delivery or label the form clearly as a demo or local-only.",
+      fix: "Wire the form action to a live endpoint before production and list it in your handoff checklist (avoid cluttering the visible UI with 'Local demo' banners).",
     });
   }
 

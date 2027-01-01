@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trade Guides &amp; Knowledge Center | Gallagher Transport International</title>
+  <meta name="description" content="Authoritative U.S. customs, CBP compliance, PGA clearance, duty drawback, Incoterms 2020, and marine vessel guides from licensed Gallagher Transport brokers.">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,600,700,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/webp" href="./assets/trade-desk-team.webp" fetchpriority="high">
+  <link rel="stylesheet" href="./site.css">
+  <style>
+    /* Editorial reference typeface for long-form customs playbooks */
+    body.inner-cinematic {
+      --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Sticky Editorial Filter & Search Bar (stays visible below fixed header while scrolling feed) */
+    .sticky-filter-dock {
+      position: sticky;
+      top: 76px;
+      z-index: 40;
+      background: var(--stone-canvas);
+      border-bottom: 1px solid var(--border-light);
+      padding: 14px 0;
+    }
+    .sticky-filter-dock[hidden] { display: none; }
+    .filter-toolbar {
+      margin-bottom: 0;
+      padding: 0;
+      border-bottom: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 140ms var(--ease);
+    }
+    .filter-pill:hover {
+      background: var(--stone-tint);
+      border-color: var(--ink);
+    }
+    .filter-pill:active {
+      transform: scale(0.97);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--teal-deep);
+      border-color: var(--teal-deep);
+      color: #FFFFFF;
+    }
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      opacity: 0.78;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1 1 280px;
+      max-width: 360px;
+    }
+    .search-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 44px 10px 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--stone-canvas);
+      color: var(--ink);
+      font-size: 0.9375rem;
+      transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+    .search-input:focus {
+      background: #FFFFFF;
+      border-color: var(--accent);
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .search-clear {
+      position: absolute;
+      right: 0;
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 0;
+      color: var(--ink-muted);
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .search-clear:hover {
+      color: var(--ink);
+    }
+    .search-clear[hidden] {
+      display: none;
+    }
+
+    .results-meta {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    /* Concept 1: Real Editorial Blog (Featured Split + Photo Blog Grid -> Dedicated Article View) */
+    .index-section {
+      padding: 40px 0 88px;
+      background: transparent;
+      scroll-margin-top: 96px;
+    }
+    .index-section[hidden] { display: none; }
+    .index-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .index-header h2 {
+      font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+      color: var(--ink);
+      scroll-margin-top: 104px;
+    }
+    .index-header p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+    }
+
+    .blog-featured {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 40px;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      overflow: hidden;
+      margin-bottom: 42px;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease);
+    }
+    .blog-featured:hover { border-color: var(--teal-deep); }
+    .blog-featured[hidden] { display: none; }
+    .blog-featured-media {
+      margin: 0;
+      height: 100%;
+      min-height: 360px;
+      overflow: hidden;
+      background: var(--stone-tint);
+    }
+    .blog-featured-media picture,
+    .blog-featured-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 520ms var(--ease);
+    }
+    .blog-featured:hover .blog-featured-media img { transform: scale(1.03); }
+    .blog-featured-body {
+      padding: 36px 40px 36px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .blog-meta-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+    .blog-meta-cat {
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .blog-featured-body h3 {
+      font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+      line-height: 1.14;
+      color: var(--ink);
+      margin: 0;
+    }
+    .blog-featured-body p {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    .guides-index-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 34px 28px;
+    }
+    .guide-index-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .guide-index-card[hidden] { display: none; }
+    .guide-thumb {
+      margin: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--border-light);
+      background: var(--stone-tint);
+    }
+    .guide-thumb picture,
+    .guide-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 440ms var(--ease);
+    }
+    .guide-index-card:hover .guide-thumb img { transform: scale(1.04); }
+    .guide-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1 1 auto;
+    }
+    .cat-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .read-time {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+    .guide-index-card h3 {
+      font-size: 1.18rem;
+      line-height: 1.26;
+      color: var(--ink);
+      margin: 2px 0 2px;
+      transition: color 150ms var(--ease);
+    }
+    .guide-index-card:hover h3 { color: var(--accent); }
+    .guide-index-card p {
+      margin: 0;
+      font-size: 0.925rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .read-anchor {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent);
+      transition: color 150ms var(--ease);
+    }
+    .read-anchor:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+    .hash-slug {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    /* Dedicated Full-Article Reader Mode + Sticky Minimal Reading Bar */
+    .reader-section[hidden] { display: none; }
+    .sticky-reader-dock {
+      position: sticky;
+      top: 76px;
+      z-index: 40;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 0;
+    }
+    .reader-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    .reader-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .reader-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--stone-canvas);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .reader-back-link:hover {
+      background: var(--stone-tint);
+      border-color: var(--teal-deep);
+    }
+    .reader-pos {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+    .reader-pager {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .reader-page-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .reader-page-btn:hover {
+      background: var(--stone-canvas);
+      border-color: var(--teal-deep);
+    }
+    .article-hero-banner {
+      margin: 0 0 32px;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--border-light);
+      background: var(--stone-tint);
+    }
+    .article-hero-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .guide-article.is-active-guide {
+      animation: guideSwitchIn 280ms var(--ease) both;
+      border-top: 0;
+      padding-top: 0;
+      margin-top: 0;
+    }
+    @keyframes guideSwitchIn {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @media (max-width: 1020px) {
+      .blog-featured { grid-template-columns: 1fr; gap: 0; }
+      .blog-featured-media { min-height: 240px; }
+      .blog-featured-body { padding: 26px 24px 28px; }
+    }
+    @media (max-width: 720px) {
+      .sticky-filter-dock, .sticky-reader-dock { top: 68px; }
+    }
+
+    .empty-state {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 40px 28px;
+      text-align: center;
+    }
+    .empty-state[hidden] {
+      display: none;
+    }
+    .empty-state h3 {
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .empty-state p {
+      margin: 0 0 20px;
+      color: var(--ink-muted);
+    }
+
+    /* Sticky TOC + Full Long-Form Reader Section */
+    .reader-section {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      padding: 72px 0 96px;
+    }
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 272px minmax(0, 1fr);
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* Sticky Left Table of Contents */
+    .reader-toc {
+      position: sticky;
+      top: 102px;
+    }
+    .toc-heading {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 12px;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 4px;
+    }
+    .toc-link {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink-muted);
+      transition: color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .toc-link:hover {
+      color: var(--ink);
+      background: var(--stone-canvas);
+    }
+    .toc-link.is-active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .toc-link small {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .toc-link.is-active small {
+      color: var(--accent);
+    }
+
+    .toc-desk-note {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-light);
+    }
+    .toc-desk-note p {
+      margin: 0 0 10px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .toc-desk-tel {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .toc-desk-tel:hover {
+      color: var(--accent);
+    }
+
+    /* Full Reference Articles */
+    .articles-stream {
+      display: grid;
+      gap: 72px;
+      max-width: 78ch;
+      min-width: 0;
+      width: 100%;
+    }
+    .guide-article {
+      scroll-margin-top: 104px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border-light);
+      padding-left: 0;
+      min-width: 0;
+      max-width: 100%;
+      transition: background-color 300ms var(--ease), border-color 300ms var(--ease);
+    }
+    .guide-article:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+    .guide-article[hidden] {
+      display: none;
+    }
+    .guide-article.is-target-highlight {
+      background: #F4FBF7;
+      border: 1px solid var(--border-light);
+      padding: 28px;
+      border-radius: 16px;
+    }
+
+    .article-eyebrow-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .guide-article h2 {
+      font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+      line-height: 1.16;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .article-lead {
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--ink);
+      margin: 0 0 24px;
+    }
+    .guide-article p {
+      margin: 0 0 16px;
+      color: var(--ink-muted);
+      line-height: 1.68;
+    }
+    .guide-article h3 {
+      font-size: 1.125rem;
+      color: var(--ink);
+      margin: 28px 0 12px;
+    }
+
+    /* Editorial checklists (clean hairline lists, no nested cards, no 01/02/03 steps) */
+    .guide-checklist {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      border-top: 1px solid var(--border-light);
+    }
+    .guide-checklist li {
+      position: relative;
+      padding: 12px 0 12px 28px;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.9625rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+    .guide-checklist li strong {
+      color: var(--ink);
+    }
+    .guide-checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Pitfalls callout bar (flat hairline editorial note, zero nested card) */
+    .pitfalls-block {
+      margin: 24px 0;
+      padding: 18px 0;
+      border-top: 2px solid var(--teal-deep);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .pitfalls-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+    .pitfalls-block ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      color: var(--ink-muted);
+      font-size: 0.9375rem;
+    }
+    .pitfalls-block li strong {
+      color: var(--ink);
+    }
+
+    /* Clean responsive hairline data tables (zero nested card chrome) */
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 20px 0 24px;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+      min-width: 540px;
+    }
+    .ref-table th {
+      background: var(--stone-canvas);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .ref-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--ink-muted);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .ref-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .ref-table td strong {
+      color: var(--ink);
+    }
+
+    /* Article Action Bar */
+    .article-actions {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .article-actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-copy-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .btn-copy-link:hover {
+      background: var(--stone-canvas);
+      border-color: var(--ink);
+    }
+    .btn-copy-link.is-copied {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1080px) {
+      .guides-index-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .reader-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .reader-toc {
+        position: static;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border-light);
+      }
+    }
+    @media (max-width: 720px) {
+      .guides-index-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-box {
+        max-width: none;
+      }
+      .guide-article.is-target-highlight {
+        padding: 20px 18px;
+      }
+      .reader-section {
+        padding: 48px 0 64px;
+      }
+      .filter-toolbar {
+        padding: 16px;
+      }
+      .guide-ref-pill,
+      .btn-copy-link {
+        white-space: normal;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body class="inner-cinematic">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- STICKY ANGELLIST-STYLE FLOATING PILL HEADER & MEGA-MENUS -->
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand" href="index.html" aria-label="Gallagher Transport International — Home">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#12333B" stroke="rgba(255,255,255,0.22)"/>
+          <path d="M9 12.5H27M9 18H23.5M9 23.5H19" stroke="#5BE3B0" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="25.5" cy="23.5" r="2.75" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Gallagher Transport</span>
+          <span class="brand-sub">Est. 1990</span>
+        </span>
+      </a>
+
+      <nav class="nav-pill-shell" aria-label="Primary">
+        <button type="button" class="pill-trigger" data-mega="services" aria-expanded="false" aria-controls="mega-services">
+          Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button type="button" class="pill-trigger is-current" data-mega="guides" aria-expanded="false" aria-controls="mega-guides">
+          Trade Guides
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a class="pill-link" href="about.html">About</a>
+        <a class="pill-link" href="offices.html">Offices</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="tel:3033651000" class="header-tel">303-365-1000</a>
+        <a href="offices.html#quote" class="btn btn-nav-cta">Request a quote</a>
+      </div>
+
+      <div class="mobile-controls">
+        <a href="tel:3033651000" class="mobile-call-btn">Call</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
+    </div>
+
+    <!-- Expandable Mega-Menu Host (Zero <img> tags — crisp geometric SVG emblems only) -->
+    <div class="mega-host">
+      <!-- Mega-Menu 1: 3 Core Services + Slim Utility Bar -->
+      <div class="mega-panel" id="mega-services" data-mega-panel="services" hidden aria-hidden="true">
+        <div class="mega-services-grid">
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>U.S. Customs Brokerage</h3>
+              <p class="mega-service-desc">Licensed CBP clearance across every U.S. ocean, air, and land port via Remote Location Filing.</p>
+              <ul class="mega-service-bullets">
+                <li>ISF 10+2 &amp; Continuous Bonds</li>
+                <li>FDA, EPA, USDA &amp; DOT Releases</li>
+                <li>Duty Drawback &amp; HTS Audits</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="customs-brokerage.html">Explore Customs Brokerage <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7-5H9L2 8z"/><path d="M12 3v19"/><path d="M2 12h20"/></svg>
+              </div>
+              <h3>Global Freight &amp; Logistics</h3>
+              <p class="mega-service-desc">Door-to-door ocean, air, and inland transport tied directly to your customs release file.</p>
+              <ul class="mega-service-bullets">
+                <li>Ocean FCL &amp; Consolidated LCL</li>
+                <li>Priority Global Air Cargo</li>
+                <li>Port Drayage, Rail &amp; Warehousing</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="freight-forwarding.html">Explore Freight &amp; Logistics <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10"/><path d="M7 13h6"/><circle cx="16.5" cy="14.5" r="2"/></svg>
+              </div>
+              <h3>All-Risk Cargo Insurance</h3>
+              <p class="mega-service-desc">Warehouse-to-warehouse marine, air, and ground transit protection beyond carrier weight caps.</p>
+              <ul class="mega-service-bullets">
+                <li>CIF + 10% Full Landed Value</li>
+                <li>General Average Protection</li>
+                <li>Direct Broker Claims Support</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="cargo-insurance.html">Explore Cargo Insurance <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+
+        <div class="mega-utility-bar">
+          <span class="mega-utility-label">Interactive Trade Tools</span>
+          <div class="mega-utility-links">
+            <a class="mega-utility-link" href="index.html#trade-map">U.S. Port Map <span aria-hidden="true">&rarr;</span></a>
+            <a class="mega-utility-link" href="index.html#readiness">10-Second Shipment Readiness Check <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mega-Menu 2: All 6 Long-Form Trade Guides + Right Summary Panel -->
+      <div class="mega-panel" id="mega-guides" data-mega-panel="guides" hidden aria-hidden="true">
+        <div class="mega-guides-layout">
+          <div class="mega-col">
+            <p class="mega-col-title">Customs &amp; Compliance</p>
+            <a class="mega-item" href="guides.html#isf-10-2">
+              <strong>ISF 10+2 Filing Rules</strong>
+              <span>24-hour ocean pre-lading elements &amp; penalties</span>
+            </a>
+            <a class="mega-item" href="guides.html#customs-bonds">
+              <strong>Customs Bonds Explained</strong>
+              <span>Continuous annual vs. single-entry breakeven</span>
+            </a>
+            <a class="mega-item" href="guides.html#fda-pga">
+              <strong>FDA, EPA &amp; DOT Holds</strong>
+              <span>Prior Notice and Partner Agency release steps</span>
+            </a>
+          </div>
+
+          <div class="mega-col">
+            <p class="mega-col-title">Trade &amp; Operations</p>
+            <a class="mega-item" href="guides.html#duty-drawback">
+              <strong>Duty Drawback Claims</strong>
+              <span>Reclaim up to 99% of duties on exported goods</span>
+            </a>
+            <a class="mega-item" href="guides.html#incoterms">
+              <strong>Incoterms 2020 Guide</strong>
+              <span>EXW, FOB, CIF, and DDP cost &amp; risk boundaries</span>
+            </a>
+            <a class="mega-item" href="guides.html#marine-vessels">
+              <strong>Marine &amp; Fishing Vessels</strong>
+              <span>Yacht imports, vessel bonds &amp; PNW port rules</span>
+            </a>
+          </div>
+
+          <div class="mega-guides-summary">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </div>
+              <h3>Broker-Written Trade Library</h3>
+              <p>Six practical U.S. import playbooks maintained by our licensed compliance desks since 1990.</p>
+            </div>
+            <div class="mega-summary-actions">
+              <a class="mega-summary-btn mega-summary-btn-primary" href="guides.html">Browse all 6 trade guides <span aria-hidden="true">&rarr;</span></a>
+              <a class="mega-summary-btn mega-summary-btn-secondary" href="offices.html#quote">Ask a licensed broker <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <div class="mobile-drawer-body">
+          <div>
+            <p class="mob-group-title">Services</p>
+            <div class="mob-links">
+              <a href="customs-brokerage.html">U.S. Customs Brokerage</a>
+              <a href="freight-forwarding.html">Global Freight &amp; Logistics</a>
+              <a href="cargo-insurance.html">All-Risk Cargo Insurance</a>
+              <a href="index.html#trade-map">U.S. Port Map</a>
+              <a href="index.html#readiness">10-Second Shipment Readiness Check</a>
+            </div>
+          </div>
+          <div>
+            <p class="mob-group-title">Trade Guides</p>
+            <div class="mob-links">
+              <a href="guides.html">Browse All 6 Trade Guides</a>
+              <a href="guides.html#isf-10-2">ISF 10+2 Filing Rules</a>
+              <a href="guides.html#customs-bonds">Customs Bonds Explained</a>
+              <a href="guides.html#fda-pga">FDA, EPA &amp; DOT Holds</a>
+              <a href="guides.html#duty-drawback">Duty Drawback Claims</a>
+              <a href="guides.html#incoterms">Incoterms 2020 Guide</a>
+              <a href="guides.html#marine-vessels">Marine &amp; Fishing Vessels</a>
+            </div>
+          </div>
+          <div>
+            <p class="mob-group-title">Company</p>
+            <div class="mob-links">
+              <a href="about.html">About Gallagher (Est. 1990)</a>
+              <a href="offices.html">Six U.S. Offices</a>
+              <a href="offices.html#quote">Request a Quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="megaBackdrop" class="mega-backdrop" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <!-- CINEMATIC FULL-BLEED PHOTOGRAPHIC HERO -->
+    <section class="inner-hero-cinematic dark-surface" aria-labelledby="guidesHeroHeading">
+      <div class="inner-hero-bg">
+        <picture>
+          <source srcset="./assets/trade-desk-team.webp" type="image/webp">
+          <img
+            src="./assets/trade-desk-team.jpg"
+            alt="Two Gallagher Transport trade compliance specialists reviewing import filings together at a sunlit Denver office table"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+          >
+        </picture>
+      </div>
+      <div class="inner-hero-scrim" data-scrim="true" aria-hidden="true"></div>
+      <div class="container inner-hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Trade Guides</span>
+        </nav>
+        <p class="kicker">Trade Guides &amp; Knowledge Center</p>
+        <h1 id="guidesHeroHeading">U.S. customs, compliance &amp; freight playbooks.</h1>
+        <p class="hero-lead">
+          Practical reference guides written by licensed U.S. customs brokers. Link any playbook directly by topic hash to align suppliers, finance teams, and freight partners before cargo moves.
+        </p>
+        <div class="hero-actions">
+          <a href="#indexHeading" class="btn btn-mint">Browse all 6 guides <span aria-hidden="true">&darr;</span></a>
+          <a href="offices.html#quote" class="btn btn-outline-light">Ask a licensed broker</a>
+        </div>
+        <div class="inner-hero-meta" aria-label="Knowledge center overview">
+          <span>6 Broker-Written Playbooks</span>
+          <span>CBP · PGA · Drawback · Incoterms 2020</span>
+          <span>Maintained Since 1990</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="stone-sheet guides-main">
+    <!-- STICKY FILTER & SEARCH DOCK (Remains visible below fixed header while scrolling feed) -->
+    <div class="sticky-filter-dock" id="stickyFilterDock">
+      <div class="container">
+        <div class="filter-toolbar" aria-label="Filter and search trade guides">
+          <div class="filter-pills" role="group" aria-label="Filter guides by category">
+            <button type="button" class="filter-pill" data-category="all" aria-pressed="true">
+              All Guides <span class="filter-count">6</span>
+            </button>
+            <button type="button" class="filter-pill" data-category="Customs & CBP" aria-pressed="false">
+              Customs &amp; CBP <span class="filter-count">2</span>
+            </button>
+            <button type="button" class="filter-pill" data-category="Regulated PGAs" aria-pressed="false">
+              Regulated PGAs <span class="filter-count">2</span>
+            </button>
+            <button type="button" class="filter-pill" data-category="Global Freight" aria-pressed="false">
+              Global Freight <span class="filter-count">1</span>
+            </button>
+            <button type="button" class="filter-pill" data-category="Bonds & Insurance" aria-pressed="false">
+              Bonds &amp; Insurance <span class="filter-count">1</span>
+            </button>
+          </div>
+
+          <div class="search-box">
+            <label for="guideSearchInput" class="search-label">Search trade guides by keyword</label>
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6.25" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M13.8 13.8L17.5 17.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <input
+              id="guideSearchInput"
+              class="search-input"
+              type="search"
+              placeholder="Search ISF, FDA, bonds, DDP..."
+              autocomplete="off"
+            >
+            <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search query" hidden>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDITORIAL BLOG FEED (Featured Lead Playbook + 5 Unique Photo Articles) -->
+    <section class="index-section" id="blogFeedView" aria-labelledby="indexHeading">
+      <div class="container">
+        <div class="index-header">
+          <h2 id="indexHeading">Gallagher Trade Journal</h2>
+          <span id="resultsStatus" class="mono" style="font-size:0.78rem;color:var(--ink-muted);" role="status" aria-live="polite">Showing all 6 broker-written playbooks</span>
+        </div>
+
+        <!-- Featured Lead Article: ISF 10+2 -->
+        <article class="blog-featured" data-guide-card="isf-10-2" data-category="Customs & CBP" data-keywords="isf 10+2 importer security filing 24 hour deadline ocean vessel cbp liquidated damages penalty hts ams bill of lading">
+          <figure class="blog-featured-media">
+            <picture>
+              <source srcset="./assets/guide-isf-manifest.webp" type="image/webp">
+              <img src="./assets/guide-isf-manifest.jpg" alt="Container vessel being loaded beneath gantry cranes at a deepwater port terminal prior to departure" width="1280" height="720">
+            </picture>
+          </figure>
+          <div class="blog-featured-body">
+            <div class="blog-meta-line">
+              <span class="blog-meta-cat">Featured · Customs &amp; CBP</span>
+              <span>&middot;</span>
+              <span>6 min read</span>
+              <span>&middot;</span>
+              <span>#isf-10-2</span>
+            </div>
+            <h3>The Complete Importer Security Filing (ISF 10+2) Guide</h3>
+            <p>Every importer and ocean carrier data element required 24 hours before foreign vessel lading, plus how to stop $5,000 CBP liquidated damages before departure.</p>
+            <a href="#isf-10-2" class="read-anchor" data-jump-guide="isf-10-2">Read full guide &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Remaining 5 Unique Photo Blog Articles -->
+        <div class="guides-index-grid" id="guidesIndexGrid">
+          <article class="guide-index-card" data-guide-card="customs-bonds" data-category="Bonds & Insurance" data-keywords="customs bonds single entry continuous bond activity code 1 50000 10 percent duties taxes fees insufficiency surety cbp">
+            <figure class="guide-thumb">
+              <picture>
+                <source srcset="./assets/guide-customs-bond.webp" type="image/webp">
+                <img src="./assets/guide-customs-bond.jpg" alt="Executive trade compliance desk with commercial customs binders overlooking a misty harbor" width="1280" height="720">
+              </picture>
+            </figure>
+            <div class="guide-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-cat">Bonds &amp; Insurance</span>
+                <span>&middot;</span>
+                <span>5 min read</span>
+              </div>
+              <h3>Single-Entry vs. Continuous U.S. Customs Bonds</h3>
+              <p>How CBP calculates annual continuous bond amounts, breakeven volume, and how to prevent sudden bond insufficiency holds.</p>
+              <div class="card-foot">
+                <a href="#customs-bonds" class="read-anchor" data-jump-guide="customs-bonds">Read article &rarr;</a>
+                <span class="hash-slug">#customs-bonds</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-index-card" data-guide-card="fda-pga" data-category="Regulated PGAs" data-keywords="fda epa usda dot pga partner government agencies prior notice fsvp tsca hs-7 lacey act phytosanitary holds exam">
+            <figure class="guide-thumb">
+              <picture>
+                <source srcset="./assets/guide-fda-coldchain.webp" type="image/webp">
+                <img src="./assets/guide-fda-coldchain.jpg" alt="Compliance specialist inspecting temperature-controlled food and medical cargo pallets in a port facility" width="1280" height="720">
+              </picture>
+            </figure>
+            <div class="guide-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-cat">Regulated PGAs</span>
+                <span>&middot;</span>
+                <span>7 min read</span>
+              </div>
+              <h3>Navigating FDA, EPA, USDA &amp; DOT Holds</h3>
+              <p>Agency-by-agency ACE data rules for food, cosmetics, medical devices, vehicles, engines, and agricultural goods entering U.S. ports.</p>
+              <div class="card-foot">
+                <a href="#fda-pga" class="read-anchor" data-jump-guide="fda-pga">Read article &rarr;</a>
+                <span class="hash-slug">#fda-pga</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-index-card" data-guide-card="duty-drawback" data-category="Customs & CBP" data-keywords="duty drawback 99 percent refund unused merchandise manufacturing rejected goods tfetea 5 year filing window export proof">
+            <figure class="guide-thumb">
+              <picture>
+                <source srcset="./assets/guide-duty-drawback.webp" type="image/webp">
+                <img src="./assets/guide-duty-drawback.jpg" alt="Export-bound wooden crates and banded industrial pallets staged inside a sunlit U.S. bonded warehouse" width="1280" height="720">
+              </picture>
+            </figure>
+            <div class="guide-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-cat">Customs &amp; CBP</span>
+                <span>&middot;</span>
+                <span>5 min read</span>
+              </div>
+              <h3>U.S. Duty Drawback: Recovering Up to 99% of Eligible Duties</h3>
+              <p>Eligibility rules across unused merchandise, manufacturing, and rejected goods claims within the five-year statutory window.</p>
+              <div class="card-foot">
+                <a href="#duty-drawback" class="read-anchor" data-jump-guide="duty-drawback">Read article &rarr;</a>
+                <span class="hash-slug">#duty-drawback</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-index-card" data-guide-card="incoterms" data-category="Global Freight" data-keywords="incoterms 2020 exw fob cif ddp freight forwarding risk transfer cost customs clearance marine insurance importer of record">
+            <figure class="guide-thumb">
+              <picture>
+                <source srcset="./assets/guide-incoterms-handoff.webp" type="image/webp">
+                <img src="./assets/guide-incoterms-handoff.jpg" alt="Intermodal gantry crane lowering a steel shipping container onto a waiting drayage truck chassis" width="1280" height="720">
+              </picture>
+            </figure>
+            <div class="guide-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-cat">Global Freight</span>
+                <span>&middot;</span>
+                <span>6 min read</span>
+              </div>
+              <h3>Incoterms 2020 for U.S. Importers: EXW, FOB, CIF &amp; DDP</h3>
+              <p>Clear comparison of where freight cost, marine insurance, and U.S. customs clearance responsibility shift from seller to buyer.</p>
+              <div class="card-foot">
+                <a href="#incoterms" class="read-anchor" data-jump-guide="incoterms">Read article &rarr;</a>
+                <span class="hash-slug">#incoterms</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-index-card" data-guide-card="marine-vessels" data-category="Regulated PGAs" data-keywords="marine fishing vessel customs compliance pacific northwest pnw canada canadian vessel bond crew manifest repair entry 466">
+            <figure class="guide-thumb">
+              <picture>
+                <source srcset="./assets/guide-marine-vessel.webp" type="image/webp">
+                <img src="./assets/guide-marine-vessel.jpg" alt="Commercial fishing trawler moored at a misty Pacific Northwest timber harbor dock" width="1280" height="720">
+              </picture>
+            </figure>
+            <div class="guide-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-cat">Regulated PGAs</span>
+                <span>&middot;</span>
+                <span>5 min read</span>
+              </div>
+              <h3>Marine &amp; Fishing Vessel Customs Compliance (U.S. &amp; PNW)</h3>
+              <p>Operational filing rules for commercial vessels, Pacific NW fishing fleets, cross-border U.S./Canadian transits, and repair entries.</p>
+              <div class="card-foot">
+                <a href="#marine-vessels" class="read-anchor" data-jump-guide="marine-vessels">Read article &rarr;</a>
+                <span class="hash-slug">#marine-vessels</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="guidesEmptyState" class="empty-state" hidden>
+          <h3>No matching guides found</h3>
+          <p>Try a broader keyword such as <strong>ISF</strong>, <strong>FDA</strong>, <strong>bonds</strong>, or <strong>Incoterms</strong>, or reset your active filters.</p>
+          <button type="button" id="resetFiltersBtn" class="btn btn-dark">Show all 6 guides</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED FULL-ARTICLE READER MODE (Hidden while browsing Blog Feed; opens cleanly on click or #hash) -->
+    <section class="reader-section" id="guideReaderSection" hidden aria-label="Full trade playbook article">
+      <div class="sticky-reader-dock">
+        <div class="container">
+          <div class="reader-topbar">
+            <div class="reader-topbar-left">
+              <button type="button" class="reader-back-link" id="backToFeedBtn">&larr; Back to all Trade Guides</button>
+              <span class="reader-pos" id="readerPosition">Playbook 1 of 6</span>
+            </div>
+            <div class="reader-pager">
+              <button type="button" class="reader-page-btn" id="prevGuideBtn">&larr; Previous</button>
+              <button type="button" class="reader-page-btn" id="nextGuideBtn">Next &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container reader-layout" style="padding-top: 44px;">
+        <aside class="reader-toc" aria-label="Table of contents and broker contact">
+          <p class="toc-heading">In this knowledge center</p>
+          <nav aria-label="Guide table of contents">
+            <ul class="toc-list" id="tocList">
+              <li>
+                <a href="#isf-10-2" class="toc-link is-active" data-toc-link="isf-10-2">
+                  ISF 10+2 Filing Guide
+                  <small>Customs &amp; CBP · 6 min</small>
+                </a>
+              </li>
+              <li>
+                <a href="#customs-bonds" class="toc-link" data-toc-link="customs-bonds">
+                  Single vs. Continuous Bonds
+                  <small>Bonds &amp; Insurance · 5 min</small>
+                </a>
+              </li>
+              <li>
+                <a href="#fda-pga" class="toc-link" data-toc-link="fda-pga">
+                  FDA, EPA, USDA &amp; DOT Clearances
+                  <small>Regulated PGAs · 7 min</small>
+                </a>
+              </li>
+              <li>
+                <a href="#duty-drawback" class="toc-link" data-toc-link="duty-drawback">
+                  U.S. Duty Drawback Explained
+                  <small>Customs &amp; CBP · 5 min</small>
+                </a>
+              </li>
+              <li>
+                <a href="#incoterms" class="toc-link" data-toc-link="incoterms">
+                  Incoterms 2020 Matrix
+                  <small>Global Freight · 6 min</small>
+                </a>
+              </li>
+              <li>
+                <a href="#marine-vessels" class="toc-link" data-toc-link="marine-vessels">
+                  Marine &amp; Fishing Vessel Rules
+                  <small>Regulated PGAs · 5 min</small>
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="toc-desk-note">
+            <p class="toc-heading">Direct Broker Desk</p>
+            <p>Have an active shipment facing a CBP hold, missing ISF bill number, or PGA review?</p>
+            <a href="tel:3033651000" class="toc-desk-tel" aria-label="Call Denver Home Office at 303-365-1000">303-365-1000</a>
+            <div>
+              <a href="offices.html#quote" class="btn btn-primary" style="width: 100%;">Ask a broker →</a>
+            </div>
+          </div>
+        </aside>
+
+        <div class="articles-stream" id="articlesStream">
+          <figure class="article-hero-banner" id="articleHeroBanner" hidden></figure>
+          <!-- ARTICLE 1: ISF 10+2 -->
+          <article id="isf-10-2" class="guide-article" data-article-id="isf-10-2" data-category="Customs & CBP">
+            <div class="article-eyebrow-row">
+              <span class="cat-tag">Customs &amp; CBP</span>
+              <span class="read-time">6 min read</span>
+              <span class="hash-slug">#isf-10-2</span>
+            </div>
+            <h2>The Complete Importer Security Filing (ISF 10+2) Guide: 24-Hour Deadlines, Data Elements &amp; Penalty Avoidance</h2>
+            <p class="article-lead">
+              Every containerized ocean shipment bound for a U.S. port requires an electronic Importer Security Filing (ISF) submitted to U.S. Customs and Border Protection at least 24 hours before cargo is loaded onto the vessel at the foreign port of lading.
+            </p>
+            <p>
+              Colloquially called “10+2,” the rule splits advance targeting data between the U.S. importer (10 commercial and supply-chain data elements) and the ocean carrier (2 operational elements: the vessel stow plan and container status messages). ISF applies exclusively to ocean vessel arrivals (not air freight, truck, or rail cross-border entries), and must match the lowest-level Automated Manifest System (AMS) bill of lading number filed by the carrier or NVOCC.
+            </p>
+
+            <h3>Required Documents &amp; Importer Data Elements Checklist</h3>
+            <ul class="guide-checklist">
+              <li><strong>Lowest-Level AMS Bill of Lading Number:</strong> The exact House Bill of Lading (HBL) with SCAC code, or Master Bill if shipped direct, so CBP’s system automatically matches the ISF to the manifest.</li>
+              <li><strong>Seller &amp; Buyer Parties:</strong> Full legal names and street addresses of the overseas seller/owner and the U.S. buyer/owner.</li>
+              <li><strong>Importer of Record &amp; Consignee Numbers:</strong> Valid EIN, IRS number, SSN, or CBP-assigned importer identifier for both the Importer of Record and ultimate consignee.</li>
+              <li><strong>Manufacturer (or Supplier) &amp; Country of Origin:</strong> Name and address of the entity that last manufactured, assembled, or grew the merchandise, paired with the country of origin.</li>
+              <li><strong>6-Digit HTSUS Tariff Number(s):</strong> Harmonized Tariff Schedule classification to at least the 6-digit level for every distinct commodity line in the shipment.</li>
+              <li><strong>Container Stuffing Location &amp; Consolidator:</strong> Physical facility where the goods were loaded into the container and the name/address of the consolidator (stuffer). These two elements may be filed as late as 24 hours prior to U.S. arrival when unknown at lading, provided the initial 8 elements meet the pre-lading cutoff.</li>
+              <li><strong>Ship-To Party &amp; Valid Customs Bond:</strong> First U.S. delivery facility after customs release, backed by either an active Continuous Bond (Activity Code 1) or a standalone ISF Single Transaction Bond.</li>
+            </ul>
+
+            <h3>ISF 10+2 Filing Breakdown &amp; Enforcement Exposure</h3>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="ISF 10+2 filing breakdown and enforcement exposure">
+              <table class="ref-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Filing Component</th>
+                    <th scope="col">Responsible Party</th>
+                    <th scope="col">CBP Cutoff</th>
+                    <th scope="col">Non-Compliance Risk</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Core 8 Commercial Elements</strong><br>Seller, buyer, IOR, consignee, manufacturer, ship-to, origin, 6-digit HTS</td>
+                    <td>U.S. Importer (via licensed broker)</td>
+                    <td><span class="mono">24 hrs</span> before foreign vessel lading</td>
+                    <td>Up to <strong>$5,000</strong> liquidated damages per late, inaccurate, or incomplete filing (capped at $10,000 per shipment)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Flexible 2 Logistics Elements</strong><br>Container stuffing location &amp; consolidator name/address</td>
+                    <td>U.S. Importer (via licensed broker)</td>
+                    <td>As early as possible; no later than <span class="mono">24 hrs</span> before U.S. arrival</td>
+                    <td>Liquidated damages + heightened CBP exam targeting on arrival</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Carrier "+2" Elements</strong><br>Vessel Stow Plan &amp; Container Status Messages</td>
+                    <td>Ocean Carrier</td>
+                    <td><span class="mono">48 hrs</span> after departure (or prior to arrival on short voyages)</td>
+                    <td>Carrier compliance enforcement; manifest mismatch triggers importer hold</td>
+                  </tr>
+                  <tr>
+                    <td><strong>ISF-5 (FROB / IE / T&amp;E)</strong><br>Cargo remaining on board or transiting the U.S.</td>
+                    <td>Carrier or responsible transit party</td>
+                    <td><span class="mono">24 hrs</span> before foreign vessel lading</td>
+                    <td>Do-Not-Load (DNL) messages at foreign port of export</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pitfalls-block">
+              <p class="pitfalls-title">Common Delay &amp; Penalty Pitfalls Brokers Fix Every Week</p>
+              <ul>
+                <li><strong>Waiting for the final ocean bill of lading:</strong> Suppliers often hold the Master Bill until sailing. Always instruct your origin agent to send the SCAC + House Bill number and ISF worksheet at least <strong>72 hours before vessel cutoff</strong>.</li>
+                <li><strong>Filing on the Master Bill when a House Bill exists:</strong> If an NVOCC files a House Bill in AMS, an ISF filed under the Master Bill will show “No Bill Match” in ACE, triggering a CBP manifest hold at discharge.</li>
+                <li><strong>Assuming DDP suppliers handled ISF properly:</strong> Even under Delivered Duty Paid terms, CBP can hold cargo at port if the seller’s broker omitted a valid U.S. bond or submitted a generic HTS code.</li>
+              </ul>
+            </div>
+
+            <div class="article-actions">
+              <a href="customs-brokerage.html" class="guide-ref-pill">Explore U.S. Customs Brokerage →</a>
+              <div class="article-actions-group">
+                <button type="button" class="btn-copy-link" data-copy-hash="isf-10-2">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6.5 9.5L9.5 6.5M5.2 10.8L3.8 12.2C2.8 13.2 2.8 14.2 3.8 14.2C4.8 14.2 5.4 13.6 6.2 12.8L7.2 11.8M10.8 5.2L12.2 3.8C13.2 2.8 13.2 1.8 12.2 1.8C11.2 1.8 10.6 2.4 9.8 3.2L8.8 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <span>Copy direct link to this guide</span>
+                </button>
+                <a href="offices.html#quote" class="btn btn-dark">Ask a broker about this →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ARTICLE 2: CUSTOMS BONDS -->
+          <article id="customs-bonds" class="guide-article" data-article-id="customs-bonds" data-category="Bonds & Insurance">
+            <div class="article-eyebrow-row">
+              <span class="cat-tag">Bonds &amp; Insurance</span>
+              <span class="read-time">5 min read</span>
+              <span class="hash-slug">#customs-bonds</span>
+            </div>
+            <h2>Single-Entry vs. Continuous U.S. Customs Bonds: Coverage Thresholds, Calculation &amp; Filing Rules</h2>
+            <p class="article-lead">
+              A U.S. Customs bond is a financial guarantee required by CBP on commercial imports valued over $2,500 (or any commodity regulated by a Partner Government Agency) ensuring duties, taxes, fees, and compliance obligations are paid even if an importer defaults.
+            </p>
+            <p>
+              Importers often confuse a customs bond with marine cargo insurance. They protect completely different parties: a customs bond protects the U.S. government (and the surety retains indemnity rights against the importer if CBP claims against the bond), while marine cargo insurance protects the shipper’s goods against physical transit loss or damage. Choosing the right Activity Code 1 (Basic Importation) bond structure directly lowers per-shipment clearance costs and eliminates ISF bond surcharges.
+            </p>
+
+            <h3>What Your Broker Needs to Place a U.S. Customs Bond</h3>
+            <ul class="guide-checklist">
+              <li><strong>Executed Customs Power of Attorney (POA):</strong> Signed by an authorized corporate officer, LLC member, or sole proprietor authorizing Gallagher Transport to file entries and obtain surety coverage.</li>
+              <li><strong>Verified Legal Entity &amp; Tax ID:</strong> Exact IRS EIN (or CBP-assigned number for foreign importers of record) matching IRS records letter-for-letter so CBP’s ACE bond database validates immediately.</li>
+              <li><strong>Estimated 12-Month Duties, Taxes &amp; Fees:</strong> Annual projection including Section 301/232 tariffs, Merchandise Processing Fee (MPF), and Harbor Maintenance Fee (HMF) to size the bond accurately.</li>
+              <li><strong>Commodity &amp; PGA Profile:</strong> Disclosure of FDA, EPA, USDA, or Antidumping/Countervailing Duty (AD/CVD) commodities, which carry higher single-entry coverage multipliers.</li>
+            </ul>
+
+            <h3>Single-Entry vs. Continuous Bond Comparison</h3>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Single-entry versus continuous customs bond comparison">
+              <table class="ref-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Criteria</th>
+                    <th scope="col">Single-Entry Bond (SEB)</th>
+                    <th scope="col">Continuous Bond (Annual)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Scope of Coverage</strong></td>
+                    <td>One single customs entry at one port of entry</td>
+                    <td>All U.S. ports of entry for 12 months, automatically renewing annually</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bond Limit Formula</strong></td>
+                    <td><strong>1×</strong> entered value + duties/taxes/fees (or <strong>3×</strong> value if PGA-regulated, e.g., FDA/EPA/DOT)</td>
+                    <td><strong>10%</strong> of total duties, taxes &amp; fees paid over prior 12 months (minimum <strong>$50,000</strong>; rounded up in $10k increments to $100k, then $100k increments)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>ISF 10+2 Coverage</strong></td>
+                    <td>Not included. Requires an additional separate ISF bond for ocean freight.</td>
+                    <td><strong>Included automatically</strong> for all ocean ISF filings nationwide</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Best Fit</strong></td>
+                    <td>One-time commercial shipments or low-value personal/non-recurring imports</td>
+                    <td>Any importer moving <strong>3+ shipments per year</strong>, regular ocean cargo, or PGA-regulated goods</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pitfalls-block">
+              <p class="pitfalls-title">Watch Out for CBP Bond Insufficiency Notices</p>
+              <ul>
+                <li><strong>Tariff spikes stack quickly:</strong> When Section 301 or reciprocal tariffs push annual duties above $500,000, a standard $50,000 continuous bond becomes insufficient. CBP issues a 15-day notice; if not terminated and replaced with a larger bond, CBP renders the bond inactive and halts all releases nationwide.</li>
+                <li><strong>Bond stacking across prior periods:</strong> Because each 12-month bond period remains open until all entries liquidate (typically 314 days, or years for AD/CVD), sureties may request financial statements or collateral when increasing bonds above $100,000.</li>
+              </ul>
+            </div>
+
+            <div class="article-actions">
+              <a href="cargo-insurance.html#bonds" class="guide-ref-pill">Explore Customs Bonds &amp; Cargo Insurance →</a>
+              <div class="article-actions-group">
+                <button type="button" class="btn-copy-link" data-copy-hash="customs-bonds">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6.5 9.5L9.5 6.5M5.2 10.8L3.8 12.2C2.8 13.2 2.8 14.2 3.8 14.2C4.8 14.2 5.4 13.6 6.2 12.8L7.2 11.8M10.8 5.2L12.2 3.8C13.2 2.8 13.2 1.8 12.2 1.8C11.2 1.8 10.6 2.4 9.8 3.2L8.8 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <span>Copy direct link to this guide</span>
+                </button>
+                <a href="offices.html#quote" class="btn btn-dark">Ask a broker about this →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ARTICLE 3: FDA / EPA / USDA / DOT -->
+          <article id="fda-pga" class="guide-article" data-article-id="fda-pga" data-category="Regulated PGAs">
+            <div class="article-eyebrow-row">
+              <span class="cat-tag">Regulated PGAs</span>
+              <span class="read-time">7 min read</span>
+              <span class="hash-slug">#fda-pga</span>
+            </div>
+            <h2>Navigating FDA, EPA, USDA &amp; DOT Clearances: Preventing Pre-Arrival Holds on Regulated Cargo</h2>
+            <p class="article-lead">
+              Clearing U.S. Customs is only half the release equation for regulated commodities. Through CBP’s Automated Commercial Environment (ACE), Partner Government Agencies (PGAs) flag specific HTS codes automatically and require structured electronic message sets before cargo can leave the port.
+            </p>
+            <p>
+              Even if CBP grants cargo release, a single missing FDA registration number, unfiled EPA TSCA certification, or expired USDA phytosanitary certificate keeps a container locked in terminal storage, where demurrage and exam charges compound daily. Pre-validating PGA data elements prior to vessel or aircraft arrival is the single highest-leverage step an importer can take.
+            </p>
+
+            <h3>Pre-Arrival PGA Document &amp; Registration Checklist</h3>
+            <ul class="guide-checklist">
+              <li><strong>FDA Food, Cosmetics &amp; Medical Devices:</strong> Active FDA Food Facility Registration (FFR), Prior Notice confirmation (before arrival), Foreign Supplier Verification Program (FSVP) importer DUNS number, and 7-character FDA product code. Medical devices additionally require Establishment Registration, Device Listing, and 510(k)/PMA affirmation codes.</li>
+              <li><strong>EPA Chemicals, Engines &amp; Pesticides:</strong> Positive or negative TSCA Section 13 certification for chemical substances; EPA Form 3520-21 (off-road engines/equipment) or 3520-1 (on-road vehicles); Notice of Arrival (NOA) and EPA Establishment Number for FIFRA-regulated pesticides and antimicrobial devices.</li>
+              <li><strong>USDA APHIS &amp; Lacey Act:</strong> Valid APHIS import permits, original foreign Phytosanitary or Veterinary Health Certificates, ISPM-15 heat-treatment stamps on all solid wood packaging material, and genus/species + country-of-harvest data for Lacey Act wood and plant products.</li>
+              <li><strong>DOT / NHTSA Motor Vehicles &amp; Parts:</strong> Completed HS-7 Declaration specifying the exact conformance or exemption box, FMVSS certification labels, and manufacturer identification for tires, glazing, lamps, and brake hoses.</li>
+            </ul>
+
+            <h3>Major Partner Government Agency (PGA) Clearance Matrix</h3>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Major Partner Government Agency clearance matrix">
+              <table class="ref-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Agency</th>
+                    <th scope="col">Commonly Flagged Cargo</th>
+                    <th scope="col">Key ACE / Filing Requirement</th>
+                    <th scope="col">Primary Delay Trigger</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>FDA</strong></td>
+                    <td>Food, beverages, dietary supplements, cosmetics, medical devices, radiation-emitting electronics</td>
+                    <td>FDA PGA Message Set, Prior Notice, FSVP DUNS, product &amp; affirmation codes</td>
+                    <td>Missing Prior Notice before arrival, mismatched manufacturer facility ID, or Import Alert listing</td>
+                  </tr>
+                  <tr>
+                    <td><strong>EPA</strong></td>
+                    <td>Chemicals, coatings, batteries, engines, machinery, vehicles, disinfectants/devices</td>
+                    <td>TSCA certification, EPA 3520-1 / 3520-21, or FIFRA Notice of Arrival</td>
+                    <td>Unrecognized engine family name, omitted TSCA statement on invoice, or unapproved pesticide claims</td>
+                  </tr>
+                  <tr>
+                    <td><strong>USDA / APHIS</strong></td>
+                    <td>Agricultural products, wood furniture, paper/lumber, animal byproducts, seeds, soil</td>
+                    <td>APHIS Core PGA data, Lacey Act PPQ 505 declaration, phytosanitary certificates</td>
+                    <td>Missing scientific genus/species for composite wood or untreated solid wood pallets lacking ISPM-15 marks</td>
+                  </tr>
+                  <tr>
+                    <td><strong>DOT / NHTSA</strong></td>
+                    <td>Passenger &amp; commercial vehicles, trailers, motorcycles, tires, automotive safety parts</td>
+                    <td>NHTSA HS-7 electronic declaration &amp; VIN/FMVSS conformance codes</td>
+                    <td>Importing non-conforming vehicles under 25 years old without a Registered Importer or written NHTSA approval</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pitfalls-block">
+              <p class="pitfalls-title">How to Avoid Costly Port Exams &amp; Storage Holds</p>
+              <ul>
+                <li><strong>Audit FDA Import Alerts before placing a PO:</strong> If a foreign factory is on FDA Red List (Detention Without Physical Examination), cargo will be detained automatically regardless of how cleanly your broker files the entry.</li>
+                <li><strong>Verify solid wood packaging (ISPM-15) at origin:</strong> A single unmarked wooden crate or pallet can trigger an Agriculture Emergency Action Notification (EAN) requiring mandatory re-export of the entire container at the importer’s expense.</li>
+                <li><strong>Transmit PGA data early via ACE:</strong> Filing complete entry and PGA message sets 5 days before ocean arrival gives FDA and USDA officers time to issue an electronic “May Proceed” before the ship berths.</li>
+              </ul>
+            </div>
+
+            <div class="article-actions">
+              <a href="customs-brokerage.html#pga" class="guide-ref-pill">Explore PGA Clearance Services →</a>
+              <div class="article-actions-group">
+                <button type="button" class="btn-copy-link" data-copy-hash="fda-pga">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6.5 9.5L9.5 6.5M5.2 10.8L3.8 12.2C2.8 13.2 2.8 14.2 3.8 14.2C4.8 14.2 5.4 13.6 6.2 12.8L7.2 11.8M10.8 5.2L12.2 3.8C13.2 2.8 13.2 1.8 12.2 1.8C11.2 1.8 10.6 2.4 9.8 3.2L8.8 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <span>Copy direct link to this guide</span>
+                </button>
+                <a href="offices.html#quote" class="btn btn-dark">Ask a broker about this →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ARTICLE 4: DUTY DRAWBACK -->
+          <article id="duty-drawback" class="guide-article" data-article-id="duty-drawback" data-category="Customs & CBP">
+            <div class="article-eyebrow-row">
+              <span class="cat-tag">Customs &amp; CBP</span>
+              <span class="read-time">5 min read</span>
+              <span class="hash-slug">#duty-drawback</span>
+            </div>
+            <h2>U.S. Duty Drawback Explained: Recovering Up to 99% of Eligible Duties on Re-Exported Goods</h2>
+            <p class="article-lead">
+              U.S. Duty Drawback allows importers, manufacturers, and exporters to recover up to 99% of customs duties, certain internal revenue taxes, and eligible fees (such as MPF and HMF) paid on imported merchandise that is subsequently exported or destroyed under CBP supervision.
+            </p>
+            <p>
+              Modernized under the Trade Facilitation and Trade Enforcement Act (TFTEA), drawback is filed electronically in ACE and offers a 5-year statutory filing window from the date of import. For companies distributing imported inventory to Canada, Mexico, or global customers, or incorporating imported components into U.S.-manufactured exports, drawback turns stranded tariff outlay into direct working capital.
+            </p>
+
+            <h3>Core Audit Trail &amp; Documentation Checklist</h3>
+            <ul class="guide-checklist">
+              <li><strong>Original Import Documentation:</strong> CBP Form 7501 Entry Summary data, commercial invoices, packing lists, and proof of duty payment at the 10-digit HTSUS line level.</li>
+              <li><strong>Inventory Traceability or Substitution Match:</strong> Lot/serial records (for Direct Identification) or matching 8-digit HTSUS classification records (for TFTEA Substitution claims).</li>
+              <li><strong>Manufacturing Bill of Materials (if applicable):</strong> Production formulas, yield/waste ratios, and an approved CBP Manufacturing Drawback Ruling for goods transformed in the United States.</li>
+              <li><strong>Proof of Export or Supervised Destruction:</strong> Carrier-signed export bills of lading, air waybills, Electronic Export Information (EEI/AES) Internal Transaction Numbers (ITN), or CBP Form 7553 Notice of Intent to Export/Destroy.</li>
+              <li><strong>Certificates of Delivery / Waiver Approvals:</strong> Required whenever the party exporting the goods is different from the original Importer of Record, or when applying for Accelerated Payment privileges.</li>
+            </ul>
+
+            <h3>Primary U.S. Duty Drawback Claim Types</h3>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Primary U.S. duty drawback claim types">
+              <table class="ref-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Drawback Type</th>
+                    <th scope="col">How It Works</th>
+                    <th scope="col">Statutory Window</th>
+                    <th scope="col">Key Limitation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Unused Merchandise (Direct ID)</strong></td>
+                    <td>Imported goods exported or destroyed unused in the same condition (minor testing, repacking, or labeling allowed)</td>
+                    <td><strong>5 years</strong> from date of import to claim filing</td>
+                    <td>Must trace exact imported goods by lot, serial, or approved accounting method</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Unused Merchandise (Substitution)</strong></td>
+                    <td>Exported U.S. or imported merchandise matched to imported goods sharing the same <strong>8-digit HTSUS</strong> code</td>
+                    <td><strong>5 years</strong> from date of import</td>
+                    <td>Refund calculated on the lesser-of value between imported and exported items; USMCA export limits apply</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Manufacturing Drawback</strong></td>
+                    <td>Imported raw materials or parts manufactured in the U.S. into finished articles that are then exported</td>
+                    <td><strong>5 years</strong> from import (goods must be manufactured &amp; exported within statutory rules)</td>
+                    <td>Requires a General or Specific Manufacturing Drawback Ruling on file with CBP</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Rejected Merchandise</strong></td>
+                    <td>Goods not conforming to sample/spec, shipped without consent, or defective at time of import, then returned/destroyed</td>
+                    <td><strong>5 years</strong> from import</td>
+                    <td>Requires advance CBP Form 7553 Notice of Intent so CBP can inspect prior to export or destruction</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pitfalls-block">
+              <p class="pitfalls-title">Critical Drawback Rules That Catch Importers Off Guard</p>
+              <ul>
+                <li><strong>Section 301 vs. Section 232 eligibility differs:</strong> Section 301 tariffs (List 1–4A) are generally eligible for drawback, whereas Section 232 steel and aluminum tariffs and Antidumping/Countervailing Duties (AD/CVD) are statutorily excluded.</li>
+                <li><strong>USMCA (Canada &amp; Mexico) restrictions:</strong> Under USMCA rules, substitution unused-merchandise drawback is restricted on exports to Canada and Mexico, and manufacturing drawback is subject to the “lesser of” duty comparison rule.</li>
+                <li><strong>Never destroy or return defective cargo without Form 7553:</strong> Skipping advance CBP notice forfeits the right to claim Rejected Merchandise drawback unless you hold an approved Waiver of Prior Notice.</li>
+              </ul>
+            </div>
+
+            <div class="article-actions">
+              <a href="customs-brokerage.html#drawback" class="guide-ref-pill">Explore Duty Drawback &amp; Compliance →</a>
+              <div class="article-actions-group">
+                <button type="button" class="btn-copy-link" data-copy-hash="duty-drawback">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6.5 9.5L9.5 6.5M5.2 10.8L3.8 12.2C2.8 13.2 2.8 14.2 3.8 14.2C4.8 14.2 5.4 13.6 6.2 12.8L7.2 11.8M10.8 5.2L12.2 3.8C13.2 2.8 13.2 1.8 12.2 1.8C11.2 1.8 10.6 2.4 9.8 3.2L8.8 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <span>Copy direct link to this guide</span>
+                </button>
+                <a href="offices.html#quote" class="btn btn-dark">Ask a broker about this →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ARTICLE 5: INCOTERMS 2020 -->
+          <article id="incoterms" class="guide-article" data-article-id="incoterms" data-category="Global Freight">
+            <div class="article-eyebrow-row">
+              <span class="cat-tag">Global Freight</span>
+              <span class="read-time">6 min read</span>
+              <span class="hash-slug">#incoterms</span>
+            </div>
+            <h2>Incoterms 2020 for U.S. Importers: Comparing EXW, FOB, CIF &amp; DDP Cost and Risk Transfer</h2>
+            <p class="article-lead">
+              Published by the International Chamber of Commerce (ICC), Incoterms 2020 define exactly which party (buyer or seller) pays for each leg of transport, clears export and import customs, and bears the financial risk of loss or damage at every handoff point.
+            </p>
+            <p>
+              Incoterms do <em>not</em> transfer legal title to goods or replace a sales contract, nor do they automatically insure cargo (except CIF and CIP). For U.S. importers, choosing the right three-letter term on a purchase order determines whether you control ocean rates, destination terminal fees, and customs compliance, or inherit surprise destination charges from a supplier’s agent.
+            </p>
+
+            <h3>Contract &amp; Commercial Invoice Checklist for Incoterms</h3>
+            <ul class="guide-checklist">
+              <li><strong>Always Name a Specific Place or Port:</strong> Write <code>FOB Shanghai, China (Incoterms 2020)</code> or <code>DDP Denver, CO 80239 (Incoterms 2020)</code>. Never leave the geographic handoff blank.</li>
+              <li><strong>Match the Rule to the Transport Mode:</strong> Use <code>FCA</code>, <code>CPT</code>, or <code>CIP</code> for containerized ocean and air freight when handoff happens at an inland depot or terminal; reserve <code>FOB</code> and <code>CIF</code> strictly for port-to-port ocean shipments.</li>
+              <li><strong>Itemize Non-Dutiable Charges on Invoices:</strong> Under U.S. customs valuation (FOB value basis), clearly separating international ocean/air freight and marine insurance on <code>CIF</code> or <code>DDP</code> invoices prevents you from paying U.S. import duty on shipping costs.</li>
+              <li><strong>Confirm Marine Cargo Insurance Coverage:</strong> Only <code>CIF</code> (minimum Institute Cargo Clauses C) and <code>CIP</code> (all-risk Clauses A) require the seller to insure cargo; under <code>EXW</code> and <code>FOB</code>, the buyer must arrange transit insurance independently.</li>
+            </ul>
+
+            <h3>EXW vs. FOB vs. CIF vs. DDP Responsibility Matrix</h3>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Incoterms 2020 EXW, FOB, CIF, and DDP responsibility matrix">
+              <table class="ref-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Incoterm</th>
+                    <th scope="col">Export Clearance</th>
+                    <th scope="col">Main Freight &amp; Risk Transfer</th>
+                    <th scope="col">U.S. Import Clearance &amp; Duties</th>
+                    <th scope="col">Practical Guidance for U.S. Buyers</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>EXW</strong><br>Ex Works</td>
+                    <td><strong>Buyer</strong></td>
+                    <td>Buyer pays all freight; risk transfers at seller’s factory floor</td>
+                    <td><strong>Buyer</strong></td>
+                    <td>Can create export licensing hurdles abroad; <strong>FCA</strong> is usually cleaner when buyer controls origin freight</td>
+                  </tr>
+                  <tr>
+                    <td><strong>FOB</strong><br>Free On Board</td>
+                    <td><strong>Seller</strong></td>
+                    <td>Buyer pays main ocean freight; risk transfers once cargo is loaded on vessel at origin port</td>
+                    <td><strong>Buyer</strong></td>
+                    <td><strong>Gold standard for U.S. ocean importers:</strong> gives full control over freight rates, ISF timing, and U.S. customs broker</td>
+                  </tr>
+                  <tr>
+                    <td><strong>CIF</strong><br>Cost, Insurance &amp; Freight</td>
+                    <td><strong>Seller</strong></td>
+                    <td>Seller pays ocean freight &amp; minimum insurance to U.S. port, but <strong>risk still transfers at origin vessel loading</strong></td>
+                    <td><strong>Buyer</strong></td>
+                    <td>Watch for inflated U.S. destination agent release fees (“D/O fees”) and minimal Clause C insurance limits</td>
+                  </tr>
+                  <tr>
+                    <td><strong>DDP</strong><br>Delivered Duty Paid</td>
+                    <td><strong>Seller</strong></td>
+                    <td>Seller pays door-to-door freight; risk transfers at buyer’s named U.S. destination</td>
+                    <td><strong>Seller</strong></td>
+                    <td>Maximum seller obligation. Confirm the foreign seller is legally registered as a Foreign Importer of Record with a valid U.S. bond.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pitfalls-block">
+              <p class="pitfalls-title">Why “Cheap CIF” &amp; Unvetted DDP Shipments Often Cost More</p>
+              <ul>
+                <li><strong>Destination fee surprises under CIF:</strong> Overseas shippers sometimes discount ocean freight while their U.S. co-loader charges elevated destination terminal, chassis, and release fees before turning over the freight to your broker.</li>
+                <li><strong>Compliance liability under DDP:</strong> If an overseas seller undervalues goods or misclassifies HTS codes to lower their DDP quote, or names your U.S. company as Importer of Record without authorization, CBP holds the Importer of Record legally liable for back duties and penalties.</li>
+              </ul>
+            </div>
+
+            <div class="article-actions">
+              <a href="freight-forwarding.html" class="guide-ref-pill">Explore Global Freight Forwarding →</a>
+              <div class="article-actions-group">
+                <button type="button" class="btn-copy-link" data-copy-hash="incoterms">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6.5 9.5L9.5 6.5M5.2 10.8L3.8 12.2C2.8 13.2 2.8 14.2 3.8 14.2C4.8 14.2 5.4 13.6 6.2 12.8L7.2 11.8M10.8 5.2L12.2 3.8C13.2 2.8 13.2 1.8 12.2 1.8C11.2 1.8 10.6 2.4 9.8 3.2L8.8 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <span>Copy direct link to this guide</span>
+                </button>
+                <a href="offices.html#quote" class="btn btn-dark">Ask a broker about this →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ARTICLE 6: MARINE & FISHING VESSELS -->
+          <article id="marine-vessels" class="guide-article" data-article-id="marine-vessels" data-category="Regulated PGAs">
+            <div class="article-eyebrow-row">
+              <span class="cat-tag">Regulated PGAs</span>
+              <span class="read-time">5 min read</span>
+              <span class="hash-slug">#marine-vessels</span>
+            </div>
+            <h2>Marine &amp; Fishing Vessel Customs Compliance: U.S. &amp; Canadian Vessel Bonds and Pacific NW Operations</h2>
+            <p class="article-lead">
+              Commercial vessels, Pacific Northwest fishing fleets, tenders, and workboats crossing between U.S. and Canadian waters operate under specialized marine customs rules distinct from containerized freight. These transits require coordinated vessel bonds, arrival clearances, crew manifests, and foreign repair declarations.
+            </p>
+            <p>
+              Founded in Portland, Oregon in 1990 with deep roots across the Pacific Northwest (Oregon, Washington, and Alaska-bound marine corridors), Gallagher Transport supports commercial vessel owners, shipyards, and seafood operators with continuous U.S. and Canadian vessel bonds, formal vessel entry/clearance, and time-critical spare-parts clearances so vessels never miss a tide or fishing season opener.
+            </p>
+
+            <h3>Vessel Operator Compliance &amp; Documentation Checklist</h3>
+            <ul class="guide-checklist">
+              <li><strong>Vessel Registration &amp; Coast Guard Documentation:</strong> Current U.S. Coast Guard Certificate of Documentation (COD) or foreign registry papers, tonnage certificate, and IMO/official vessel number.</li>
+              <li><strong>Activity Code 3 International Carrier Bond (ICB):</strong> Required for commercial vessels entering U.S. ports from foreign waters, clearing cargo/catch, or operating cross-border transits through British Columbia.</li>
+              <li><strong>Advance Arrival &amp; Crew/Passenger Reporting:</strong> Electronic Notice of Arrival/Departure (eNOAD) submitted to USCG/CBP alongside crew lists (CBP Form I-418) and valid crewmember visas/passports prior to port arrival.</li>
+              <li><strong>Vessel Repair Entry (CBP Form 226):</strong> Mandatory declaration upon first U.S. port arrival after any foreign shipyard repairs, drydocking, or foreign-purchased vessel equipment, even when claiming a statutory duty exemption.</li>
+              <li><strong>Seafood &amp; Catch Regulatory Filings:</strong> NOAA Fisheries SIMP (Seafood Import Monitoring Program) traceability data, FDA Prior Notice for landed foreign-processed seafood, and Fish &amp; Wildlife (FWS) declarations where applicable.</li>
+            </ul>
+
+            <h3>Pacific Northwest &amp; Cross-Border Vessel Compliance Overview</h3>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Pacific Northwest and cross-border vessel compliance overview">
+              <table class="ref-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Operational Scenario</th>
+                    <th scope="col">Required Bond / Filing</th>
+                    <th scope="col">Governing Agencies</th>
+                    <th scope="col">Operational Focus</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>U.S. / Canada Commercial Transits</strong></td>
+                    <td>U.S. Activity Code 3 ICB &amp; Canadian carrier/vessel bond arrangements</td>
+                    <td>CBP, CBSA, USCG</td>
+                    <td>Inside Passage &amp; Salish Sea transits between Washington/Oregon, British Columbia, and Alaska</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Foreign Drydock &amp; Vessel Repairs</strong></td>
+                    <td>CBP Form 226 Vessel Repair Declaration (50% statutory repair duty unless exempted)</td>
+                    <td>CBP Vessel Repair Unit</td>
+                    <td>Filed upon first U.S. arrival; complete itemized foreign invoices needed within 90 days to document duty-free items</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Urgent Vessel Spares (Vessel-in-Distress)</strong></td>
+                    <td>Expedited Air/Ocean Customs Entry &amp; bonded transfer to berth</td>
+                    <td>CBP, EPA (engines), DOT</td>
+                    <td>Clearing replacement marine engines, hydraulics, or electronics directly to shipyard or dockside launch</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Commercial Fishing Catch &amp; Gear</strong></td>
+                    <td>ACE Entry, NOAA SIMP, FDA Prior Notice &amp; Bonded Warehouse/T&amp;E if transiting</td>
+                    <td>CBP, NOAA, FDA, USCG</td>
+                    <td>Protecting cold-chain integrity and verifying Jones Act / Nicholson Act compliance for landings</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pitfalls-block">
+              <p class="pitfalls-title">High-Stakes Vessel Compliance Pitfalls to Prevent</p>
+              <ul>
+                <li><strong>Failing to declare foreign repairs on first U.S. arrival:</strong> Under 19 U.S.C. § 1466, omitting foreign shipyard repairs or spare equipment purchased abroad triggers severe penalties, up to forfeiture of the vessel or its full value, even if the underlying repair qualified for an exemption.</li>
+                <li><strong>Jones Act &amp; Nicholson Act violations during cross-border moves:</strong> Moving merchandise, fishing gear, or catch between U.S. ports via foreign-built or foreign-flagged vessels without verified cabotage clearance can result in immediate CBP seizure or penalty assessments.</li>
+                <li><strong>Unplanned EPA Tier requirements on imported marine engines:</strong> Replacement marine diesel engines require EPA Form 3520-21 and verified U.S. EPA emissions certification before CBP will release them from the airport or port terminal.</li>
+              </ul>
+            </div>
+
+            <div class="article-actions">
+              <a href="freight-forwarding.html#projects" class="guide-ref-pill">Explore Vessel &amp; Project Logistics →</a>
+              <div class="article-actions-group">
+                <button type="button" class="btn-copy-link" data-copy-hash="marine-vessels">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6.5 9.5L9.5 6.5M5.2 10.8L3.8 12.2C2.8 13.2 2.8 14.2 3.8 14.2C4.8 14.2 5.4 13.6 6.2 12.8L7.2 11.8M10.8 5.2L12.2 3.8C13.2 2.8 13.2 1.8 12.2 1.8C11.2 1.8 10.6 2.4 9.8 3.2L8.8 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <span>Copy direct link to this guide</span>
+                </button>
+                <a href="offices.html#quote" class="btn btn-dark">Ask a broker about this →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <div id="copyLiveRegion" class="sr-only" role="status" aria-live="polite"></div>
+
+  <!-- MONUMENTAL 4-COLUMN DARK TEAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-statement">
+          <h2>Clear cargo at every U.S. port with one licensed broker team.</h2>
+          <div class="footer-cta-row">
+            <a href="offices.html#quote" class="btn btn-mint">Request a Quote</a>
+            <a href="tel:3033651000" class="btn btn-outline-light mono">303-365-1000</a>
+          </div>
+        </div>
+
+        <div class="footer-cols">
+          <div>
+            <p class="footer-col-title">Services</p>
+            <ul class="footer-list">
+              <li><a href="customs-brokerage.html">U.S. Customs Brokerage</a></li>
+              <li><a href="freight-forwarding.html">Global Freight Forwarding</a></li>
+              <li><a href="cargo-insurance.html">Cargo Insurance &amp; Bonds</a></li>
+              <li><a href="index.html#trade-map">Trade Corridor Map</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="footer-col-title">Trade Guides</p>
+            <ul class="footer-list">
+              <li><a href="guides.html#isf-10-2">ISF 10+2 Guide</a></li>
+              <li><a href="guides.html#customs-bonds">Customs Bonds</a></li>
+              <li><a href="guides.html#fda-pga">FDA, EPA, USDA &amp; DOT</a></li>
+              <li><a href="guides.html#duty-drawback">U.S. Duty Drawback</a></li>
+              <li><a href="guides.html#incoterms">Incoterms 2020</a></li>
+              <li><a href="guides.html#marine-vessels">Marine &amp; Fishing Vessels</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="footer-col-title">U.S. Offices</p>
+            <ul class="footer-list">
+              <li><a href="tel:3033651000">Denver HQ · <span class="mono">303-365-1000</span></a></li>
+              <li><a href="tel:3103223228">Los Angeles · <span class="mono">310-322-3228</span></a></li>
+              <li><a href="tel:5032558101">Portland / PNW · <span class="mono">503-255-8101</span></a></li>
+              <li><a href="tel:2814459779">Houston · <span class="mono">281-445-9779</span></a></li>
+              <li><a href="tel:6509523803">San Francisco · <span class="mono">650-952-3803</span></a></li>
+              <li><a href="tel:3149872211">St. Louis · <span class="mono">314-987-2211</span></a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="footer-col-title">Company</p>
+            <ul class="footer-list">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="offices.html">Offices &amp; Directory</a></li>
+              <li><a href="offices.html#quote">Start a Quote</a></li>
+              <li><a href="mailto:info@gallaghertransport.com">info@gallaghertransport.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Gallagher Transport International, Inc. Founded 1990 in Portland, OR · Denver Home Office since 1997.</span>
+        <span>Licensed U.S. Customs Broker &amp; Global Freight Forwarder</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site.js"></script>
+  <script>
+    (() => {
+      const filterBtns = Array.from(document.querySelectorAll('.filter-pill[data-category]'));
+      const searchInput = document.getElementById('guideSearchInput');
+      const searchClearBtn = document.getElementById('searchClearBtn');
+      const resultsStatus = document.getElementById('resultsStatus');
+      const cards = Array.from(document.querySelectorAll('[data-guide-card]'));
+      const articles = Array.from(document.querySelectorAll('[data-article-id]'));
+      const tocLinks = Array.from(document.querySelectorAll('[data-toc-link]'));
+      const emptyState = document.getElementById('guidesEmptyState');
+      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+      const copyLiveRegion = document.getElementById('copyLiveRegion');
+      const stickyFilterDock = document.getElementById('stickyFilterDock');
+      const blogFeedView = document.getElementById('blogFeedView');
+      const readerSection = document.getElementById('guideReaderSection');
+      const backToFeedBtn = document.getElementById('backToFeedBtn');
+      const articleHeroBanner = document.getElementById('articleHeroBanner');
+      const readerPosition = document.getElementById('readerPosition');
+      const prevGuideBtn = document.getElementById('prevGuideBtn');
+      const nextGuideBtn = document.getElementById('nextGuideBtn');
+
+      const GUIDE_PHOTOS = {
+        'isf-10-2': {
+          webp: './assets/guide-isf-manifest.webp',
+          jpg: './assets/guide-isf-manifest.jpg',
+          alt: 'Container vessel being loaded beneath gantry cranes at a deepwater port terminal prior to departure'
+        },
+        'customs-bonds': {
+          webp: './assets/guide-customs-bond.webp',
+          jpg: './assets/guide-customs-bond.jpg',
+          alt: 'Executive trade compliance desk with commercial customs binders overlooking a misty harbor'
+        },
+        'fda-pga': {
+          webp: './assets/guide-fda-coldchain.webp',
+          jpg: './assets/guide-fda-coldchain.jpg',
+          alt: 'Compliance specialist inspecting temperature-controlled food and medical cargo pallets in a port facility'
+        },
+        'duty-drawback': {
+          webp: './assets/guide-duty-drawback.webp',
+          jpg: './assets/guide-duty-drawback.jpg',
+          alt: 'Export-bound wooden crates and banded industrial pallets staged inside a sunlit U.S. bonded warehouse'
+        },
+        'incoterms': {
+          webp: './assets/guide-incoterms-handoff.webp',
+          jpg: './assets/guide-incoterms-handoff.jpg',
+          alt: 'Intermodal gantry crane lowering a steel shipping container onto a waiting drayage truck chassis'
+        },
+        'marine-vessels': {
+          webp: './assets/guide-marine-vessel.webp',
+          jpg: './assets/guide-marine-vessel.jpg',
+          alt: 'Commercial fishing trawler moored at a misty Pacific Northwest timber harbor dock'
+        }
+      };
+
+      const articleOrder = articles.map((art) => art.dataset.articleId);
+      let activeGuideId = articleOrder[0] || 'isf-10-2';
+      let activeCategory = 'all';
+      let searchQuery = '';
+
+      function showFeedView(shouldScroll = true) {
+        if (readerSection) readerSection.hidden = true;
+        if (stickyFilterDock) stickyFilterDock.hidden = false;
+        if (blogFeedView) blogFeedView.hidden = false;
+        if (articleHeroBanner) {
+          articleHeroBanner.replaceChildren();
+          articleHeroBanner.hidden = true;
+        }
+        if (history.replaceState && window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        if (shouldScroll && stickyFilterDock) {
+          stickyFilterDock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function openArticleView(id, shouldScroll = true) {
+        if (!articleOrder.includes(id)) return;
+        activeGuideId = id;
+        const idx = articleOrder.indexOf(id);
+
+        if (stickyFilterDock) stickyFilterDock.hidden = true;
+        if (blogFeedView) blogFeedView.hidden = true;
+        if (readerSection) readerSection.hidden = false;
+
+        articles.forEach((art) => {
+          const isMatch = art.dataset.articleId === id;
+          art.hidden = !isMatch;
+          art.classList.toggle('is-active-guide', isMatch);
+        });
+
+        tocLinks.forEach((link) => {
+          const isMatch = link.dataset.tocLink === id;
+          link.classList.toggle('is-active', isMatch);
+          if (isMatch) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+
+        if (articleHeroBanner && GUIDE_PHOTOS[id]) {
+          const photo = GUIDE_PHOTOS[id];
+          const pic = document.createElement('picture');
+          const src = document.createElement('source');
+          src.srcset = photo.webp;
+          src.type = 'image/webp';
+          const img = document.createElement('img');
+          img.src = photo.jpg;
+          img.alt = photo.alt;
+          img.width = 1280;
+          img.height = 720;
+          pic.append(src, img);
+          articleHeroBanner.replaceChildren(pic);
+          articleHeroBanner.hidden = false;
+        }
+
+        if (readerPosition) {
+          readerPosition.textContent = `Playbook ${idx + 1} of ${articleOrder.length}`;
+        }
+
+        if (history.replaceState) {
+          history.replaceState(null, '', '#' + id);
+        } else {
+          window.location.hash = id;
+        }
+
+        if (shouldScroll && readerSection) {
+          readerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function applyFilters() {
+        const q = searchQuery.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cat = card.dataset.category;
+          const textBlob = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+          const catMatch = activeCategory === 'all' || cat === activeCategory;
+          const queryMatch = !q || textBlob.includes(q);
+          const show = catMatch && queryMatch;
+          card.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyState) emptyState.hidden = visibleCount > 0;
+        if (searchClearBtn) searchClearBtn.hidden = q.length === 0;
+
+        if (resultsStatus) {
+          if (visibleCount === cards.length && activeCategory === 'all' && !q) {
+            resultsStatus.textContent = `Showing all ${cards.length} broker-written playbooks`;
+          } else if (visibleCount === 0) {
+            resultsStatus.textContent = '0 matching guides found';
+          } else {
+            const catLabel = activeCategory === 'all' ? 'all categories' : activeCategory;
+            resultsStatus.textContent = `Showing ${visibleCount} of ${cards.length} guides in ${catLabel}${q ? ` matching "${searchQuery.trim()}"` : ''}`;
+          }
+        }
+      }
+
+      function resetAllFilters() {
+        activeCategory = 'all';
+        searchQuery = '';
+        if (searchInput) searchInput.value = '';
+        filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.category === 'all')));
+        applyFilters();
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.category;
+          filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          searchQuery = searchInput.value;
+          applyFilters();
+        });
+      }
+
+      if (searchClearBtn) {
+        searchClearBtn.addEventListener('click', () => {
+          searchQuery = '';
+          if (searchInput) {
+            searchInput.value = '';
+            searchInput.focus();
+          }
+          applyFilters();
+        });
+      }
+
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', resetAllFilters);
+      }
+
+      if (backToFeedBtn) {
+        backToFeedBtn.addEventListener('click', () => showFeedView(true));
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+          const id = card.dataset.guideCard;
+          if (!id) return;
+          e.preventDefault();
+          openArticleView(id, true);
+        });
+      });
+
+      document.querySelectorAll('[data-jump-guide], [data-toc-link]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const targetId = anchor.dataset.jumpGuide || anchor.dataset.tocLink;
+          if (!targetId) return;
+          e.preventDefault();
+          e.stopPropagation();
+          openArticleView(targetId, true);
+        });
+      });
+
+      if (prevGuideBtn) {
+        prevGuideBtn.addEventListener('click', () => {
+          const idx = articleOrder.indexOf(activeGuideId);
+          const prevIdx = (idx - 1 + articleOrder.length) % articleOrder.length;
+          openArticleView(articleOrder[prevIdx], true);
+        });
+      }
+
+      if (nextGuideBtn) {
+        nextGuideBtn.addEventListener('click', () => {
+          const idx = articleOrder.indexOf(activeGuideId);
+          const nextIdx = (idx + 1) % articleOrder.length;
+          openArticleView(articleOrder[nextIdx], true);
+        });
+      }
+
+      window.addEventListener('hashchange', () => {
+        const id = (window.location.hash || '').replace(/^#/, '');
+        if (articleOrder.includes(id)) openArticleView(id, true);
+        else showFeedView(false);
+      });
+
+      const initialHash = (window.location.hash || '').replace(/^#/, '');
+      if (articleOrder.includes(initialHash)) {
+        openArticleView(initialHash, true);
+      } else {
+        showFeedView(false);
+      }
+
+      // 1-Click Copy Direct Guide Link with feedback
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (_) {
+          // Ignore clipboard restrictions in restricted contexts
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll('.btn-copy-link[data-copy-hash]').forEach((btn) => {
+        const labelSpan = btn.querySelector('span');
+        const originalText = labelSpan ? labelSpan.textContent : 'Copy direct link to this guide';
+        let timer = null;
+
+        btn.addEventListener('click', async () => {
+          const hash = btn.dataset.copyHash;
+          const baseUrl = window.location.href.split('#')[0];
+          const fullUrl = `${baseUrl}#${hash}`;
+
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(fullUrl);
+            } else {
+              fallbackCopy(fullUrl);
+            }
+          } catch (_) {
+            fallbackCopy(fullUrl);
+          }
+
+          btn.classList.add('is-copied');
+          if (labelSpan) labelSpan.textContent = 'Link copied';
+          if (copyLiveRegion) copyLiveRegion.textContent = `Direct link to #${hash} copied to clipboard.`;
+
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            btn.classList.remove('is-copied');
+            if (labelSpan) labelSpan.textContent = originalText;
+          }, 2400);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

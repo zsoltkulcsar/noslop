@@ -151,7 +151,8 @@ export function detectWave2EditorialSlop(snapshot: PageSnapshot, brief?: string)
 export function analyzeAdvisories(
   snapshot: PageSnapshot,
   brief?: string,
-  mode: "persuade" | "operate" | "read" | "experience" = "persuade"
+  mode: "persuade" | "operate" | "read" | "experience" = "persuade",
+  proofClass: "auto" | "photo-led" | "artifact-led" | "data-viz-led" | "editorial-led" = "auto"
 ): AdvisoryFinding[] {
   const { proseText, ctaTexts, slopCopRaw, journey } = snapshot;
   const findings: AdvisoryFinding[] = [];
@@ -184,10 +185,12 @@ export function analyzeAdvisories(
       "Dotted outlines can suggest unfinished content.", "Replace placeholders with a real example or remove them.");
   }
   advise("untraced-numerals", findUntracedNumerals(proseText, brief), "Metrics missing from the brief",
-    "These claims need a source.", "Verify the numbers before publishing or remove them.");
+    "Operational numbers (prices, hours, capacities) belong in complete business scaffolds as editable placeholders; unverified hype stats (ratings, %, user counts) do not.",
+    "List editable operational figures in your handoff checklist for the owner to confirm, and remove any unverified hype metrics.");
   if (journey.hasForm && journey.formAppearsSimulated) {
-    advise("simulated-form", ["Local submit handler"], "Form appears to simulate submission",
-      "The handler appears to keep submissions local.", "Label the form as a demo or local-only before users enter data.");
+    advise("simulated-form", ["Local submit handler"], "Form uses a local preview handler",
+      "The form handles submission client-side for previewing the flow.",
+      "Wire the form action to a live endpoint before production launch and note it in your handoff summary (do not clutter the live UI with 'Local demo — nothing is sent' banners).");
   }
   const crudeSvgs = snapshot.fingerprint.perceptual?.crudeSvgIllustrationCount ?? 0;
   if (crudeSvgs > 0) {
@@ -332,6 +335,52 @@ export function analyzeAdvisories(
       "Image craft or resolution defect (Plywood Effect)",
       "Upscaled, squashed, or low-resolution hero images immediately drag down perceived quality for the whole page.",
       "Use sharp, properly cropped (>= 1000px hero, object-fit: cover) curated photography or cohesive bespoke vector artwork."
+    );
+  }
+
+  // v5.0 L.I.F.T. Rhythm & Contrast-vs-Uniformity Advisory: catch dry consecutive hairline-only text sections
+  if ((mode === "persuade" || mode === "experience") && (perceptual?.hairlineOnlySectionStreak ?? 0) >= 3) {
+    advise(
+      "hairline-text-monotony",
+      [`${perceptual!.hairlineOnlySectionStreak} consecutive text-only bands share one flat background with zero media, icons, or tonal cards`],
+      "Dry hairline text-list monotony (too much uniformity)",
+      "Stacking 3+ flat text sections with only 1px dividers makes a business site feel like a cold spec sheet instead of an inviting experience.",
+      "Introduce a tonal surface shift, crisp line icons, soft tonal offer/room cards, or an asymmetric photo+story band to restore L.I.F.T. visual rhythm."
+    );
+  }
+
+  // v6.0 Wave-3 Editorial Slop & Data-Viz Craft Advisories
+  if ((perceptual?.duplicatePhotoSrcCount ?? 0) > 0) {
+    advise(
+      "duplicate-photo-reuse",
+      perceptual!.duplicatePhotoSamples ?? [`${perceptual!.duplicatePhotoSrcCount} repeated photo asset(s)`],
+      "Same photograph repeated across multiple cards",
+      "Reusing an identical image across adjacent room/product/feature cards immediately reads as an unfinished template.",
+      "Assign 1 unique photograph per visual slot or switch to a single-frame interactive room/item switcher."
+    );
+  }
+  if ((perceptual?.italicHeadingCount ?? 0) >= 4) {
+    advise(
+      "italic-heading-spam",
+      [`${perceptual!.italicHeadingCount} headings repeat the inline italic emphasis gimmick`],
+      "Wave-3 AI editorial tell: repeated inline italic headings",
+      "Applying roman + colored italic emphasis to 4+ consecutive section headings makes editorial typography feel mechanical.",
+      "Reserve display italic emphasis for at most 1–2 focal moments (Hero + 1 anchor section) and keep remaining headings crisp and upright."
+    );
+  }
+  const expectsDataViz =
+    proofClass === "data-viz-led" ||
+    (mode === "operate" &&
+      /\b(?:chart|graph|analytics|telemetry|revenue|cohort|treasury|energy|grid|metrics|forecast|dashboard)\b/i.test(
+        brief ?? ""
+      ));
+  if (expectsDataViz && (perceptual?.dataVizElementCount ?? 0) === 0) {
+    advise(
+      "dashboard-viz-missing",
+      ["0 interactive SVG/Canvas chart plots detected on a data-viz dashboard"],
+      "Analytics workspace lacks real data visualizations",
+      "Operational analytics dashboards should visualize trends and breakdowns directly rather than showing only static text boxes.",
+      "Add at least 2 real SVG or Canvas data visualizations (e.g., time-series line/area chart + category breakdown) with axes, units, legends, and interactive hover tooltips."
     );
   }
 

@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offices &amp; Free Quote | Gallagher Transport International</title>
+  <meta name="description" content="Direct phone, fax, and addresses for all six Gallagher Transport International U.S. offices in Denver, Los Angeles, Portland/PNW, Houston, San Francisco, and St. Louis, plus free customs and freight quote requests.">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/webp" href="./assets/hero-port.webp" fetchpriority="high">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./site.css">
+  <style>
+    .mega-guide-badge {
+      display: grid; place-items: center; width: 76px; height: 60px; border-radius: 8px;
+      background: var(--teal-deep); color: var(--accent-mint);
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em;
+    }
+
+    .dark-surface .btn-primary { background: #E9F7F1; color: var(--teal-deep); }
+    .dark-surface .btn-primary:hover { background: #FFFFFF; color: var(--teal-deep); }
+    .inner-hero-mail {
+      display: inline-flex; align-items: center; min-height: 44px;
+      color: #A6F2D4; text-decoration: underline; text-underline-offset: 3px;
+    }
+    .inner-hero-mail:hover { color: #FFFFFF; }
+    #directory, #quote { scroll-margin-top: 96px; }
+
+    .band-head { max-width: 66ch; margin-bottom: 32px; }
+    .band-lead { margin: 12px 0 0; color: var(--ink-muted); font-size: 1.025rem; }
+
+    /* Filterable 6-Office Hub */
+    .dir-toolbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 14px; margin-bottom: 28px;
+    }
+    .seg-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .seg-tab {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px;
+      border-radius: 999px; border: 1px solid var(--border-strong);
+      background: #FFFFFF; color: var(--ink);
+      font-family: var(--font-display); font-size: 0.875rem; font-weight: 600; cursor: pointer;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .seg-tab:hover { border-color: var(--ink); background: var(--stone-tint); }
+    .seg-tab[aria-pressed="true"] {
+      background: var(--teal-deep); color: #FFFFFF; border-color: var(--teal-deep);
+    }
+    .dir-count { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-muted); }
+
+    .office-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;
+    }
+    .office-card {
+      background: #FFFFFF; border: 1px solid var(--border-light); border-radius: 20px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: border-color 180ms var(--ease);
+    }
+    .office-card.is-selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .office-card[hidden] { display: none; }
+
+    /* Compact Deep Maritime-Teal Street Map Header inside each Office Card */
+    .office-map-link-wrap {
+      position: relative;
+      display: block;
+      height: 176px;
+      background: #0B2229;
+      border-bottom: 1px solid var(--border-light);
+      overflow: hidden;
+    }
+    .office-mini-map {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      background: #0B2229;
+    }
+    .office-mini-map .leaflet-tile-pane {
+      filter: sepia(0.45) hue-rotate(146deg) saturate(1.75) brightness(0.94) contrast(1.12);
+      transition: filter 220ms var(--ease);
+    }
+    .office-map-link-wrap:hover .office-mini-map .leaflet-tile-pane {
+      filter: sepia(0.4) hue-rotate(146deg) saturate(1.9) brightness(1.08) contrast(1.16);
+    }
+    .office-map-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 410;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 26, 31, 0.92);
+      border: 1px solid rgba(166, 242, 212, 0.34);
+      color: #A6F2D4;
+      pointer-events: none;
+    }
+    .office-map-dir-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 410;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(7, 26, 31, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .office-map-link-wrap:hover .office-map-dir-pill {
+      background: #0F343E;
+      border-color: rgba(166, 242, 212, 0.55);
+    }
+
+    /* Custom Architectural Maritime Map Marker inside Mini-Maps */
+    .gti-pin-wrap {
+      background: transparent;
+      border: 0;
+      display: grid !important;
+      place-items: center;
+    }
+    .gti-pin {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #071A1F;
+      border: 2.5px solid #5BE3B0;
+      box-shadow: 0 0 0 6px rgba(91, 227, 176, 0.28), 0 3px 10px rgba(7, 26, 31, 0.38);
+      display: grid;
+      place-items: center;
+    }
+    .gti-pin::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    .office-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1 1 auto;
+    }
+    .office-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .office-head h3 { font-size: 1.1875rem; color: var(--ink); }
+    .office-focus { margin: 0; font-size: 0.8875rem; color: var(--ink-muted); line-height: 1.45; }
+    .office-address {
+      font-style: normal; font-size: 0.9rem; color: var(--ink); line-height: 1.45;
+      padding-top: 10px; border-top: 1px solid var(--border-light);
+    }
+    .office-phones { display: flex; flex-direction: column; gap: 2px; }
+    .office-tel {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+      font-family: var(--font-mono); font-size: 0.9rem; font-weight: 500; color: var(--accent);
+    }
+    .office-tel:hover { text-decoration: underline; }
+    .office-tel-tag {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--ink-muted); min-width: 38px;
+    }
+    .office-fax { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-muted); }
+    .office-foot {
+      margin-top: auto;
+      padding-top: 10px;
+    }
+    .office-foot .btn { width: 100%; }
+    .map-credit-note {
+      margin: 18px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+    .map-credit-note a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Quote Section */
+    .quote-layout {
+      display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 36px; align-items: start;
+    }
+    .quote-aside { display: flex; flex-direction: column; gap: 24px; }
+    .prep-list { list-style: none; padding: 0; margin: 0; }
+    .prep-list li {
+      border-top: 1px solid var(--border-light); padding: 14px 0; font-size: 0.9375rem; color: var(--ink-muted);
+    }
+    .prep-list li:last-child { border-bottom: 1px solid var(--border-light); }
+    .prep-list strong { color: var(--ink); display: block; font-family: var(--font-display); margin-bottom: 2px; }
+
+    .aside-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hq-desk {
+      background: var(--teal-deep); color: var(--ink-on-dark);
+      border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .hq-desk h3 { color: #FFFFFF; font-size: 1.2rem; }
+    .hq-desk p { margin: 0; font-size: 0.9125rem; color: var(--ink-on-dark-muted); }
+    .hq-desk a {
+      display: inline-flex; align-items: center; min-height: 44px;
+      font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent-mint);
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+
+    /* Urgency Toggle & Form */
+    .urgency-bar {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+      margin-bottom: 18px;
+    }
+    .urgency-btn {
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+      min-height: 58px; padding: 10px 14px; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: var(--stone-canvas); color: var(--ink);
+      cursor: pointer; text-align: left;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .urgency-btn strong { font-family: var(--font-display); font-size: 0.9375rem; }
+    .urgency-btn small { font-size: 0.78rem; color: var(--ink-muted); margin-top: 2px; }
+    .urgency-btn[aria-pressed="true"] {
+      background: var(--teal-deep); border-color: var(--teal-deep); color: #FFFFFF;
+    }
+    .urgency-btn[aria-pressed="true"] small { color: var(--accent-mint); }
+
+    .urgent-alert {
+      display: none; padding: 14px 16px; border-radius: 12px; margin-bottom: 18px;
+      background: #FFF7ED; border: 1px solid #FDBA74; color: #7C2D12; font-size: 0.9rem;
+    }
+    .urgent-alert.is-visible { display: block; }
+    .urgent-alert a {
+      display: inline-flex; align-items: center; min-height: 44px;
+      font-family: var(--font-mono); font-weight: 700; color: #7C2D12; text-decoration: underline;
+    }
+
+    .route-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: 10px; margin-bottom: 18px;
+      background: var(--accent-soft); border: 1px solid #B7DEC8; font-size: 0.875rem; color: var(--ink);
+    }
+    .route-banner.is-visible { display: flex; }
+
+    .error-banner {
+      display: none; padding: 12px 14px; border-radius: 10px; margin-bottom: 16px;
+      background: #FEF2F2; border: 1px solid #FCA5A5; color: #991B1B; font-size: 0.9rem; font-weight: 600;
+    }
+    .error-banner.is-visible { display: block; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-full { grid-column: 1 / -1; }
+    .field label { font-family: var(--font-display); font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%; min-height: 46px; padding: 10px 13px; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--stone-canvas);
+      font-size: 0.9375rem; color: var(--ink);
+      transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .field textarea { min-height: 104px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent); background: #FFFFFF;
+    }
+    .field [aria-invalid="true"] { border-color: #B91C1C; }
+
+    .submit-stack { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .submit-stack .btn-dark { width: 100%; }
+    .risk-reversal {
+      margin: 0; font-size: 0.85rem; color: var(--ink-muted); text-align: center; line-height: 1.5;
+    }
+
+    /* XSS-safe Confirmation Panel */
+    .quote-confirm {
+      display: none; padding-top: 4px;
+    }
+    .quote-confirm.is-visible { display: block; }
+    .confirm-badge {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      background: var(--accent-soft); color: var(--accent); padding: 4px 10px; border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .quote-confirm h3 { font-size: 1.4rem; color: var(--ink); margin-bottom: 8px; }
+    .quote-confirm p { margin: 0 0 18px; color: var(--ink-muted); font-size: 0.95rem; }
+    .confirm-rows {
+      margin: 0 0 22px; border-top: 1px solid var(--border-light);
+    }
+    .confirm-row {
+      display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border-light); font-size: 0.9rem;
+    }
+    .confirm-row dt { font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; color: var(--ink-muted); padding-top: 2px; }
+    .confirm-row dd { margin: 0; color: var(--ink); font-weight: 500; word-break: break-word; }
+    .confirm-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .copy-feedback { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); min-height: 20px; margin-top: 10px; }
+
+    @media (max-width: 1080px) {
+      .office-grid, .quote-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .form-grid, .urgency-bar { grid-template-columns: 1fr; }
+      .confirm-row { grid-template-columns: 1fr; gap: 2px; }
+      .hero-actions .btn, .confirm-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body class="inner-cinematic">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand" href="index.html" aria-label="Gallagher Transport International — Home">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#12333B" stroke="rgba(255,255,255,0.22)"/>
+          <path d="M9 12.5H27M9 18H23.5M9 23.5H19" stroke="#5BE3B0" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="25.5" cy="23.5" r="2.75" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Gallagher Transport</span>
+          <span class="brand-sub">Est. 1990</span>
+        </span>
+      </a>
+
+      <nav class="nav-pill-shell" aria-label="Primary">
+        <button type="button" class="pill-trigger" data-mega="services" aria-expanded="false" aria-controls="mega-services">
+          Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button type="button" class="pill-trigger" data-mega="guides" aria-expanded="false" aria-controls="mega-guides">
+          Trade Guides
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a class="pill-link" href="about.html">About</a>
+        <a class="pill-link" href="offices.html" aria-current="page">Offices</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="tel:3033651000" class="header-tel">303-365-1000</a>
+        <a href="offices.html#quote" class="btn btn-nav-cta">Request a quote</a>
+      </div>
+
+      <div class="mobile-controls">
+        <a href="tel:3033651000" class="mobile-call-btn">Call</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
+    </div>
+
+    <!-- Expandable Mega-Menu Host (Zero <img> tags — crisp geometric SVG emblems only) -->
+    <div class="mega-host">
+      <!-- Mega-Menu 1: 3 Core Services + Slim Utility Bar -->
+      <div class="mega-panel" id="mega-services" data-mega-panel="services" hidden aria-hidden="true">
+        <div class="mega-services-grid">
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>U.S. Customs Brokerage</h3>
+              <p class="mega-service-desc">Licensed CBP clearance across every U.S. ocean, air, and land port via Remote Location Filing.</p>
+              <ul class="mega-service-bullets">
+                <li>ISF 10+2 &amp; Continuous Bonds</li>
+                <li>FDA, EPA, USDA &amp; DOT Releases</li>
+                <li>Duty Drawback &amp; HTS Audits</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="customs-brokerage.html">Explore Customs Brokerage <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7-5H9L2 8z"/><path d="M12 3v19"/><path d="M2 12h20"/></svg>
+              </div>
+              <h3>Global Freight &amp; Logistics</h3>
+              <p class="mega-service-desc">Door-to-door ocean, air, and inland transport tied directly to your customs release file.</p>
+              <ul class="mega-service-bullets">
+                <li>Ocean FCL &amp; Consolidated LCL</li>
+                <li>Priority Global Air Cargo</li>
+                <li>Port Drayage, Rail &amp; Warehousing</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="freight-forwarding.html">Explore Freight &amp; Logistics <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="mega-service-card">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10"/><path d="M7 13h6"/><circle cx="16.5" cy="14.5" r="2"/></svg>
+              </div>
+              <h3>All-Risk Cargo Insurance</h3>
+              <p class="mega-service-desc">Warehouse-to-warehouse marine, air, and ground transit protection beyond carrier weight caps.</p>
+              <ul class="mega-service-bullets">
+                <li>CIF + 10% Full Landed Value</li>
+                <li>General Average Protection</li>
+                <li>Direct Broker Claims Support</li>
+              </ul>
+            </div>
+            <a class="mega-service-cta" href="cargo-insurance.html">Explore Cargo Insurance <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+
+        <div class="mega-utility-bar">
+          <span class="mega-utility-label">Interactive Trade Tools</span>
+          <div class="mega-utility-links">
+            <a class="mega-utility-link" href="index.html#trade-map">U.S. Port Map <span aria-hidden="true">&rarr;</span></a>
+            <a class="mega-utility-link" href="index.html#readiness">10-Second Shipment Readiness Check <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mega-Menu 2: All 6 Long-Form Trade Guides + Right Summary Panel -->
+      <div class="mega-panel" id="mega-guides" data-mega-panel="guides" hidden aria-hidden="true">
+        <div class="mega-guides-layout">
+          <div class="mega-col">
+            <p class="mega-col-title">Customs &amp; Compliance</p>
+            <a class="mega-item" href="guides.html#isf-10-2">
+              <strong>ISF 10+2 Filing Rules</strong>
+              <span>24-hour ocean pre-lading elements &amp; penalties</span>
+            </a>
+            <a class="mega-item" href="guides.html#customs-bonds">
+              <strong>Customs Bonds Explained</strong>
+              <span>Continuous annual vs. single-entry breakeven</span>
+            </a>
+            <a class="mega-item" href="guides.html#fda-pga">
+              <strong>FDA, EPA &amp; DOT Holds</strong>
+              <span>Prior Notice and Partner Agency release steps</span>
+            </a>
+          </div>
+
+          <div class="mega-col">
+            <p class="mega-col-title">Trade &amp; Operations</p>
+            <a class="mega-item" href="guides.html#duty-drawback">
+              <strong>Duty Drawback Claims</strong>
+              <span>Reclaim up to 99% of duties on exported goods</span>
+            </a>
+            <a class="mega-item" href="guides.html#incoterms">
+              <strong>Incoterms 2020 Guide</strong>
+              <span>EXW, FOB, CIF, and DDP cost &amp; risk boundaries</span>
+            </a>
+            <a class="mega-item" href="guides.html#marine-vessels">
+              <strong>Marine &amp; Fishing Vessels</strong>
+              <span>Yacht imports, vessel bonds &amp; PNW port rules</span>
+            </a>
+          </div>
+
+          <div class="mega-guides-summary">
+            <div>
+              <div class="mega-service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </div>
+              <h3>Broker-Written Trade Library</h3>
+              <p>Six practical U.S. import playbooks maintained by our licensed compliance desks since 1990.</p>
+            </div>
+            <div class="mega-summary-actions">
+              <a class="mega-summary-btn mega-summary-btn-primary" href="guides.html">Browse all 6 trade guides <span aria-hidden="true">&rarr;</span></a>
+              <a class="mega-summary-btn mega-summary-btn-secondary" href="offices.html#quote">Ask a licensed broker <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <div class="mobile-drawer-body">
+          <div>
+            <p class="mob-group-title">Services</p>
+            <div class="mob-links">
+              <a href="customs-brokerage.html">U.S. Customs Brokerage</a>
+              <a href="freight-forwarding.html">Global Freight &amp; Logistics</a>
+              <a href="cargo-insurance.html">All-Risk Cargo Insurance</a>
+              <a href="index.html#trade-map">U.S. Port Map</a>
+              <a href="index.html#readiness">10-Second Shipment Readiness Check</a>
+            </div>
+          </div>
+          <div>
+            <p class="mob-group-title">Trade Guides</p>
+            <div class="mob-links">
+              <a href="guides.html">Browse All 6 Trade Guides</a>
+              <a href="guides.html#isf-10-2">ISF 10+2 Filing Rules</a>
+              <a href="guides.html#customs-bonds">Customs Bonds Explained</a>
+              <a href="guides.html#fda-pga">FDA, EPA &amp; DOT Holds</a>
+              <a href="guides.html#duty-drawback">Duty Drawback Claims</a>
+              <a href="guides.html#incoterms">Incoterms 2020 Guide</a>
+              <a href="guides.html#marine-vessels">Marine &amp; Fishing Vessels</a>
+            </div>
+          </div>
+          <div>
+            <p class="mob-group-title">Company</p>
+            <div class="mob-links">
+              <a href="about.html">About Gallagher (Est. 1990)</a>
+              <a href="offices.html">Six U.S. Offices</a>
+              <a href="offices.html#quote">Request a Quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="mega-backdrop" id="megaBackdrop" aria-hidden="true"></div>
+
+  <main id="main">
+    <section class="inner-hero-cinematic dark-surface">
+      <div class="inner-hero-bg">
+        <picture>
+          <source srcset="./assets/hero-port.webp" type="image/webp">
+          <img
+            src="./assets/hero-port.jpg"
+            alt="Aerial view of a deepwater U.S. container port terminal with gantry cranes, docked container ships, and intermodal yards at golden hour"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+          >
+        </picture>
+      </div>
+      <div class="inner-hero-scrim" data-scrim="true" aria-hidden="true"></div>
+      <div class="container inner-hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Offices &amp; Free Quote</span>
+        </nav>
+
+        <p class="kicker">Six Regional U.S. Offices · Nationwide CBP Filing</p>
+        <h1>Direct phone lines to six U.S. offices, clearing every port of entry.</h1>
+        <p class="hero-lead">
+          Call our licensed customs brokers and freight coordinators directly in Denver, Los Angeles, Portland/PNW, Houston, San Francisco, or St. Louis—or prepare a customs, freight, or cargo insurance quote below.
+        </p>
+        <div class="hero-actions">
+          <a href="#quote" class="btn btn-primary">
+            Start a free quote <span class="arr" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="tel:3033651000" class="btn btn-outline-light">Call Denver HQ: 303-365-1000</a>
+        </div>
+        <div class="inner-hero-meta" aria-label="Office network summary">
+          <span>6 Regional U.S. Offices</span>
+          <span>Nationwide Remote Location Filing</span>
+          <span>General inquiries: <a href="mailto:info@gallaghertransport.com" class="inner-hero-mail">info@gallaghertransport.com</a></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="stone-sheet">
+      <!-- Band 1: Filterable 6-Office U.S. Regional Hub -->
+      <section id="directory" class="sheet-band" aria-labelledby="directory-heading">
+        <div class="container">
+          <div class="band-head">
+            <p class="kicker">U.S. Office Directory</p>
+            <h2 id="directory-heading">Filter by region, call directly, or route your quote</h2>
+            <p class="band-lead">
+              Every regional office clears freight across all U.S. ports via Remote Location Filing while offering local expertise at its primary coastal or inland gateway.
+            </p>
+          </div>
+
+          <div class="dir-toolbar">
+            <div class="seg-tabs" role="group" aria-label="Filter offices by U.S. region">
+              <button type="button" class="seg-tab" data-region-filter="all" aria-pressed="true">All 6 Offices</button>
+              <button type="button" class="seg-tab" data-region-filter="west" aria-pressed="false">West Coast</button>
+              <button type="button" class="seg-tab" data-region-filter="inland" aria-pressed="false">Mountain &amp; Midwest</button>
+              <button type="button" class="seg-tab" data-region-filter="gulf" aria-pressed="false">Gulf Coast</button>
+            </div>
+            <span class="dir-count" id="officeCount" role="status" aria-live="polite">Showing 6 of 6 U.S. offices</span>
+          </div>
+
+          <div class="office-grid" id="officeGrid">
+            <article class="office-card is-selected" data-region="inland" data-office-id="Denver, CO (Home Office)">
+              <a class="office-map-link-wrap" href="https://www.google.com/maps/search/?api=1&amp;query=4700+Oakland+Street+Suite+140+Denver+CO+80239" target="_blank" rel="noopener noreferrer" aria-label="Open Denver Home Office location in Google Maps">
+                <div class="office-mini-map" data-mini-map="denver" data-lat="39.7824" data-lng="-104.8468"></div>
+                <span class="office-map-badge">Home Office</span>
+                <span class="office-map-dir-pill">Directions &nearr;</span>
+              </a>
+              <div class="office-body">
+                <div class="office-head">
+                  <h3>Denver, CO</h3>
+                </div>
+                <p class="office-focus">Home Office &amp; Accounting · Denver Air, Inland Rail &amp; Nationwide U.S. CBP Filing</p>
+                <address class="office-address">
+                  4700 Oakland Street, Suite 140<br>
+                  Denver, CO 80239
+                </address>
+                <div class="office-phones">
+                  <a href="tel:3033651000" class="office-tel"><span class="office-tel-tag">Phone</span>303-365-1000</a>
+                  <span class="office-fax">Fax: 303-365-2000</span>
+                </div>
+                <div class="office-foot">
+                  <button type="button" class="btn btn-outline-dark route-office-btn" data-route-office="Denver, CO (Home Office)">Route quote here</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="office-card" data-region="west" data-office-id="Los Angeles, CA">
+              <a class="office-map-link-wrap" href="https://www.google.com/maps/search/?api=1&amp;query=385+Van+Ness+Ave+Suite+120+Torrance+CA+90501" target="_blank" rel="noopener noreferrer" aria-label="Open Los Angeles Regional Office location in Google Maps">
+                <div class="office-mini-map" data-mini-map="la" data-lat="33.8415" data-lng="-118.3168"></div>
+                <span class="office-map-badge">West Coast</span>
+                <span class="office-map-dir-pill">Directions &nearr;</span>
+              </a>
+              <div class="office-body">
+                <div class="office-head">
+                  <h3>Los Angeles, CA</h3>
+                </div>
+                <p class="office-focus">Ports of Los Angeles &amp; Long Beach · LAX Air Cargo &amp; Southern California Drayage</p>
+                <address class="office-address">
+                  385 Van Ness Ave, Suite 120<br>
+                  Torrance, CA 90501
+                </address>
+                <div class="office-phones">
+                  <a href="tel:3103223228" class="office-tel"><span class="office-tel-tag">Phone</span>310-322-3228</a>
+                  <span class="office-fax">Fax: 310-322-3188</span>
+                </div>
+                <div class="office-foot">
+                  <button type="button" class="btn btn-outline-dark route-office-btn" data-route-office="Los Angeles, CA">Route quote here</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="office-card" data-region="west" data-office-id="Portland / Pacific Northwest">
+              <a class="office-map-link-wrap" href="https://www.google.com/maps/search/?api=1&amp;query=11719+NE+95th+St+Suite+K+Vancouver+WA+98682" target="_blank" rel="noopener noreferrer" aria-label="Open Portland and Pacific Northwest Office location in Google Maps">
+                <div class="office-mini-map" data-mini-map="portland" data-lat="45.6912" data-lng="-122.5516"></div>
+                <span class="office-map-badge">Founded 1990</span>
+                <span class="office-map-dir-pill">Directions &nearr;</span>
+              </a>
+              <div class="office-body">
+                <div class="office-head">
+                  <h3>Portland / Pacific Northwest</h3>
+                </div>
+                <p class="office-focus">Ports of Portland, Tacoma &amp; Seattle · Columbia River &amp; Marine Vessel Clearances</p>
+                <address class="office-address">
+                  11719 NE 95th St., Suite K<br>
+                  Vancouver, WA 98682
+                </address>
+                <div class="office-phones">
+                  <a href="tel:5032558101" class="office-tel"><span class="office-tel-tag">OR</span>503-255-8101</a>
+                  <a href="tel:3607508830" class="office-tel"><span class="office-tel-tag">WA</span>360-750-8830</a>
+                  <span class="office-fax">Fax: 360-750-8722</span>
+                </div>
+                <div class="office-foot">
+                  <button type="button" class="btn btn-outline-dark route-office-btn" data-route-office="Portland / Pacific Northwest">Route quote here</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="office-card" data-region="gulf" data-office-id="Houston, TX">
+              <a class="office-map-link-wrap" href="https://www.google.com/maps/search/?api=1&amp;query=3838+N+Sam+Houston+Pkwy+E+Suite+110+Houston+TX+77032" target="_blank" rel="noopener noreferrer" aria-label="Open Houston Regional Office location in Google Maps">
+                <div class="office-mini-map" data-mini-map="houston" data-lat="29.9396" data-lng="-95.3357"></div>
+                <span class="office-map-badge">Gulf Coast</span>
+                <span class="office-map-dir-pill">Directions &nearr;</span>
+              </a>
+              <div class="office-body">
+                <div class="office-head">
+                  <h3>Houston, TX</h3>
+                </div>
+                <p class="office-focus">Port of Houston, IAH Air Cargo &amp; Gulf Coast Ocean, Project, and Energy Freight</p>
+                <address class="office-address">
+                  3838 N Sam Houston Pkwy E, Suite 110<br>
+                  Houston, TX 77032
+                </address>
+                <div class="office-phones">
+                  <a href="tel:2814459779" class="office-tel"><span class="office-tel-tag">Phone</span>281-445-9779</a>
+                </div>
+                <div class="office-foot">
+                  <button type="button" class="btn btn-outline-dark route-office-btn" data-route-office="Houston, TX">Route quote here</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="office-card" data-region="west" data-office-id="San Francisco, CA">
+              <a class="office-map-link-wrap" href="https://www.google.com/maps/search/?api=1&amp;query=433+Airport+Blvd+Suite+225+Burlingame+CA+94010" target="_blank" rel="noopener noreferrer" aria-label="Open San Francisco Regional Office location in Google Maps">
+                <div class="office-mini-map" data-mini-map="sf" data-lat="37.5906" data-lng="-122.3458"></div>
+                <span class="office-map-badge">West Coast</span>
+                <span class="office-map-dir-pill">Directions &nearr;</span>
+              </a>
+              <div class="office-body">
+                <div class="office-head">
+                  <h3>San Francisco, CA</h3>
+                </div>
+                <p class="office-focus">Port of Oakland, SFO Air Cargo &amp; Northern California Perishable &amp; Tech Imports</p>
+                <address class="office-address">
+                  433 Airport Blvd, Suite 225<br>
+                  Burlingame, CA 94010
+                </address>
+                <div class="office-phones">
+                  <a href="tel:6509523803" class="office-tel"><span class="office-tel-tag">Phone</span>650-952-3803</a>
+                </div>
+                <div class="office-foot">
+                  <button type="button" class="btn btn-outline-dark route-office-btn" data-route-office="San Francisco, CA">Route quote here</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="office-card" data-region="inland" data-office-id="St. Louis, MO">
+              <a class="office-map-link-wrap" href="https://www.google.com/maps/search/?api=1&amp;query=1330+Riverdale+Cir+Chesterfield+MO+63005" target="_blank" rel="noopener noreferrer" aria-label="Open St. Louis Regional Office location in Google Maps">
+                <div class="office-mini-map" data-mini-map="stlouis" data-lat="38.6598" data-lng="-90.5692"></div>
+                <span class="office-map-badge">Midwest</span>
+                <span class="office-map-dir-pill">Directions &nearr;</span>
+              </a>
+              <div class="office-body">
+                <div class="office-head">
+                  <h3>St. Louis, MO</h3>
+                </div>
+                <p class="office-focus">Midwest Inland Rail Intermodal, Air Freight &amp; Cross-Country Distribution</p>
+                <address class="office-address">
+                  1330 Riverdale Cir<br>
+                  Chesterfield, MO 63005
+                </address>
+                <div class="office-phones">
+                  <a href="tel:3149872211" class="office-tel"><span class="office-tel-tag">Phone</span>314-987-2211</a>
+                </div>
+                <div class="office-foot">
+                  <button type="button" class="btn btn-outline-dark route-office-btn" data-route-office="St. Louis, MO">Route quote here</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <p class="map-credit-note">Map tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a>, HERE, Garmin &amp; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></p>
+        </div>
+      </section>
+
+      <!-- Band 2: Urgency-Triage Free Quote Form -->
+      <section id="quote" class="sheet-band" aria-labelledby="quote-heading">
+        <div class="container">
+          <div class="quote-layout">
+            <div class="quote-aside">
+              <div>
+                <p class="kicker">Free Quote Request</p>
+                <h2 id="quote-heading">Request a customs, freight, or cargo insurance quote</h2>
+                <p class="band-lead">
+                  Tell us whether your shipment is upcoming or arriving inside 72 hours. We prepare a clean routing summary you can send straight to our desk.
+                </p>
+              </div>
+
+              <ul class="prep-list" aria-label="Helpful shipment details">
+                <li>
+                  <strong>Commodity &amp; agency scope</strong>
+                  Product description, HTS code if known, and any FDA, EPA, DOT, or USDA requirements.
+                </li>
+                <li>
+                  <strong>Origin &amp; U.S. port</strong>
+                  Origin country or port, U.S. port of discharge, and final delivery city or ZIP code.
+                </li>
+                <li>
+                  <strong>Mode, value &amp; timeline</strong>
+                  FCL/LCL dimensions, air weight, bond status, or commercial invoice value for cargo insurance.
+                </li>
+              </ul>
+
+              <div class="aside-pills">
+                <a href="guides.html#isf-10-2" class="guide-ref-pill">ISF 10+2 guide <span aria-hidden="true">&rarr;</span></a>
+                <a href="guides.html#customs-bonds" class="guide-ref-pill">Customs bonds guide <span aria-hidden="true">&rarr;</span></a>
+              </div>
+
+              <div class="hq-desk">
+                <h3>Need immediate port assistance?</h3>
+                <p>Call our Denver Home Office directly or email commercial invoices and arrival notices.</p>
+                <a href="tel:3033651000">Denver HQ: 303-365-1000</a>
+                <a href="mailto:info@gallaghertransport.com">info@gallaghertransport.com</a>
+              </div>
+            </div>
+
+            <div class="sheet-card-white">
+              <div id="quoteFormWrap">
+                <p class="kicker">Urgency Triage</p>
+                <h3 style="font-size: 1.35rem; margin-bottom: 14px;">Shipment &amp; Contact Details</h3>
+
+                <div class="urgency-bar" role="group" aria-label="Shipment urgency">
+                  <button type="button" class="urgency-btn" data-urgency="standard" aria-pressed="true">
+                    <strong>Upcoming shipment</strong>
+                    <small>Planning quote, bond, or routing</small>
+                  </button>
+                  <button type="button" class="urgency-btn" data-urgency="urgent" aria-pressed="false">
+                    <strong>Arriving &lt; 72h / Port hold</strong>
+                    <small>Priority clearance or urgent release</small>
+                  </button>
+                </div>
+
+                <div class="urgent-alert" id="urgentAlert" role="status" aria-live="polite">
+                  <strong>Priority clearance selected:</strong> For vessels arriving inside 72 hours or active CBP/PGA holds, call your routed desk directly at
+                  <a href="tel:3033651000" id="urgentDeskTel">303-365-1000</a>
+                  while preparing your summary below.
+                </div>
+
+                <div class="route-banner" id="routeBanner" role="status" aria-live="polite">
+                  <span id="routeBannerText">Quote routed to Denver, CO (Home Office).</span>
+                </div>
+
+                <div class="error-banner" id="formErrorBanner" role="alert"></div>
+
+                <form id="fullQuoteForm" novalidate>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="qService">Service Scope *</label>
+                      <select id="qService" name="service" required>
+                        <option value="Customs Brokerage">Customs Brokerage</option>
+                        <option value="Freight Forwarding">Freight Forwarding</option>
+                        <option value="All-Risk Cargo Insurance">All-Risk Cargo Insurance</option>
+                        <option value="Full Door-to-Door (Customs + Freight)">Full Door-to-Door (Customs + Freight)</option>
+                      </select>
+                    </div>
+
+                    <div class="field">
+                      <label for="qMode">Transport Mode *</label>
+                      <select id="qMode" name="mode" required>
+                        <option value="Ocean FCL (Full Container)">Ocean FCL (Full Container)</option>
+                        <option value="Ocean LCL (Consolidated)">Ocean LCL (Consolidated)</option>
+                        <option value="Air Freight">Air Freight</option>
+                        <option value="Ground Trucking & Rail Intermodal">Ground Trucking &amp; Rail Intermodal</option>
+                        <option value="Customs Clearance Only">Customs Clearance Only</option>
+                      </select>
+                    </div>
+
+                    <div class="field">
+                      <label for="qCommodity">Commodity / Agency Scope *</label>
+                      <select id="qCommodity" name="commodity" required>
+                        <option value="General Commercial">General Commercial</option>
+                        <option value="FDA Food, Beverage & Perishables">FDA Food, Beverage &amp; Perishables</option>
+                        <option value="Medical & Specialty Equipment">Medical &amp; Specialty Equipment</option>
+                        <option value="EPA / DOT Regulated Cargo">EPA / DOT Regulated Cargo</option>
+                        <option value="USDA & Fish/Wildlife">USDA &amp; Fish/Wildlife</option>
+                        <option value="TTB Alcohol & Beverage">TTB Alcohol &amp; Beverage</option>
+                        <option value="Marine & Fishing Vessels">Marine &amp; Fishing Vessels</option>
+                      </select>
+                    </div>
+
+                    <div class="field">
+                      <label for="qOffice">Preferred U.S. Office *</label>
+                      <select id="qOffice" name="office" required>
+                        <option value="Denver, CO (Home Office)">Denver, CO (Home Office) · 303-365-1000</option>
+                        <option value="Los Angeles, CA">Los Angeles, CA · 310-322-3228</option>
+                        <option value="Portland / Pacific Northwest">Portland / Pacific Northwest · 503-255-8101</option>
+                        <option value="Houston, TX">Houston, TX · 281-445-9779</option>
+                        <option value="San Francisco, CA">San Francisco, CA · 650-952-3803</option>
+                        <option value="St. Louis, MO">St. Louis, MO · 314-987-2211</option>
+                      </select>
+                    </div>
+
+                    <div class="field">
+                      <label for="qName">Full Name *</label>
+                      <input id="qName" name="name" type="text" required autocomplete="name" placeholder="Jordan Taylor">
+                    </div>
+
+                    <div class="field">
+                      <label for="qCompany">Company Name *</label>
+                      <input id="qCompany" name="company" type="text" required autocomplete="organization" placeholder="Pacific Trade Supply LLC">
+                    </div>
+
+                    <div class="field">
+                      <label for="qEmail">Work Email *</label>
+                      <input id="qEmail" name="email" type="email" required autocomplete="email" placeholder="name@company.com">
+                    </div>
+
+                    <div class="field">
+                      <label for="qPhone">Direct Phone</label>
+                      <input id="qPhone" name="phone" type="tel" autocomplete="tel" placeholder="(303) 555-0140">
+                    </div>
+
+                    <div class="field field-full">
+                      <label for="qLane">Origin Country / Port &amp; U.S. Destination</label>
+                      <input id="qLane" name="lane" type="text" placeholder="e.g., Rotterdam to Port of Houston, final delivery Dallas, TX">
+                    </div>
+
+                    <div class="field field-full">
+                      <label for="qNotes">Cargo Value, Timing, or Compliance Notes</label>
+                      <textarea id="qNotes" name="notes" placeholder="Share cargo dimensions/weight, vessel ETA, bond status, or commercial invoice value for cargo insurance."></textarea>
+                    </div>
+                  </div>
+
+                  <div class="submit-stack">
+                    <button type="submit" class="btn btn-dark">Prepare Free Quote Request</button>
+                    <p class="risk-reversal">
+                      No obligation and no retainer required — review clear brokerage, bond, freight, or insurance options directly with a licensed U.S. desk.
+                    </p>
+                  </div>
+                </form>
+              </div>
+
+              <div class="quote-confirm" id="quoteConfirmation" role="status" aria-live="polite">
+                <span class="confirm-badge">Summary Ready to Send</span>
+                <h3>Your quote request is prepared</h3>
+                <p id="confirmIntro"></p>
+                <dl class="confirm-rows" id="confirmRows"></dl>
+                <div class="confirm-actions">
+                  <a href="mailto:info@gallaghertransport.com" class="btn btn-dark" id="mailtoBtn">Open in email client <span class="arr" aria-hidden="true">&rarr;</span></a>
+                  <button type="button" class="btn btn-outline-dark" id="copySummaryBtn">Copy summary</button>
+                  <button type="button" class="btn btn-outline-dark" id="resetQuoteBtn">Edit request</button>
+                </div>
+                <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-statement">
+          <h2>Direct U.S. customs clearance from six regional offices.</h2>
+          <div class="footer-cta-row">
+            <a href="offices.html#quote" class="btn btn-mint">Request a quote <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a href="tel:3033651000" class="btn btn-outline-light">Call 303-365-1000</a>
+          </div>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <p class="footer-col-title">Services</p>
+            <ul class="footer-list">
+              <li><a href="customs-brokerage.html">Customs Brokerage</a></li>
+              <li><a href="freight-forwarding.html">Freight Forwarding</a></li>
+              <li><a href="cargo-insurance.html">Cargo Insurance</a></li>
+              <li><a href="offices.html#quote">Free Quote</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Trade Guides</p>
+            <ul class="footer-list">
+              <li><a href="guides.html">All Trade Guides</a></li>
+              <li><a href="guides.html#isf-10-2">ISF 10+2 Filing</a></li>
+              <li><a href="guides.html#customs-bonds">Customs Bonds</a></li>
+              <li><a href="guides.html#incoterms">Incoterms 2020</a></li>
+              <li><a href="guides.html#fda-pga">FDA &amp; PGA Clearances</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Company</p>
+            <ul class="footer-list">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="offices.html">Six U.S. Offices</a></li>
+              <li><a href="index.html#trade-map">U.S. Trade Map</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Direct Desks</p>
+            <ul class="footer-list">
+              <li><a href="tel:3033651000">Denver HQ · 303-365-1000</a></li>
+              <li><a href="tel:3103223228">Los Angeles · 310-322-3228</a></li>
+              <li><a href="tel:5032558101">Portland · 503-255-8101</a></li>
+              <li><a href="tel:2814459779">Houston · 281-445-9779</a></li>
+              <li><a href="mailto:info@gallaghertransport.com">info@gallaghertransport.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 1990–2026 Gallagher Transport International, Inc. Licensed U.S. Customs Broker &amp; Freight Forwarder.</span>
+        <span>Denver Home Office · 4700 Oakland Street, Suite 140, Denver, CO 80239</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./site.js"></script>
+  <script>
+    (() => {
+      const OFFICE_DATA = {
+        'Denver, CO (Home Office)': {
+          key: 'denver',
+          region: 'inland',
+          display: '303-365-1000',
+          tel: '3033651000',
+          address: '4700 Oakland Street, Suite 140, Denver, CO 80239',
+          lat: 39.7824,
+          lng: -104.8468
+        },
+        'Los Angeles, CA': {
+          key: 'la',
+          region: 'west',
+          display: '310-322-3228',
+          tel: '3103223228',
+          address: '385 Van Ness Ave, Suite 120, Torrance, CA 90501',
+          lat: 33.8415,
+          lng: -118.3168
+        },
+        'Portland / Pacific Northwest': {
+          key: 'portland',
+          region: 'west',
+          display: '503-255-8101',
+          tel: '5032558101',
+          address: '11719 NE 95th St., Suite K, Vancouver, WA 98682',
+          lat: 45.6912,
+          lng: -122.5516
+        },
+        'Houston, TX': {
+          key: 'houston',
+          region: 'gulf',
+          display: '281-445-9779',
+          tel: '2814459779',
+          address: '3838 N Sam Houston Pkwy E, Suite 110, Houston, TX 77032',
+          lat: 29.9396,
+          lng: -95.3357
+        },
+        'San Francisco, CA': {
+          key: 'sf',
+          region: 'west',
+          display: '650-952-3803',
+          tel: '6509523803',
+          address: '433 Airport Blvd, Suite 225, Burlingame, CA 94010',
+          lat: 37.5906,
+          lng: -122.3458
+        },
+        'St. Louis, MO': {
+          key: 'stlouis',
+          region: 'inland',
+          display: '314-987-2211',
+          tel: '3149872211',
+          address: '1330 Riverdale Cir, Chesterfield, MO 63005',
+          lat: 38.6598,
+          lng: -90.5692
+        }
+      };
+      const OFFICE_PHONES = OFFICE_DATA;
+
+      // 0. Compact Architectural Street Mini-Maps inside each of the 6 Office Cards
+      const miniMapInstances = [];
+      if (window.L) {
+        const pinIcon = window.L.divIcon({
+          className: 'gti-pin-wrap',
+          html: '<div class="gti-pin"></div>',
+          iconSize: [32, 32],
+          iconAnchor: [16, 16]
+        });
+
+        document.querySelectorAll('[data-mini-map]').forEach((el) => {
+          const lat = parseFloat(el.dataset.lat);
+          const lng = parseFloat(el.dataset.lng);
+          if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+          const m = window.L.map(el, {
+            zoomControl: false,
+            attributionControl: false,
+            dragging: false,
+            touchZoom: false,
+            scrollWheelZoom: false,
+            doubleClickZoom: false,
+            boxZoom: false,
+            keyboard: false,
+            tap: false
+          }).setView([lat, lng], 13);
+
+          window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 16
+          }).addTo(m);
+
+          window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 16
+          }).addTo(m);
+
+          window.L.marker([lat, lng], {
+            icon: pinIcon,
+            interactive: false,
+            keyboard: false
+          }).addTo(m);
+
+          miniMapInstances.push(m);
+        });
+      }
+
+      // 1. Region Filter
+      const filterBtns = Array.from(document.querySelectorAll('[data-region-filter]'));
+      const officeCards = Array.from(document.querySelectorAll('.office-card'));
+      const officeCount = document.getElementById('officeCount');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const region = btn.dataset.regionFilter;
+          filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          let visible = 0;
+          officeCards.forEach((card) => {
+            const match = region === 'all' || card.dataset.region === region;
+            card.hidden = !match;
+            if (match) visible += 1;
+          });
+          officeCount.textContent = 'Showing ' + visible + ' of 6 U.S. offices';
+          window.setTimeout(() => {
+            miniMapInstances.forEach((m) => m.invalidateSize(false));
+          }, 50);
+        });
+      });
+
+      // 2. Route Quote to Office buttons
+      const officeSelect = document.getElementById('qOffice');
+      const routeBanner = document.getElementById('routeBanner');
+      const routeBannerText = document.getElementById('routeBannerText');
+      const urgentDeskTel = document.getElementById('urgentDeskTel');
+
+      function syncOfficeVisual(officeName, showBanner) {
+        officeCards.forEach((c) => c.classList.toggle('is-selected', c.dataset.officeId === officeName));
+        const phone = OFFICE_PHONES[officeName] || OFFICE_PHONES['Denver, CO (Home Office)'];
+        urgentDeskTel.textContent = phone.display;
+        urgentDeskTel.setAttribute('href', 'tel:' + phone.tel);
+        if (showBanner) {
+          routeBannerText.textContent = 'Quote routed to ' + officeName + ' (' + phone.display + ').';
+          routeBanner.classList.add('is-visible');
+        }
+      }
+
+      document.querySelectorAll('[data-route-office]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.routeOffice;
+          officeSelect.value = target;
+          syncOfficeVisual(target, true);
+          const quoteEl = document.getElementById('quote');
+          if (quoteEl) quoteEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+      officeSelect.addEventListener('change', () => syncOfficeVisual(officeSelect.value, false));
+
+      // 3. Query Parameter Prefill (?service=customs|freight|insurance)
+      const serviceSelect = document.getElementById('qService');
+      const params = new URLSearchParams(window.location.search);
+      const svcParam = (params.get('service') || '').toLowerCase();
+      if (svcParam === 'customs') serviceSelect.value = 'Customs Brokerage';
+      else if (svcParam === 'freight') serviceSelect.value = 'Freight Forwarding';
+      else if (svcParam === 'insurance') serviceSelect.value = 'All-Risk Cargo Insurance';
+
+      // 4. Urgency Triage Toggle
+      let urgency = 'Upcoming shipment';
+      const urgencyBtns = Array.from(document.querySelectorAll('[data-urgency]'));
+      const urgentAlert = document.getElementById('urgentAlert');
+
+      urgencyBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isUrgent = btn.dataset.urgency === 'urgent';
+          urgency = isUrgent ? 'URGENT — Arriving < 72h / Port Hold' : 'Upcoming shipment';
+          urgencyBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          urgentAlert.classList.toggle('is-visible', isUrgent);
+        });
+      });
+
+      // 5. XSS-safe Form Validation & Confirmation (textContent ONLY)
+      const form = document.getElementById('fullQuoteForm');
+      const formWrap = document.getElementById('quoteFormWrap');
+      const errorBanner = document.getElementById('formErrorBanner');
+      const confirmWrap = document.getElementById('quoteConfirmation');
+      const confirmIntro = document.getElementById('confirmIntro');
+      const confirmRows = document.getElementById('confirmRows');
+      const mailtoBtn = document.getElementById('mailtoBtn');
+      const copyBtn = document.getElementById('copySummaryBtn');
+      const resetBtn = document.getElementById('resetQuoteBtn');
+      const copyFeedback = document.getElementById('copyFeedback');
+      let lastPlainSummary = '';
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const requiredIds = ['qService', 'qMode', 'qCommodity', 'qOffice', 'qName', 'qCompany', 'qEmail'];
+        let firstBad = null;
+        requiredIds.forEach((id) => {
+          const el = document.getElementById(id);
+          const val = el.value.trim();
+          const emailBad = id === 'qEmail' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+          const bad = !val || emailBad;
+          el.setAttribute('aria-invalid', String(bad));
+          if (bad && !firstBad) firstBad = el;
+        });
+
+        if (firstBad) {
+          errorBanner.textContent = 'Please complete all required fields (*) with a valid work email before preparing your quote summary.';
+          errorBanner.classList.add('is-visible');
+          firstBad.focus();
+          return;
+        }
+        errorBanner.classList.remove('is-visible');
+
+        const data = {
+          Urgency: urgency,
+          Service: document.getElementById('qService').value.trim(),
+          Mode: document.getElementById('qMode').value.trim(),
+          Commodity: document.getElementById('qCommodity').value.trim(),
+          'Preferred Office': document.getElementById('qOffice').value.trim(),
+          Name: document.getElementById('qName').value.trim(),
+          Company: document.getElementById('qCompany').value.trim(),
+          Email: document.getElementById('qEmail').value.trim(),
+          Phone: document.getElementById('qPhone').value.trim() || 'Not provided',
+          Lane: document.getElementById('qLane').value.trim() || 'Not specified',
+          Notes: document.getElementById('qNotes').value.trim() || 'None'
+        };
+
+        const phoneInfo = OFFICE_PHONES[data['Preferred Office']] || OFFICE_PHONES['Denver, CO (Home Office)'];
+        confirmIntro.textContent = 'Prepared for ' + data['Preferred Office'] + ' (' + phoneInfo.display + '). Send directly to info@gallaghertransport.com using your email client or copy the summary below.';
+
+        confirmRows.textContent = '';
+        const lines = [];
+        Object.keys(data).forEach((key) => {
+          const row = document.createElement('div');
+          row.className = 'confirm-row';
+          const dt = document.createElement('dt');
+          dt.textContent = key;
+          const dd = document.createElement('dd');
+          dd.textContent = data[key];
+          row.appendChild(dt);
+          row.appendChild(dd);
+          confirmRows.appendChild(row);
+          lines.push(key + ': ' + data[key]);
+        });
+
+        lastPlainSummary = 'Gallagher Transport International — Free Quote Request\n\n' + lines.join('\n');
+        const subject = '[' + data.Urgency + '] ' + data.Service + ' Quote — ' + data.Company;
+        mailtoBtn.setAttribute(
+          'href',
+          'mailto:info@gallaghertransport.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lastPlainSummary)
+        );
+
+        copyFeedback.textContent = '';
+        formWrap.hidden = true;
+        confirmWrap.classList.add('is-visible');
+        confirmWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        if (!lastPlainSummary) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(lastPlainSummary);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = lastPlainSummary;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          copyFeedback.textContent = 'Summary copied to clipboard.';
+        } catch {
+          copyFeedback.textContent = 'Unable to access clipboard automatically; use Open in email client instead.';
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        confirmWrap.classList.remove('is-visible');
+        formWrap.hidden = false;
+        copyFeedback.textContent = '';
+      });
+    })();
+  </script>
+</body>
+</html>

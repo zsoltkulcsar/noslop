@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseDB — Zero-Downtime Postgres Schema Migrations</title>
+  <meta name="description" content="Verify Postgres table locks before merge, preview lock-queue impact, and roll out automated shadow migrations without blocking production traffic.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F4F7FA;
+      --surface-alt: #EAF0F6;
+      --ink: #0B1320;
+      --hero-ink: #0A1628;
+      --muted: #475467;
+      --border: #D8E1EC;
+      --border-strong: #B9C7D8;
+      --accent: #006838;
+      --accent-hover: #00522C;
+      --accent-soft: #ECF7F1;
+      --accent-border: #B3DEC6;
+      --navy: #0A1628;
+      --navy-panel: #102038;
+      --navy-border: #233858;
+      --danger: #B42318;
+      --danger-bg: #FEF3F2;
+      --danger-border: #FECDCA;
+      --warn: #B54708;
+      --warn-bg: #FFFAEB;
+      --warn-border: #FEDF89;
+      --radius: 6px;
+      --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+      --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur: 130ms;
+      --container: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--hero-ink);
+      margin: 0;
+      font-style: normal;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    code, pre, .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 0 16px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 14px;
+      z-index: 1000;
+      transition: transform var(--dur) var(--ease);
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header — crisp architectural solid bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 64px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: -0.025em;
+      color: var(--hero-ink);
+      min-height: 44px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 0 12px;
+      border-radius: var(--radius);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--hero-ink);
+      background: var(--surface);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--hero-ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface);
+      border-color: var(--hero-ink);
+      transform: translateY(-1px);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .btn-navy:hover {
+      background: #142847;
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--bg);
+      padding: 44px 0 60px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .hero-copy {
+      padding-top: 8px;
+      min-width: 0;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .hero-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 3.6vw, 3.3rem);
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      color: var(--hero-ink);
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 460px;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .spec-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .spec-value {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--hero-ink);
+    }
+
+    /* Interactive SQL Migration Safety Simulator */
+    .simulator {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 44px -26px rgba(10, 22, 40, 0.24), 0 1px 3px rgba(10, 22, 40, 0.06);
+      overflow: hidden;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .sim-header {
+      background: var(--navy);
+      border-bottom: 1px solid var(--navy-border);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sim-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .sim-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: #F8FAFC;
+      overflow-wrap: anywhere;
+    }
+
+    .sim-pg-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #172B4A;
+      border: 1px solid #2C466D;
+      color: #A7F3D0;
+      white-space: nowrap;
+    }
+
+    .sim-pg-tag-light {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--hero-ink);
+      white-space: nowrap;
+    }
+
+    .sim-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 6px;
+      gap: 6px;
+    }
+
+    .sim-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 8px 10px;
+      min-height: 44px;
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+
+    .sim-tab:hover {
+      color: var(--hero-ink);
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .sim-tab[aria-selected="true"] {
+      background: #FFFFFF;
+      color: var(--hero-ink);
+      border-color: var(--border-strong);
+      box-shadow: 0 1px 2px rgba(10, 22, 40, 0.06);
+    }
+
+    .sim-tab-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--danger);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .sim-tab-code.warn {
+      color: var(--warn);
+    }
+
+    .sim-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      transition: opacity var(--dur) var(--ease);
+      min-width: 0;
+    }
+
+    .sim-body.is-scanning {
+      opacity: 0.72;
+    }
+
+    /* Telemetry Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tele-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .tele-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .tele-val {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--hero-ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 4px;
+      line-height: 1.25;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+
+    .badge-safe {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .badge svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Queue Impact Chart Box */
+    .queue-box {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 11px 13px;
+      background: #FFFFFF;
+    }
+
+    .queue-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .queue-head strong {
+      font-weight: 600;
+      color: var(--hero-ink);
+    }
+
+    .queue-metric {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .queue-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Code / Diff Panel */
+    .code-panel {
+      background: var(--navy);
+      border: 1px solid var(--navy-border);
+      border-radius: 4px;
+      overflow: hidden;
+      color: #F1F5F9;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .code-toolbar {
+      background: var(--navy-panel);
+      border-bottom: 1px solid var(--navy-border);
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .code-subtabs {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .code-subtab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #CBD5E1;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 0 11px;
+      min-height: 44px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+    }
+
+    .code-subtab:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .code-subtab[aria-selected="true"] {
+      background: #1B3358;
+      color: #FFFFFF;
+      border-color: #365687;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--navy-border);
+      color: #F1F5F9;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 0 12px;
+      min-height: 44px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #4D6B99;
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: 13px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.62;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .code-line {
+      display: block;
+      padding: 0 6px;
+      margin: 0 -6px;
+      white-space: pre;
+    }
+
+    .code-line.del {
+      background: rgba(180, 35, 24, 0.28);
+      color: #FECACA;
+    }
+
+    .code-line.add {
+      background: rgba(0, 104, 56, 0.3);
+      color: #A7F3D0;
+    }
+
+    .code-line.comment {
+      color: #CBD5E1;
+    }
+
+    .exec-plan-list {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .exec-step {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: start;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .exec-step:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .exec-phase {
+      color: #6EE7B7;
+      font-weight: 500;
+      font-size: 11px;
+    }
+
+    .exec-desc {
+      color: #F8FAFC;
+      font-weight: 500;
+    }
+
+    .exec-desc small {
+      display: block;
+      color: #CBD5E1;
+      font-weight: 400;
+      margin-top: 3px;
+      font-size: 11.5px;
+    }
+
+    .exec-lock {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: #1B3358;
+      color: #A7F3D0;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-surface {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 2.7vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      font-size: 16.5px;
+      color: var(--muted);
+    }
+
+    /* Architectural Pipeline SVG Section */
+    .pipeline-shell {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .pipeline-diagram-wrap {
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #FFFFFF;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .pipeline-svg {
+      display: block;
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+    }
+
+    .svg-stage-group {
+      cursor: pointer;
+    }
+
+    .svg-stage-rect {
+      transition: fill var(--dur) var(--ease), stroke var(--dur) var(--ease);
+    }
+
+    .svg-stage-group:hover .svg-stage-rect {
+      stroke: var(--accent);
+    }
+
+    .pipeline-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .pipe-tab {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      padding: 14px 16px;
+      min-height: 58px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: background-color var(--dur) var(--ease);
+      position: relative;
+    }
+
+    .pipe-tab:last-child {
+      border-right: none;
+    }
+
+    .pipe-tab:hover {
+      background: #EAEFF6;
+    }
+
+    .pipe-tab[aria-selected="true"] {
+      background: #FFFFFF;
+    }
+
+    .pipe-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .pipe-tab-phase {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .pipe-tab-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--hero-ink);
+    }
+
+    .pipeline-detail {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .pipeline-detail > * {
+      min-width: 0;
+    }
+
+    .pipe-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pipeline-detail h3 {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .pipe-summary {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .invariant-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .invariant-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .invariant-list svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* Lock Matrix + CLI Guardrail */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .matrix-grid > * {
+      min-width: 0;
+    }
+
+    .table-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .lock-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 600px;
+    }
+
+    .lock-table th {
+      text-align: left;
+      padding: 13px 15px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .lock-table td {
+      padding: 14px 15px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .lock-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ddl-cell {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--hero-ink);
+    }
+
+    .strategy-cell {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .cli-card {
+      background: var(--navy);
+      border: 1px solid var(--navy-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      color: #F1F5F9;
+      max-width: 100%;
+    }
+
+    .cli-bar {
+      background: var(--navy-panel);
+      border-bottom: 1px solid var(--navy-border);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+
+    .cli-status-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      background: rgba(180, 35, 24, 0.28);
+      color: #FECACA;
+      border: 1px solid rgba(254, 202, 202, 0.3);
+    }
+
+    .cli-body {
+      margin: 0;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .cli-cmd {
+      color: #93C5FD;
+    }
+
+    .cli-err {
+      color: #FCA5A5;
+    }
+
+    .cli-ok {
+      color: #6EE7B7;
+    }
+
+    .cli-dim {
+      color: #CBD5E1;
+    }
+
+    .guard-list {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guard-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .guard-list strong {
+      color: var(--hero-ink);
+      font-weight: 600;
+    }
+
+    .guard-list svg {
+      width: 17px;
+      height: 17px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Pricing */
+    .pricing-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .pricing-header-row .section-head {
+      margin-bottom: 0;
+    }
+
+    .billing-toggle {
+      display: inline-flex;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .bill-btn {
+      background: transparent;
+      border: none;
+      border-radius: 4px;
+      padding: 0 14px;
+      min-height: 44px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+    }
+
+    .bill-btn[aria-pressed="true"] {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .plan-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      min-width: 0;
+    }
+
+    .plan-card.featured {
+      border-color: var(--navy);
+      box-shadow: 0 14px 32px -22px rgba(10, 22, 40, 0.18);
+    }
+
+    .plan-card.featured::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 5px 5px 0 0;
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .plan-name {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .tier-desc {
+      font-size: 14px;
+      color: var(--muted);
+      min-height: 44px;
+      margin-bottom: 20px;
+    }
+
+    .plan-price {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--hero-ink);
+      line-height: 1.1;
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plan-cadence {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-family: var(--font-mono);
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 0 0 26px;
+      padding: 18px 0 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-grow: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .plan-features svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .compat-strip {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .compat-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .compat-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .compat-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--hero-ink);
+    }
+
+    /* Technical FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .faq-contact {
+      margin-top: 16px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .faq-contact a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 4px;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--hero-ink);
+      transition: color var(--dur) var(--ease);
+    }
+
+    .faq-trigger:hover {
+      color: var(--accent);
+    }
+
+    .faq-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: transform var(--dur) var(--ease);
+    }
+
+    .faq-trigger[aria-expanded="true"] .faq-icon {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+
+    .faq-panel {
+      padding: 0 4px 18px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: #CBD5E1;
+      padding: 56px 0 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+      min-height: 44px;
+      margin-bottom: 8px;
+    }
+
+    .footer-note {
+      font-size: 14px;
+      color: #94A3B8;
+      max-width: 300px;
+    }
+
+    .footer-col h3 {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .footer-col a {
+      font-size: 14px;
+      color: #CBD5E1;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      transition: color var(--dur) var(--ease);
+    }
+
+    .footer-col a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #94A3B8;
+    }
+
+    /* CLI / Setup Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 40, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 520px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 48px -12px rgba(10, 22, 40, 0.28);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h2 {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--hero-ink);
+    }
+
+    .modal-close:hover {
+      background: var(--surface);
+    }
+
+    .modal-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-cmd {
+      background: var(--navy);
+      color: #A7F3D0;
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-x: auto;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--hero-ink);
+    }
+
+    .field-group input,
+    .field-group select {
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--ink);
+      background: #FFFFFF;
+    }
+
+    .form-feedback {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 10px 12px;
+      border-radius: 4px;
+    }
+
+    /* Responsive — always minmax(0, 1fr) to prevent grid blowout */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .matrix-grid,
+      .pipeline-detail,
+      .faq-grid,
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 28px 0 44px;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .hero-specs,
+      .sim-tabs,
+      .telemetry-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .exec-step {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+
+      .pipeline-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pipe-tab {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .pipeline-detail {
+        padding: 20px 16px;
+      }
+
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="PulseDB Home">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="5" fill="#0A1628"/>
+          <path d="M6.5 14.5H10.5L12.7 9.5L15.4 18.5L17.6 14.5H21.5" stroke="#6EE7B7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>PulseDB</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#simulator">Simulator</a>
+        <a href="#pipeline">Shadow Pipeline</a>
+        <a href="#locks">Lock Matrix</a>
+        <a href="#pricing">Plans</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary" data-open-modal="cli">Install CLI</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Asymmetric Split Hero + Live Interactive SQL Migration Safety Simulator -->
+    <section class="hero" id="simulator">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-tag">
+            <span class="hero-tag-dot" aria-hidden="true"></span>
+            <span>PostgreSQL 13–17 · Zero-Downtime DDL Engine</span>
+          </div>
+          <h1>Ship Postgres migrations without locking production.</h1>
+          <p class="hero-lead">
+            PulseDB verifies table locks before merge, previews lock-queue impact against live traffic, and orchestrates shadow-table cutovers automatically.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" id="hero-run-check">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 3L13 8L4 13V3Z" fill="currentColor"/>
+              </svg>
+              <span>Run Lock Check</span>
+            </button>
+            <a href="#pipeline" class="btn btn-secondary">Inspect Shadow Pipeline</a>
+          </div>
+          <div class="hero-specs" aria-label="Engine compatibility">
+            <div class="spec-item">
+              <span class="spec-label">Engine</span>
+              <span class="spec-value">Postgres 13 – 17</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Managed Hosts</span>
+              <span class="spec-value">RDS · Aurora · Cloud SQL</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Privileges</span>
+              <span class="spec-value">No superuser required</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive SQL Migration Safety Simulator -->
+        <div class="simulator" id="simulator-widget" aria-label="Interactive SQL Migration Safety Simulator">
+          <div class="sim-header">
+            <div class="sim-title-group">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="1.5" y="2.5" width="13" height="11" rx="2" stroke="#94A3B8" stroke-width="1.4"/>
+                <path d="M4.5 6.5L7 8.5L4.5 10.5M8.5 10.5H11.5" stroke="#6EE7B7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="sim-title">pulsedb analyze --target prod-primary</span>
+            </div>
+            <span class="sim-pg-tag" id="sim-status-tag">PG 16.4 · AST Verified</span>
+          </div>
+
+          <div class="sim-tabs" role="tablist" aria-label="Migration scenarios">
+            <button type="button" class="sim-tab" role="tab" id="tab-not-null" aria-selected="true" aria-controls="sim-panel" data-scenario="not-null">
+              <span>Add NOT NULL Column</span>
+              <span class="sim-tab-code">LOCK</span>
+            </button>
+            <button type="button" class="sim-tab" role="tab" id="tab-index" aria-selected="false" aria-controls="sim-panel" data-scenario="index">
+              <span>Create Concurrent Index</span>
+              <span class="sim-tab-code warn">WRITE</span>
+            </button>
+            <button type="button" class="sim-tab" role="tab" id="tab-col-type" aria-selected="false" aria-controls="sim-panel" data-scenario="col-type">
+              <span>Change Column Type</span>
+              <span class="sim-tab-code">LOCK</span>
+            </button>
+          </div>
+
+          <div class="sim-body" id="sim-panel" role="tabpanel" aria-labelledby="tab-not-null" aria-live="polite">
+            <div class="telemetry-strip">
+              <div class="tele-card">
+                <span class="tele-label">Native Lock Acquired</span>
+                <div class="tele-val" id="sim-lock-badge"></div>
+              </div>
+              <div class="tele-card">
+                <span class="tele-label">Blocked Queries</span>
+                <div class="tele-val" id="sim-blocked-ops"></div>
+              </div>
+              <div class="tele-card">
+                <span class="tele-label">PulseDB Cutover</span>
+                <div class="tele-val" id="sim-safe-cutover"></div>
+              </div>
+            </div>
+
+            <div class="queue-box">
+              <div class="queue-head">
+                <strong>Lock-Queue Impact Preview</strong>
+                <span class="queue-metric" id="sim-table-context"></span>
+              </div>
+              <svg class="queue-svg" viewBox="0 0 560 72" role="img" id="sim-queue-svg" aria-label="Lock-queue impact comparison chart between Raw DDL and PulseDB Safe rewrite">
+                <!-- Raw DDL Track -->
+                <text x="0" y="18" fill="#475467" font-family="JetBrains Mono, monospace" font-size="11">Raw DDL</text>
+                <rect x="92" y="8" width="374" height="14" rx="3" fill="#F4F7FA" stroke="#D8E1EC"/>
+                <rect id="svg-raw-fill" x="92" y="8" width="330" height="14" rx="3" fill="#B42318"/>
+                <text id="svg-raw-label" x="560" y="18" text-anchor="end" fill="#0A1628" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">~41s stall</text>
+
+                <!-- PulseDB Safe Track -->
+                <text x="0" y="44" fill="#475467" font-family="JetBrains Mono, monospace" font-size="11">PulseDB Safe</text>
+                <rect x="92" y="34" width="374" height="14" rx="3" fill="#F4F7FA" stroke="#D8E1EC"/>
+                <rect id="svg-safe-fill" x="92" y="34" width="14" height="14" rx="3" fill="#006838"/>
+                <text id="svg-safe-label" x="560" y="44" text-anchor="end" fill="#006838" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">0ms block</text>
+
+                <!-- Axis Ticks -->
+                <line x1="92" y1="56" x2="466" y2="56" stroke="#D8E1EC" stroke-width="1"/>
+                <text x="92" y="69" fill="#475467" font-family="JetBrains Mono, monospace" font-size="10">0ms</text>
+                <text x="279" y="69" text-anchor="middle" fill="#475467" font-family="JetBrains Mono, monospace" font-size="10">Queue buildup</text>
+                <text x="466" y="69" text-anchor="end" fill="#475467" font-family="JetBrains Mono, monospace" font-size="10">Pool exhaustion</text>
+              </svg>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-toolbar">
+                <div class="code-subtabs" role="tablist" aria-label="Analyzer output view">
+                  <button type="button" class="code-subtab" role="tab" id="subtab-diff" aria-selected="true" data-view="diff">Safe Rewrite Diff</button>
+                  <button type="button" class="code-subtab" role="tab" id="subtab-plan" aria-selected="false" data-view="plan">Execution Plan</button>
+                </div>
+                <button type="button" class="copy-btn" id="copy-sql-btn">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M11 5V3.5C11 2.67 10.33 2 9.5 2H3.5C2.67 2 2 2.67 2 3.5V9.5C2 10.33 2.67 11 3.5 11H5" stroke="currentColor" stroke-width="1.4"/>
+                  </svg>
+                  <span id="copy-sql-label">Copy Safe SQL</span>
+                </button>
+              </div>
+              <pre class="code-pre" id="sim-diff-view" tabindex="0" role="region" aria-label="Zero-downtime SQL rewrite diff"></pre>
+              <div class="exec-plan-list" id="sim-plan-view" hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom SVG Shadow Migration Pipeline -->
+    <section class="section section-surface" id="pipeline">
+      <div class="container">
+        <div class="section-head">
+          <h2>Four-stage shadow rollout with atomic cutover.</h2>
+          <p>When a column rewrite or structural change cannot run inline, PulseDB orchestrates a lock-safe shadow migration with live lag throttling. Select any stage to inspect its Postgres execution contract.</p>
+        </div>
+
+        <div class="pipeline-shell">
+          <div class="pipeline-diagram-wrap" tabindex="0" role="region" aria-label="Scrollable shadow migration architecture diagram">
+            <svg class="pipeline-svg" viewBox="0 0 1080 212" role="img" aria-label="PulseDB shadow migration pipeline: Shadow Table, Dual-Write Trigger, Backfill Throttle, and Atomic Cutover running alongside uninterrupted live application traffic">
+              <defs>
+                <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+                <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#006838" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+
+              <!-- Baseline infrastructure rail -->
+              <rect x="20" y="168" width="1040" height="32" rx="4" fill="#0A1628"/>
+              <text x="36" y="188" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="11.5">LIVE APPLICATION TRAFFIC  ·  SELECT / INSERT / UPDATE / DELETE  ·  UNINTERRUPTED ON PRIMARY TABLE</text>
+              <circle cx="1032" cy="184" r="5" fill="#6EE7B7"/>
+
+              <!-- Connectors -->
+              <line id="conn-1" x1="246" y1="84" x2="294" y2="84" stroke="#006838" stroke-width="2" marker-end="url(#arrow-active)"/>
+              <line id="conn-2" x1="516" y1="84" x2="564" y2="84" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow-muted)"/>
+              <line id="conn-3" x1="786" y1="84" x2="834" y2="84" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow-muted)"/>
+
+              <!-- Vertical traffic taps -->
+              <line x1="406" y1="146" x2="406" y2="168" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <line x1="676" y1="146" x2="676" y2="168" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <line x1="946" y1="146" x2="946" y2="168" stroke="#006838" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+              <!-- Stage A -->
+              <g class="svg-stage-group" data-pipe-stage="0">
+                <rect id="svg-box-0" class="svg-stage-rect" x="20" y="22" width="224" height="124" rx="6" fill="#ECF7F1" stroke="#006838" stroke-width="2"/>
+                <text x="38" y="47" fill="#006838" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">PREPARE</text>
+                <text x="38" y="72" fill="#0A1628" font-family="Outfit, sans-serif" font-size="17" font-weight="700">Shadow Table</text>
+                <text x="38" y="95" fill="#475467" font-family="Manrope, sans-serif" font-size="12.5">Clone schema + target DDL</text>
+                <rect x="38" y="110" width="112" height="22" rx="4" fill="#FFFFFF" stroke="#B3DEC6"/>
+                <text x="48" y="125" fill="#006838" font-family="JetBrains Mono, monospace" font-size="11">LOCK: NONE</text>
+              </g>
+
+              <!-- Stage B -->
+              <g class="svg-stage-group" data-pipe-stage="1">
+                <rect id="svg-box-1" class="svg-stage-rect" x="296" y="22" width="220" height="124" rx="6" fill="#FFFFFF" stroke="#D8E1EC" stroke-width="1.5"/>
+                <text x="314" y="47" fill="#475467" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">CAPTURE</text>
+                <text x="314" y="72" fill="#0A1628" font-family="Outfit, sans-serif" font-size="17" font-weight="700">Dual-Write Trigger</text>
+                <text x="314" y="95" fill="#475467" font-family="Manrope, sans-serif" font-size="12.5">Mirror live writes atomically</text>
+                <rect x="314" y="110" width="128" height="22" rx="4" fill="#F4F7FA" stroke="#D8E1EC"/>
+                <text x="324" y="125" fill="#0A1628" font-family="JetBrains Mono, monospace" font-size="11">LOCK: &lt; 5ms DDL</text>
+              </g>
+
+              <!-- Stage C -->
+              <g class="svg-stage-group" data-pipe-stage="2">
+                <rect id="svg-box-2" class="svg-stage-rect" x="566" y="22" width="220" height="124" rx="6" fill="#FFFFFF" stroke="#D8E1EC" stroke-width="1.5"/>
+                <text x="584" y="47" fill="#475467" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">COPY</text>
+                <text x="584" y="72" fill="#0A1628" font-family="Outfit, sans-serif" font-size="17" font-weight="700">Backfill Throttle</text>
+                <text x="584" y="95" fill="#475467" font-family="Manrope, sans-serif" font-size="12.5">Chunked copy + lag guard</text>
+                <rect x="584" y="110" width="136" height="22" rx="4" fill="#F4F7FA" stroke="#D8E1EC"/>
+                <text x="594" y="125" fill="#0A1628" font-family="JetBrains Mono, monospace" font-size="11">LAG CAP: &lt; 100ms</text>
+              </g>
+
+              <!-- Stage D -->
+              <g class="svg-stage-group" data-pipe-stage="3">
+                <rect id="svg-box-3" class="svg-stage-rect" x="836" y="22" width="224" height="124" rx="6" fill="#FFFFFF" stroke="#D8E1EC" stroke-width="1.5"/>
+                <text x="854" y="47" fill="#475467" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">SWAP</text>
+                <text x="854" y="72" fill="#0A1628" font-family="Outfit, sans-serif" font-size="17" font-weight="700">Atomic Cutover</text>
+                <text x="854" y="95" fill="#475467" font-family="Manrope, sans-serif" font-size="12.5">Verify parity + swap names</text>
+                <rect x="854" y="110" width="138" height="22" rx="4" fill="#F4F7FA" stroke="#D8E1EC"/>
+                <text x="864" y="125" fill="#0A1628" font-family="JetBrains Mono, monospace" font-size="11">TIMEOUT: 2000ms</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="pipeline-tabs" role="tablist" aria-label="Pipeline stages">
+            <button type="button" class="pipe-tab" role="tab" id="pipe-tab-0" aria-selected="true" aria-controls="pipe-detail-panel" data-pipe-stage="0">
+              <span class="pipe-tab-phase">PREPARE</span>
+              <span class="pipe-tab-name">Shadow Table</span>
+            </button>
+            <button type="button" class="pipe-tab" role="tab" id="pipe-tab-1" aria-selected="false" aria-controls="pipe-detail-panel" data-pipe-stage="1">
+              <span class="pipe-tab-phase">CAPTURE</span>
+              <span class="pipe-tab-name">Dual-Write Trigger</span>
+            </button>
+            <button type="button" class="pipe-tab" role="tab" id="pipe-tab-2" aria-selected="false" aria-controls="pipe-detail-panel" data-pipe-stage="2">
+              <span class="pipe-tab-phase">COPY</span>
+              <span class="pipe-tab-name">Backfill Throttle</span>
+            </button>
+            <button type="button" class="pipe-tab" role="tab" id="pipe-tab-3" aria-selected="false" aria-controls="pipe-detail-panel" data-pipe-stage="3">
+              <span class="pipe-tab-phase">SWAP</span>
+              <span class="pipe-tab-name">Atomic Cutover</span>
+            </button>
+          </div>
+
+          <div class="pipeline-detail" id="pipe-detail-panel" role="tabpanel" aria-labelledby="pipe-tab-0">
+            <div>
+              <div class="pipe-meta-row" id="pipe-badges"></div>
+              <h3 id="pipe-heading"></h3>
+              <p class="pipe-summary" id="pipe-summary"></p>
+              <ul class="invariant-list" id="pipe-invariants"></ul>
+            </div>
+            <div class="code-panel">
+              <div class="code-toolbar">
+                <span class="mono" style="font-size: 11.5px; color: #CBD5E1;" id="pipe-sql-file"></span>
+                <span class="mono" style="font-size: 11px; color: #6EE7B7;">Auto-generated SQL</span>
+              </div>
+              <pre class="code-pre" id="pipe-sql-code" tabindex="0" role="region" aria-label="Generated Postgres SQL for selected pipeline stage"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lock Verification Matrix & CI/CD Guardrails -->
+    <section class="section" id="locks">
+      <div class="container">
+        <div class="section-head">
+          <h2>Catch lock-queue hazards in pull requests, not incidents.</h2>
+          <p>PulseDB inspects Postgres catalog metadata and DDL ASTs against your target version (13–17) to block dangerous locks in CI and emit verified safe rewrites.</p>
+        </div>
+
+        <div class="matrix-grid">
+          <div class="table-card" tabindex="0" role="region" aria-label="PostgreSQL lock mode verification table">
+            <table class="lock-table">
+              <thead>
+                <tr>
+                  <th scope="col">Migration Operation</th>
+                  <th scope="col">Native PG Lock</th>
+                  <th scope="col">Blocked Traffic</th>
+                  <th scope="col">PulseDB Strategy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ddl-cell">ALTER COLUMN ... TYPE</td>
+                  <td>
+                    <span class="badge badge-danger">
+                      <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M4 4L8 8M8 4L4 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                      ACCESS EXCLUSIVE
+                    </span>
+                  </td>
+                  <td>Reads + Writes</td>
+                  <td class="strategy-cell">Shadow Table + Dual-Write</td>
+                </tr>
+                <tr>
+                  <td class="ddl-cell">ADD COLUMN ... VOLATILE DEFAULT</td>
+                  <td>
+                    <span class="badge badge-danger">
+                      <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M4 4L8 8M8 4L4 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                      ACCESS EXCLUSIVE
+                    </span>
+                  </td>
+                  <td>Reads + Writes</td>
+                  <td class="strategy-cell">Nullable + Chunked Backfill</td>
+                </tr>
+                <tr>
+                  <td class="ddl-cell">CREATE INDEX (standard)</td>
+                  <td>
+                    <span class="badge badge-warn">
+                      <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1.5L11 10.5H1L6 1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 4.7V7.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                      SHARE
+                    </span>
+                  </td>
+                  <td>All Writes</td>
+                  <td class="strategy-cell">Rewrite CONCURRENTLY</td>
+                </tr>
+                <tr>
+                  <td class="ddl-cell">ADD FOREIGN KEY</td>
+                  <td>
+                    <span class="badge badge-warn">
+                      <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1.5L11 10.5H1L6 1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 4.7V7.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                      SHARE ROW EXCL.
+                    </span>
+                  </td>
+                  <td>Writes (2 tables)</td>
+                  <td class="strategy-cell">NOT VALID → VALIDATE</td>
+                </tr>
+                <tr>
+                  <td class="ddl-cell">ALTER COLUMN SET NOT NULL</td>
+                  <td>
+                    <span class="badge badge-danger">
+                      <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M4 4L8 8M8 4L4 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                      ACCESS EXCLUSIVE
+                    </span>
+                  </td>
+                  <td>Reads + Writes</td>
+                  <td class="strategy-cell">CHECK NOT VALID + Backfill</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <div class="cli-card" aria-label="PulseDB CI guardrail CLI output">
+              <div class="cli-bar">
+                <span>github-actions · pulsedb-gate</span>
+                <span class="cli-status-pill">EXIT 1 · BLOCKED</span>
+              </div>
+              <pre class="cli-body" tabindex="0" role="region" aria-label="PulseDB CLI check output"><span class="cli-cmd">$ pulsedb check migrations/042_invoices_bigint.sql --pg 16</span>
+
+<span class="cli-err">ERROR [LOCK-001] ACCESS EXCLUSIVE table rewrite detected</span>
+  Table:   public.invoices (est. 48M rows · 19.4 GB)
+  Trigger: ALTER COLUMN amount_cents TYPE bigint
+  Impact:  Queues all SELECT/INSERT/UPDATE behind rewrite
+
+<span class="cli-ok">PLAN READY: shadow rollout generated (0ms table block)</span>
+  Run: <span class="cli-cmd">pulsedb apply --plan .pulsedb/042.plan.json</span>
+<span class="cli-dim">  lock_timeout=2000ms · max_replica_lag=100ms · retries=5</span></pre>
+            </div>
+
+            <ul class="guard-list">
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><strong>Mandatory lock_timeout:</strong> Every DDL statement runs with bounded wait time and automatic jittered backoff.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><strong>Replica-lag circuit breaker:</strong> Polls <code>pg_stat_replication</code> between chunks to protect read replicas and WAL disk.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><strong>Clean abort &amp; teardown:</strong> Cancelling a rollout drops shadow tables and triggers cleanly with zero orphaned state.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Plans & Postgres Compatibility -->
+    <section class="section section-surface" id="pricing">
+      <div class="container">
+        <div class="pricing-header-row">
+          <div class="section-head">
+            <h2>Start with the CLI linter. Scale to automated cutovers.</h2>
+            <p>Flat team pricing — no per-row metering or hidden IOPS surcharges.</p>
+          </div>
+
+          <div class="billing-toggle" role="group" aria-label="Billing interval">
+            <button type="button" class="bill-btn" id="bill-monthly" aria-pressed="true" data-billing="monthly">Monthly</button>
+            <button type="button" class="bill-btn" id="bill-annual" aria-pressed="false" data-billing="annual">Annual (2 mos free)</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan-card">
+            <div class="plan-top">
+              <h3 class="plan-name">Indie</h3>
+              <span class="badge badge-safe">Open CLI</span>
+            </div>
+            <p class="tier-desc">Static lock analysis and safe SQL rewrite suggestions for solo engineers and small services.</p>
+            <div class="plan-price tabular" data-monthly="$0" data-annual="$0">$0</div>
+            <div class="plan-cadence">Free forever · 1 primary cluster</div>
+            <ul class="plan-features">
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Postgres 13–17 AST lock analyzer</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>GitHub &amp; GitLab CI PR check action</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Lock-queue risk estimates &amp; safe diffs</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Works with Prisma, Drizzle, Flyway, Goose</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn-secondary" data-open-modal="cli" data-plan="Indie">Install CLI</button>
+          </article>
+
+          <article class="plan-card featured">
+            <div class="plan-top">
+              <h3 class="plan-name">Team</h3>
+              <span class="badge badge-safe">Automated Rollouts</span>
+            </div>
+            <p class="tier-desc">End-to-end shadow migration orchestrator with replica-lag throttling and atomic cutover verification.</p>
+            <div class="plan-price tabular" data-monthly="$190" data-annual="$152">$190</div>
+            <div class="plan-cadence" id="team-cadence">per month · up to 10 clusters</div>
+            <ul class="plan-features">
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Everything in Indie, plus automated shadow rollouts</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Dual-write triggers &amp; chunked backfill throttler</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Live pg_stat_activity lock-queue preview</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Slack, PagerDuty &amp; Datadog rollout telemetry</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn-navy" data-open-modal="trial" data-plan="Team">Start 14-Day Trial</button>
+          </article>
+
+          <article class="plan-card">
+            <div class="plan-top">
+              <h3 class="plan-name">Enterprise</h3>
+              <span class="badge badge-safe">VPC Runner</span>
+            </div>
+            <p class="tier-desc">Self-hosted migration runners inside your private VPC with strict compliance and audit controls.</p>
+            <div class="plan-price tabular" data-monthly="Custom" data-annual="Custom">Custom</div>
+            <div class="plan-cadence">annual contract · unlimited clusters</div>
+            <ul class="plan-features">
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Air-gapped VPC runner (zero data egress)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>SAML SSO, RBAC approval gates &amp; audit logs</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Partitioned table &amp; logical replica support</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Dedicated Postgres engineering Slack channel</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn-secondary" data-open-modal="trial" data-plan="Enterprise">Request Architecture Review</button>
+          </article>
+        </div>
+
+        <div class="compat-strip" aria-label="Supported PostgreSQL versions and providers">
+          <span class="compat-title">Verified Compatibility</span>
+          <div class="compat-items">
+            <span class="compat-chip">PostgreSQL 13–17</span>
+            <span class="compat-chip">AWS RDS &amp; Aurora</span>
+            <span class="compat-chip">GCP Cloud SQL</span>
+            <span class="compat-chip">Azure Flexible Server</span>
+            <span class="compat-chip">Patroni / Self-Hosted</span>
+            <span class="compat-chip">Flyway · Goose · Prisma · Alembic</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-grid">
+        <div>
+          <h2>Built for engineers who read <code>pg_locks</code>.</h2>
+          <p class="faq-contact">
+            Questions about partitioned tables, logical replication slots, or VPC runners?<br>
+            <a href="mailto:engineering@pulsedb.io">engineering@pulsedb.io</a>
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-1" id="faq-btn-1">
+              <span>Does PulseDB require superuser access or a custom Postgres extension?</span>
+              <svg class="faq-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M9 3.5V14.5M3.5 9H14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-btn-1">
+              No. PulseDB uses standard SQL triggers, advisory locks, and catalog views (<code>pg_locks</code>, <code>pg_stat_activity</code>, <code>pg_stat_replication</code>). It requires no C extensions or superuser privileges, so it runs cleanly on AWS RDS, Aurora, Google Cloud SQL, and locked-down self-hosted clusters.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
+              <span>What happens if a long-running analytics query blocks the final cutover?</span>
+              <svg class="faq-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M9 3.5V14.5M3.5 9H14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2" hidden>
+              Every cutover transaction executes with a strict <code>SET LOCAL lock_timeout = '2000ms'</code>. If an active query holds a conflicting lock on the source table, PulseDB aborts the rename attempt before a lock queue forms, leaves the dual-write trigger active, and retries with exponential backoff until a clean window opens.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
+              <span>How does the backfill throttle protect WAL volume and read-replica lag?</span>
+              <svg class="faq-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M9 3.5V14.5M3.5 9H14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3" hidden>
+              Between primary-key chunks (default 10,000 rows), the runner checks replication byte lag, autovacuum pressure, and active connection saturation. If lag crosses your threshold (for example 100ms), PulseDB shrinks chunk size or pauses automatically until replicas catch up.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">
+              <span>How do you ensure zero lost writes during dual-write and table swap?</span>
+              <svg class="faq-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M9 3.5V14.5M3.5 9H14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden>
+              The dual-write trigger runs synchronously inside each application transaction, so committed inserts, updates, and deletes are mirrored atomically. Before executing the final rename, PulseDB runs a chunked parity checksum across boundary rows and verifies that all sequences and foreign keys are aligned.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">
+              <span>Can we run PulseDB entirely inside our own VPC?</span>
+              <svg class="faq-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M9 3.5V14.5M3.5 9H14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-5" role="region" aria-labelledby="faq-btn-5" hidden>
+              Yes. The CLI and Enterprise VPC runner deploy as a single stateless container inside your private subnet. Production row data never leaves your database network; only optional rollout status events are emitted to your configured monitoring webhook.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="footer-brand">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="25" height="25" rx="5" fill="#102038" stroke="#233858"/>
+              <path d="M6.5 14.5H10.5L12.7 9.5L15.4 18.5L17.6 14.5H21.5" stroke="#6EE7B7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>PulseDB</span>
+          </a>
+          <p class="footer-note">Zero-downtime PostgreSQL schema migrations, static lock verification, and automated shadow rollouts.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Platform</h3>
+          <ul>
+            <li><a href="#simulator">Lock Safety Simulator</a></li>
+            <li><a href="#pipeline">Shadow Rollout Pipeline</a></li>
+            <li><a href="#locks">Postgres Lock Matrix</a></li>
+            <li><a href="#pricing">Plans &amp; Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Documentation</h3>
+          <ul>
+            <li><a href="#faq">Postgres 13–17 Compatibility</a></li>
+            <li><a href="#locks">CI/CD Pull Request Gate</a></li>
+            <li><a href="#pipeline">Lock Timeout &amp; Retries</a></li>
+            <li><a href="#faq">VPC Runner Security</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:engineering@pulsedb.io">engineering@pulsedb.io</a></li>
+            <li><a href="#pricing">Request Architecture Review</a></li>
+            <li><a href="#simulator">Install Open CLI</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 PulseDB Systems Inc.</span>
+        <span class="mono">PostgreSQL 13 · 14 · 15 · 16 · 17 Verified</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight CLI & Trial Modal -->
+  <div class="modal-backdrop" id="setup-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title">Install PulseDB CLI</h2>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close dialog">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="modal-cli-block">
+          <p style="font-size: 14.5px; color: var(--muted); margin-bottom: 10px;">Run static lock verification locally or inside GitHub Actions against any PostgreSQL 13–17 schema:</p>
+          <div class="modal-cmd">
+            <code id="cli-install-cmd">brew install pulsedb/tap/pulsedb &amp;&amp; pulsedb check ./migrations</code>
+            <button type="button" class="copy-btn" id="copy-cli-btn">Copy</button>
+          </div>
+        </div>
+
+        <form id="setup-form" action="https://api.pulsedb.io/v1/workspaces/setup" method="post" novalidate>
+          <div class="field-group" style="margin-bottom: 12px;">
+            <label for="work-email">Work email</label>
+            <input id="work-email" name="email" type="email" placeholder="alex@company.io" autocomplete="email" required>
+          </div>
+          <div class="field-group" style="margin-bottom: 14px;">
+            <label for="pg-version">Primary Postgres version</label>
+            <select id="pg-version" name="pgVersion">
+              <option value="pg17">PostgreSQL 17</option>
+              <option value="pg16" selected>PostgreSQL 16</option>
+              <option value="pg15">PostgreSQL 15</option>
+              <option value="pg14">PostgreSQL 14</option>
+              <option value="pg13">PostgreSQL 13</option>
+            </select>
+          </div>
+          <div class="form-feedback" id="form-feedback" role="status" hidden></div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px;">
+            <button type="button" class="btn btn-secondary" id="modal-cancel-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="modal-submit-btn">Send Setup Token</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SCENARIOS = {
+        'not-null': {
+          tabId: 'tab-not-null',
+          statusTag: 'PG 16.4 · Volatile Rewrite',
+          lockMode: 'ACCESS EXCLUSIVE',
+          severity: 'danger',
+          blockedOps: 'All Reads + Writes',
+          safeCutover: '< 8ms swap',
+          tableContext: 'public.ledger_entries · 14.2 GB table',
+          rawWidth: 334,
+          rawColor: '#B42318',
+          rawTime: '~41s stall',
+          safeWidth: 14,
+          safeTime: '0ms block',
+          diffLines: [
+            { type: 'comment', text: '-- Unsafe: volatile default triggers full table rewrite' },
+            { type: 'del', text: '- ALTER TABLE ledger_entries ADD COLUMN ref uuid NOT NULL DEFAULT gen_random_uuid();' },
+            { type: 'comment', text: '-- PulseDB Safe Rewrite (bounded lock_timeout, zero rewrite)' },
+            { type: 'add', text: '+ SET LOCAL lock_timeout = \'2000ms\';' },
+            { type: 'add', text: '+ ALTER TABLE ledger_entries ADD COLUMN ref uuid;' },
+            { type: 'add', text: '+ ALTER TABLE ledger_entries ALTER COLUMN ref SET DEFAULT gen_random_uuid();' },
+            { type: 'add', text: '+ -- Backfill NULL rows in 10k PK chunks (replica lag < 100ms)' },
+            { type: 'add', text: '+ ALTER TABLE ledger_entries ADD CONSTRAINT chk_ref_nn CHECK (ref IS NOT NULL) NOT VALID;' },
+            { type: 'add', text: '+ ALTER TABLE ledger_entries VALIDATE CONSTRAINT chk_ref_nn;' }
+          ],
+          copySql: "SET LOCAL lock_timeout = '2000ms';\nALTER TABLE ledger_entries ADD COLUMN ref uuid;\nALTER TABLE ledger_entries ALTER COLUMN ref SET DEFAULT gen_random_uuid();\n-- Backfill existing rows in 10,000-row batches\nALTER TABLE ledger_entries ADD CONSTRAINT chk_ref_nn CHECK (ref IS NOT NULL) NOT VALID;\nALTER TABLE ledger_entries VALIDATE CONSTRAINT chk_ref_nn;",
+          plan: [
+            { phase: 'ADD', title: 'Add nullable column + set default', sub: 'Metadata-only catalog change; completes in < 5ms with lock_timeout = 2s.', lock: 'ACCESS EXCL < 5ms' },
+            { phase: 'FILL', title: 'Throttled PK-range backfill', sub: 'Updates 10,000 rows per transaction while polling pg_stat_replication lag.', lock: 'ROW EXCLUSIVE' },
+            { phase: 'GUARD', title: 'Attach CHECK NOT NULL (NOT VALID)', sub: 'Enforces NOT NULL on new writes immediately without scanning existing rows.', lock: 'SHARE ROW EXCL' },
+            { phase: 'CHECK', title: 'Validate constraint concurrently', sub: 'Scans table without blocking reads or writes; promotes safely to NOT NULL.', lock: 'SHARE UPDATE EXCL' }
+          ]
+        },
+        'index': {
+          tabId: 'tab-index',
+          statusTag: 'PG 16.4 · Blocking Build',
+          lockMode: 'SHARE LOCK',
+          severity: 'warn',
+          blockedOps: 'All Writes (I/U/D)',
+          safeCutover: '0ms write block',
+          tableContext: 'public.events · 38.6 GB table',
+          rawWidth: 274,
+          rawColor: '#B54708',
+          rawTime: '~2m 15s stall',
+          safeWidth: 10,
+          safeTime: '0ms block',
+          diffLines: [
+            { type: 'comment', text: '-- Unsafe: standard CREATE INDEX blocks all writes until done' },
+            { type: 'del', text: '- CREATE INDEX idx_events_org_ts ON events (org_id, created_at DESC);' },
+            { type: 'comment', text: '-- PulseDB Safe Rewrite (non-transactional concurrent build)' },
+            { type: 'add', text: '+ -- Executed outside transaction block; statement_timeout = 0' },
+            { type: 'add', text: '+ SET lock_timeout = \'2000ms\';' },
+            { type: 'add', text: '+ CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_events_org_ts' },
+            { type: 'add', text: '+   ON public.events (org_id, created_at DESC);' },
+            { type: 'add', text: '+ -- Verify pg_index.indisvalid = true; auto-drop INVALID on retry' }
+          ],
+          copySql: "SET lock_timeout = '2000ms';\nCREATE INDEX CONCURRENTLY IF NOT EXISTS idx_events_org_ts\n  ON public.events (org_id, created_at DESC);",
+          plan: [
+            { phase: 'MODE', title: 'Verify non-transactional runner mode', sub: 'Disables implicit BEGIN/COMMIT wrapper required by CREATE INDEX CONCURRENTLY.', lock: 'NONE' },
+            { phase: 'BUILD', title: 'Two-phase concurrent B-tree build', sub: 'Builds index across two table scans while reads and writes continue normally.', lock: 'SHARE UPDATE EXCL' },
+            { phase: 'AUDIT', title: 'Inspect pg_index.indisvalid catalog flag', sub: 'Detects deadlocks or failed builds and cleans up INVALID index artifacts automatically.', lock: 'CATALOG READ' }
+          ]
+        },
+        'col-type': {
+          tabId: 'tab-col-type',
+          statusTag: 'PG 16.4 · Full Table Rewrite',
+          lockMode: 'ACCESS EXCLUSIVE',
+          severity: 'danger',
+          blockedOps: 'All Reads + Writes',
+          safeCutover: '< 12ms swap',
+          tableContext: 'public.invoices · 19.4 GB table',
+          rawWidth: 358,
+          rawColor: '#B42318',
+          rawTime: '~3m 40s stall',
+          safeWidth: 16,
+          safeTime: '< 12ms swap',
+          diffLines: [
+            { type: 'comment', text: '-- Unsafe: INT -> BIGINT rewrites table heap and every index' },
+            { type: 'del', text: '- ALTER TABLE invoices ALTER COLUMN amount_cents TYPE bigint;' },
+            { type: 'comment', text: '-- PulseDB Automated Shadow Migration (4-stage cutover)' },
+            { type: 'add', text: '+ CREATE TABLE _pulse_invoices_shadow (LIKE invoices INCLUDING ALL);' },
+            { type: 'add', text: '+ ALTER TABLE _pulse_invoices_shadow ALTER COLUMN amount_cents TYPE bigint;' },
+            { type: 'add', text: '+ CREATE TRIGGER _pulse_sync AFTER INSERT OR UPDATE OR DELETE ON invoices ...;' },
+            { type: 'add', text: '+ -- Backfill 10k chunks with replica-lag cap < 100ms, verify checksums' },
+            { type: 'add', text: '+ BEGIN; SET LOCAL lock_timeout = \'2000ms\';' },
+            { type: 'add', text: '+ ALTER TABLE invoices RENAME TO _pulse_old; ALTER TABLE _pulse_invoices_shadow RENAME TO invoices; COMMIT;' }
+          ],
+          copySql: "CREATE TABLE _pulse_invoices_shadow (LIKE invoices INCLUDING ALL);\nALTER TABLE _pulse_invoices_shadow ALTER COLUMN amount_cents TYPE bigint;\n-- Attach dual-write trigger & backfill in throttled 10k chunks\nBEGIN;\nSET LOCAL lock_timeout = '2000ms';\nALTER TABLE invoices RENAME TO _pulse_old;\nALTER TABLE _pulse_invoices_shadow RENAME TO invoices;\nCOMMIT;",
+          plan: [
+            { phase: 'CLONE', title: 'Provision shadow table with BIGINT schema', sub: 'Creates _pulse_invoices_shadow with target column type and indexes before backfill.', lock: 'NONE' },
+            { phase: 'SYNC', title: 'Attach synchronous dual-write trigger', sub: 'Mirrors live INSERT/UPDATE/DELETE into shadow table inside caller transactions.', lock: 'SHARE ROW EXCL < 5ms' },
+            { phase: 'COPY', title: 'Throttled backfill + parity verification', sub: 'Copies historical rows in 10k chunks and verifies boundary row checksums.', lock: 'ROW EXCLUSIVE' },
+            { phase: 'SWAP', title: 'Atomic table swap with 2s lock_timeout', sub: 'Renames tables inside a single transaction; backs off safely if contention occurs.', lock: 'ACCESS EXCL < 12ms' }
+          ]
+        }
+      };
+
+      const PIPELINE_STAGES = [
+        {
+          id: 0,
+          heading: 'Prepare — Provision Shadow Table',
+          lockBadge: 'LOCK: NONE ON PRIMARY',
+          durationBadge: 'DURATION: < 50ms',
+          summary: 'PulseDB clones the source table definition, indexes, constraints, and sequences into an isolated shadow table, applying your target DDL change before any production rows are touched.',
+          invariants: [
+            'Zero locks acquired on the live source table during creation.',
+            'Validates disk headroom and WAL capacity before starting backfill.',
+            'Preserves table storage parameters, fillfactor, and toast settings.'
+          ],
+          sqlFile: 'prepare_shadow.sql',
+          sqlLines: [
+            { type: 'comment', text: '-- Provision isolated target table with new column type' },
+            { type: 'add', text: 'CREATE TABLE public._pulse_invoices_shadow (' },
+            { type: 'add', text: '  LIKE public.invoices INCLUDING DEFAULTS INCLUDING CONSTRAINTS' },
+            { type: 'add', text: ');' },
+            { type: 'add', text: 'ALTER TABLE public._pulse_invoices_shadow' },
+            { type: 'add', text: '  ALTER COLUMN amount_cents TYPE bigint;' }
+          ]
+        },
+        {
+          id: 1,
+          heading: 'Capture — Attach Dual-Write Trigger',
+          lockBadge: 'LOCK: < 5ms DDL',
+          durationBadge: 'OVERHEAD: < 0.4ms / WRITE',
+          summary: 'A lightweight AFTER INSERT/UPDATE/DELETE trigger mirrors all live application mutations into the shadow table inside the same transaction so zero writes are ever missed.',
+          invariants: [
+            'Acquired with SET LOCAL lock_timeout = 2000ms and retry backoff.',
+            'Upsert conflict handling keeps trigger idempotent with concurrent backfill.',
+            'Automatically torn down if the rollout is cancelled or aborted.'
+          ],
+          sqlFile: 'capture_trigger.sql',
+          sqlLines: [
+            { type: 'comment', text: '-- Synchronous row mirroring inside caller transactions' },
+            { type: 'add', text: 'SET LOCAL lock_timeout = \'2000ms\';' },
+            { type: 'add', text: 'CREATE TRIGGER _pulse_invoices_dual_write' },
+            { type: 'add', text: '  AFTER INSERT OR UPDATE OR DELETE ON public.invoices' },
+            { type: 'add', text: '  FOR EACH ROW EXECUTE FUNCTION _pulse_mirror_invoices();' }
+          ]
+        },
+        {
+          id: 2,
+          heading: 'Copy — Throttled Chunked Backfill',
+          lockBadge: 'LOCK: ROW-LEVEL ONLY',
+          durationBadge: 'LAG CAP: < 100ms',
+          summary: 'Historical rows are copied in deterministic primary-key keyset ranges (no slow OFFSET scans), continuously adapting batch size based on replica lag and autovacuum load.',
+          invariants: [
+            'Polls pg_stat_replication replay_lag after every 10,000-row batch.',
+            'Checkpoints cursor progress to resume seamlessly after runner restarts.',
+            'Builds secondary indexes on shadow table cleanly before cutover.'
+          ],
+          sqlFile: 'copy_backfill.sql',
+          sqlLines: [
+            { type: 'comment', text: '-- Keyset-paginated batch copy with conflict-safe merge' },
+            { type: 'add', text: 'INSERT INTO public._pulse_invoices_shadow' },
+            { type: 'add', text: 'SELECT * FROM public.invoices' },
+            { type: 'add', text: 'WHERE id > $1 AND id <= $2' },
+            { type: 'add', text: 'ON CONFLICT (id) DO NOTHING;' }
+          ]
+        },
+        {
+          id: 3,
+          heading: 'Swap — Parity Check & Atomic Cutover',
+          lockBadge: 'LOCK: < 12ms SWAP',
+          durationBadge: 'LOCK_TIMEOUT: 2000ms',
+          summary: 'After verifying row parity and aligning sequences, PulseDB swaps the shadow and primary table names in a single atomic transaction with strict lock-timeout protection.',
+          invariants: [
+            'If a long query blocks the lock, transaction aborts cleanly and retries.',
+            'Retains _pulse_invoices_old for configurable instant rollback window.',
+            'Rebinds dependent views and foreign-key metadata atomically.'
+          ],
+          sqlFile: 'swap_cutover.sql',
+          sqlLines: [
+            { type: 'comment', text: '-- Bounded-lock atomic cutover transaction' },
+            { type: 'add', text: 'BEGIN;' },
+            { type: 'add', text: 'SET LOCAL lock_timeout = \'2000ms\';' },
+            { type: 'add', text: 'ALTER TABLE public.invoices RENAME TO _pulse_invoices_old;' },
+            { type: 'add', text: 'ALTER TABLE public._pulse_invoices_shadow RENAME TO invoices;' },
+            { type: 'add', text: 'COMMIT;' }
+          ]
+        }
+      ];
+
+      let currentScenarioKey = 'not-null';
+
+      const simPanel = document.getElementById('sim-panel');
+      const simStatusTag = document.getElementById('sim-status-tag');
+      const simLockBadge = document.getElementById('sim-lock-badge');
+      const simBlockedOps = document.getElementById('sim-blocked-ops');
+      const simSafeCutover = document.getElementById('sim-safe-cutover');
+      const simTableContext = document.getElementById('sim-table-context');
+      const svgRawFill = document.getElementById('svg-raw-fill');
+      const svgRawLabel = document.getElementById('svg-raw-label');
+      const svgSafeFill = document.getElementById('svg-safe-fill');
+      const svgSafeLabel = document.getElementById('svg-safe-label');
+      const simDiffView = document.getElementById('sim-diff-view');
+      const simPlanView = document.getElementById('sim-plan-view');
+      const copySqlBtn = document.getElementById('copy-sql-btn');
+      const copySqlLabel = document.getElementById('copy-sql-label');
+
+      function iconSvg(kind) {
+        if (kind === 'danger') {
+          return '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M4 4L8 8M8 4L4 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+        }
+        if (kind === 'warn') {
+          return '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1.5L11 10.5H1L6 1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 4.7V7.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+        }
+        return '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.4L4.8 9L9.8 3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      }
+
+      function renderScenario(key, pulseScan) {
+        const s = SCENARIOS[key];
+        if (!s) return;
+        currentScenarioKey = key;
+
+        document.querySelectorAll('.sim-tab').forEach(function (tab) {
+          const isSelected = tab.getAttribute('data-scenario') === key;
+          tab.setAttribute('aria-selected', String(isSelected));
+        });
+        simPanel.setAttribute('aria-labelledby', s.tabId);
+
+        if (pulseScan) {
+          simPanel.classList.add('is-scanning');
+          window.setTimeout(function () {
+            simPanel.classList.remove('is-scanning');
+          }, 120);
+        }
+
+        simStatusTag.textContent = s.statusTag;
+        const badgeClass = s.severity === 'danger' ? 'badge-danger' : 'badge-warn';
+        simLockBadge.innerHTML = '<span class="badge ' + badgeClass + '">' + iconSvg(s.severity) + '<span>' + s.lockMode + '</span></span>';
+        simBlockedOps.textContent = s.blockedOps;
+        simSafeCutover.innerHTML = '<span class="badge badge-safe">' + iconSvg('safe') + '<span>' + s.safeCutover + '</span></span>';
+
+        simTableContext.textContent = s.tableContext;
+        svgRawFill.setAttribute('width', String(s.rawWidth));
+        svgRawFill.setAttribute('fill', s.rawColor);
+        svgRawLabel.textContent = s.rawTime;
+        svgSafeFill.setAttribute('width', String(s.safeWidth));
+        svgSafeLabel.textContent = s.safeTime;
+
+        simDiffView.innerHTML = '';
+        s.diffLines.forEach(function (line) {
+          const span = document.createElement('span');
+          span.className = 'code-line ' + line.type;
+          span.textContent = line.text;
+          simDiffView.appendChild(span);
+        });
+
+        simPlanView.innerHTML = '';
+        s.plan.forEach(function (step) {
+          const row = document.createElement('div');
+          row.className = 'exec-step';
+          row.innerHTML =
+            '<span class="exec-phase">' + step.phase + '</span>' +
+            '<div class="exec-desc">' + step.title + '<small>' + step.sub + '</small></div>' +
+            '<span class="exec-lock">' + step.lock + '</span>';
+          simPlanView.appendChild(row);
+        });
+
+        copySqlLabel.textContent = 'Copy Safe SQL';
+      }
+
+      function renderCodeView(view) {
+        document.querySelectorAll('.code-subtab').forEach(function (btn) {
+          btn.setAttribute('aria-selected', String(btn.getAttribute('data-view') === view));
+        });
+        simDiffView.hidden = view !== 'diff';
+        simPlanView.hidden = view !== 'plan';
+      }
+
+      document.querySelectorAll('.sim-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          renderScenario(tab.getAttribute('data-scenario'), true);
+        });
+      });
+
+      document.querySelectorAll('.code-subtab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderCodeView(btn.getAttribute('data-view'));
+        });
+      });
+
+      const heroRunCheck = document.getElementById('hero-run-check');
+      heroRunCheck.addEventListener('click', function () {
+        const order = ['not-null', 'index', 'col-type'];
+        const nextIdx = (order.indexOf(currentScenarioKey) + 1) % order.length;
+        renderScenario(order[nextIdx], true);
+        const targetTab = document.getElementById(SCENARIOS[order[nextIdx]].tabId);
+        if (targetTab) {
+          targetTab.focus({ preventScroll: true });
+        }
+      });
+
+      copySqlBtn.addEventListener('click', function () {
+        const sql = SCENARIOS[currentScenarioKey].copySql;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(sql).catch(function () {});
+        }
+        copySqlLabel.textContent = 'Copied Safe SQL';
+        window.setTimeout(function () {
+          copySqlLabel.textContent = 'Copy Safe SQL';
+        }, 1600);
+      });
+
+      /* Pipeline Stage Selector */
+      const pipeBadges = document.getElementById('pipe-badges');
+      const pipeHeading = document.getElementById('pipe-heading');
+      const pipeSummary = document.getElementById('pipe-summary');
+      const pipeInvariants = document.getElementById('pipe-invariants');
+      const pipeSqlFile = document.getElementById('pipe-sql-file');
+      const pipeSqlCode = document.getElementById('pipe-sql-code');
+      const pipeDetailPanel = document.getElementById('pipe-detail-panel');
+
+      function renderPipelineStage(idx) {
+        const st = PIPELINE_STAGES[idx];
+        if (!st) return;
+
+        document.querySelectorAll('.pipe-tab').forEach(function (btn) {
+          const active = Number(btn.getAttribute('data-pipe-stage')) === idx;
+          btn.setAttribute('aria-selected', String(active));
+        });
+        pipeDetailPanel.setAttribute('aria-labelledby', 'pipe-tab-' + idx);
+
+        for (let i = 0; i < 4; i++) {
+          const rect = document.getElementById('svg-box-' + i);
+          if (rect) {
+            const active = i === idx;
+            rect.setAttribute('fill', active ? '#ECF7F1' : '#FFFFFF');
+            rect.setAttribute('stroke', active ? '#006838' : '#D8E1EC');
+            rect.setAttribute('stroke-width', active ? '2' : '1.5');
+          }
+        }
+        for (let c = 1; c <= 3; c++) {
+          const conn = document.getElementById('conn-' + c);
+          if (conn) {
+            const activeEdge = c <= idx || (idx === 0 && c === 1);
+            conn.setAttribute('stroke', activeEdge ? '#006838' : '#94A3B8');
+            conn.setAttribute('marker-end', activeEdge ? 'url(#arrow-active)' : 'url(#arrow-muted)');
+          }
+        }
+
+        pipeBadges.innerHTML =
+          '<span class="badge badge-safe">' + iconSvg('safe') + '<span>' + st.lockBadge + '</span></span>' +
+          '<span class="sim-pg-tag-light">' + st.durationBadge + '</span>';
+        pipeHeading.textContent = st.heading;
+        pipeSummary.textContent = st.summary;
+
+        pipeInvariants.innerHTML = '';
+        st.invariants.forEach(function (text) {
+          const li = document.createElement('li');
+          li.innerHTML = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + text + '</span>';
+          pipeInvariants.appendChild(li);
+        });
+
+        pipeSqlFile.textContent = st.sqlFile;
+        pipeSqlCode.innerHTML = '';
+        st.sqlLines.forEach(function (line) {
+          const span = document.createElement('span');
+          span.className = 'code-line ' + line.type;
+          span.textContent = line.text;
+          pipeSqlCode.appendChild(span);
+        });
+      }
+
+      document.querySelectorAll('[data-pipe-stage]').forEach(function (el) {
+        const idx = Number(el.getAttribute('data-pipe-stage'));
+        el.addEventListener('click', function () {
+          renderPipelineStage(idx);
+        });
+      });
+
+      /* Billing Toggle */
+      const billBtns = document.querySelectorAll('.bill-btn');
+      const teamCadence = document.getElementById('team-cadence');
+      billBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const mode = btn.getAttribute('data-billing');
+          billBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          document.querySelectorAll('.plan-price').forEach(function (el) {
+            el.textContent = el.getAttribute('data-' + mode);
+          });
+          teamCadence.textContent = mode === 'annual'
+            ? 'per month billed annually · up to 10 clusters'
+            : 'per month · up to 10 clusters';
+        });
+      });
+
+      /* FAQ Accordion */
+      document.querySelectorAll('.faq-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          if (panel) {
+            panel.hidden = expanded;
+          }
+        });
+      });
+
+      /* Setup / CLI Modal */
+      const modal = document.getElementById('setup-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalSubmitBtn = document.getElementById('modal-submit-btn');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalCancelBtn = document.getElementById('modal-cancel-btn');
+      const setupForm = document.getElementById('setup-form');
+      const formFeedback = document.getElementById('form-feedback');
+      const copyCliBtn = document.getElementById('copy-cli-btn');
+      const cliInstallCmd = document.getElementById('cli-install-cmd');
+      let lastTrigger = null;
+
+      function openModal(kind, plan, triggerEl) {
+        lastTrigger = triggerEl || document.activeElement;
+        formFeedback.hidden = true;
+        setupForm.reset();
+        if (kind === 'cli') {
+          modalTitle.textContent = 'Install PulseDB CLI';
+          modalSubmitBtn.textContent = 'Email CLI Token';
+        } else {
+          modalTitle.textContent = plan === 'Enterprise' ? 'Request VPC Architecture Review' : 'Start 14-Day Team Trial';
+          modalSubmitBtn.textContent = plan === 'Enterprise' ? 'Request Review' : 'Create Trial Workspace';
+        }
+        modal.hidden = false;
+        modalCloseBtn.focus();
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(btn.getAttribute('data-open-modal'), btn.getAttribute('data-plan'), btn);
+        });
+      });
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalCancelBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && !modal.hidden) closeModal();
+      });
+
+      copyCliBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cliInstallCmd.textContent).catch(function () {});
+        }
+        copyCliBtn.textContent = 'Copied';
+        window.setTimeout(function () {
+          copyCliBtn.textContent = 'Copy';
+        }, 1500);
+      });
+
+      setupForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        const email = document.getElementById('work-email').value.trim();
+        const pg = document.getElementById('pg-version').value.toUpperCase();
+        if (!email || email.indexOf('@') === -1) {
+          formFeedback.textContent = 'Enter a valid work email address to receive your setup instructions.';
+          formFeedback.hidden = false;
+          return;
+        }
+        formFeedback.textContent = 'Setup instructions for ' + pg + ' queued for ' + email + '.';
+        formFeedback.hidden = false;
+      });
+
+      /* Initial Render */
+      renderScenario('not-null', false);
+      renderCodeView('diff');
+      renderPipelineStage(0);
+    })();
+  </script>
+</body>
+</html>

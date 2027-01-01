@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>noslop v6.0 — Context-Adaptive Cross-Domain Proof Showcase</title>
+<style>
+  :root {
+    --bg: #F5F6F8;
+    --card: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #475569;
+    --border: #E2E8F0;
+    --ok-bg: #ECFDF5;
+    --ok-ink: #065F46;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+    padding: 22px 32px;
+  }
+  .head-inner {
+    max-width: 1520px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+  .sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  main {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 28px 32px 64px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+  @media (max-width: 1120px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+  }
+  .shot {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #09090B;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .shot:hover img { transform: scale(1.02); }
+  .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .meta { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: #F1F5F9;
+    color: #334155;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .title { margin: 2px 0 0; font-size: 19px; font-weight: 700; }
+  .desc { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .stats span { display: block; color: var(--muted); font-size: 11px; }
+  .stats strong { font-size: 13px; color: var(--ink); }
+  .actions { display: flex; gap: 10px; margin-top: 8px; }
+  .btn {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-primary { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+  .btn-primary:hover { background: #1E293B; }
+  .btn:hover { background: #F8FAFC; }
+  .btn-primary:hover { background: #1E293B; }
+
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+  .modal.open { display: flex; }
+  .modal-inner {
+    width: min(1460px, 100%);
+    height: 92vh;
+    background: #FFFFFF;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-bar {
+    padding: 12px 18px;
+    background: #F8FAFC;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+  .modal iframe { width: 100%; flex: 1; border: 0; display: block; }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div>
+      <h1>noslop v6.0 — One Context-Adaptive Skill, Three Radically Different Products</h1>
+      <p class="sub">Zero hardcoded look: the 3-Axis Context Router adapts layout density, visual proof, typography, charts, and motion intensity to each domain.</p>
+    </div>
+    <div class="badge-row">
+      <span class="chip">3/3 Gate 1 PASS (0 errors)</span>
+      <span class="chip">0 WCAG Axe Violations</span>
+      <span class="chip">3/3 Contract MATCH</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="grid">
+    <article class="card">
+      <div class="shot" data-open="helios-grid/index.html" data-title="Helios Grid — Telemetry &amp; Dispatch Dashboard">
+        <img src="helios-grid/report/screenshots/desktop.png" alt="Helios Grid telemetry dashboard preview" />
+      </div>
+      <div class="body">
+        <div class="meta">
+          <span class="tag">workspace-dashboard</span>
+          <span class="tag">data-viz-led</span>
+          <span class="tag">minimal motion</span>
+        </div>
+        <h2 class="title">Helios Grid — Energy Telemetry Console</h2>
+        <p class="desc">Dark Material Studio (#09090B → #18181B), Fontshare Cabinet Grotesk + Satoshi + JetBrains Mono, 2 interactive SVG charts with live region/timeframe reactivity, tabular-nums KPIs, and slide-over dispatch drawer.</p>
+        <div class="stats">
+          <div><span>Gate 1 / Axe</span><strong>0 err / 0 axe</strong></div>
+          <div><span>Slop Cop</span><strong>7/100 (1/14)</strong></div>
+          <div><span>Contract</span><strong>MATCH</strong></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" data-open="helios-grid/index.html" data-title="Helios Grid — Telemetry &amp; Dispatch Dashboard">Interact Live</button>
+          <a class="btn" href="helios-grid/index.html" target="_blank" rel="noopener">Open Full Tab ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot" data-open="pulsedb/index.html" data-title="PulseDB — Zero-Downtime Postgres Migrations">
+        <img src="pulsedb/report/screenshots/desktop.png" alt="PulseDB developer SaaS preview" />
+      </div>
+      <div class="body">
+        <div class="meta">
+          <span class="tag">product-saas</span>
+          <span class="tag">artifact-led</span>
+          <span class="tag">kinetic motion</span>
+        </div>
+        <h2 class="title">PulseDB — Developer SaaS &amp; Live SQL Sandbox</h2>
+        <p class="desc">Crisp Modern Enterprise (#FFFFFF / #0A1628 / #006838), Outfit + Manrope + JetBrains Mono, zero stock photos — live interactive Postgres lock-check simulator in the hero fold + SVG shadow-migration pipeline.</p>
+        <div class="stats">
+          <div><span>Gate 1 / Axe</span><strong>0 err / 0 axe</strong></div>
+          <div><span>Slop Cop</span><strong>7/100 (1/14)</strong></div>
+          <div><span>Contract</span><strong>MATCH</strong></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" data-open="pulsedb/index.html" data-title="PulseDB — Zero-Downtime Postgres Migrations">Interact Live</button>
+          <a class="btn" href="pulsedb/index.html" target="_blank" rel="noopener">Open Full Tab ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot" data-open="kova-studio/index.html" data-title="Kova Studio — Architectural Monograph">
+        <img src="kova-studio/report/screenshots/desktop.png" alt="Kova Studio architectural monograph preview" />
+      </div>
+      <div class="body">
+        <div class="meta">
+          <span class="tag">story-brand</span>
+          <span class="tag">photo-led</span>
+          <span class="tag">choreographed</span>
+        </div>
+        <h2 class="title">Kova Studio — Swiss Architectural Monograph</h2>
+        <p class="desc">Stark Swiss Grid (#FFFFFF / #09090B / #0055A4), 5.04× monumental Libre Baskerville display scale, 0 duplicate photos, 0 italic-heading spam, scroll-choreographed CAD tectonic strip, and whisper-quiet inquiry drawer.</p>
+        <div class="stats">
+          <div><span>Gate 1 / Axe</span><strong>0 err / 0 axe</strong></div>
+          <div><span>Slop Cop</span><strong>0/100 (0/14)</strong></div>
+          <div><span>Contract</span><strong>MATCH</strong></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" data-open="kova-studio/index.html" data-title="Kova Studio — Architectural Monograph">Interact Live</button>
+          <a class="btn" href="kova-studio/index.html" target="_blank" rel="noopener">Open Full Tab ↗</a>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Interactive showcase preview">
+  <div class="modal-inner">
+    <div class="modal-bar">
+      <span id="modalTitle">Preview</span>
+      <button class="btn" id="modalClose" style="flex:0;padding:6px 14px;">Close Preview</button>
+    </div>
+    <iframe id="modalFrame" src="about:blank" title="Live interactive preview"></iframe>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalFrame = document.getElementById('modalFrame');
+  document.querySelectorAll('[data-open]').forEach((el) => {
+    el.addEventListener('click', () => {
+      modalTitle.textContent = el.dataset.title || 'Preview';
+      modalFrame.src = el.dataset.open;
+      modal.classList.add('open');
+    });
+  });
+  function closeModal() {
+    modal.classList.remove('open');
+    modalFrame.src = 'about:blank';
+  }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>

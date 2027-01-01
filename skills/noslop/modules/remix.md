@@ -1,22 +1,34 @@
-# Module: `remix` — Popular Style Presets (`/noslop style`), Orthogonal Remix & Best-of-3 Picker
+# Module: `remix` — Directional Steering (`/noslop <cmd>`), Popular Styles & Reference Grounding
 
-Load this module ONLY when the user invokes `/noslop style <id>`, `/noslop remix`, or explicitly asks to compare visual directions side-by-side.
+Load this module when the user invokes `/noslop style`, `/noslop remix`, `/noslop inspire`, or any directional refinement command (`bolder`, `quieter`, `distill`, `animate`, `polish`, `harden`).
 
-## 0. Popular Style Mode (`/noslop style <preset>`)
+## 0. Directional Steering Commands (Inspired by Impeccable + Emil Kowalski)
+When the user asks to steer an existing build without rebuilding from scratch, execute ONLY the targeted surgical pass and re-run `npx noslop audit`:
+- **`/noslop bolder`** — Amplify timid hierarchy: push display scale (`1.3–1.6x`), increase tonal contrast between bands, introduce one asymmetric edge-bleed visual or dramatic focal anchor.
+- **`/noslop quieter`** — Calm noisy layouts: cut competing borders/shadows/badges, reduce visible copy by 30%, widen relief-zone padding (`>= 80px`), soften secondary accents.
+- **`/noslop distill`** — Strip redundant wrappers, extra eyebrow labels, repetitive cards, and SaaS calculator bloat until every viewport communicates one unmistakable focal idea.
+- **`/noslop animate`** — Upgrade flat static pages with context-appropriate GPU-only motion (`transform`/`opacity`/`clip-path`, zero `transition: all`, crisp `cubic-bezier(0.16, 1, 0.3, 1)` hover/press states + 1 signature scroll/interactive choreography, `prefers-reduced-motion` safe).
+- **`/noslop polish`** — Final optical finish pass: tighten headline kerning/line-height (`text-wrap: balance`), align baselines and `tabular-nums`, verify 1:1 unique photos (zero repeats), cap inline italic headings to `<= 2`, refine `:focus-visible` rings.
+- **`/noslop harden`** — Production resilience pass (essential for dashboards/apps): test empty/error/loading states, extreme text lengths, keyboard Tab/Esc drawer traps, mobile `390px` horizontal overflow, and WCAG 2.1 AA contrast on dense tables/charts.
 
-When the user wants a specific proven vibe, lock it directly via:
+## 1. Popular Style Mode (`/noslop style <preset>`) & Reference Grounding (`--ref`)
+
+When the user wants a specific proven vibe or visual reference anchor:
 ```bash
 npx noslop genome --list-styles
-npx noslop genome --brief "<business outline>" --mode <mode> --style <preset>
+npx noslop genome --brief "<business outline>" --style <preset> --ref "<optional-screenshot-or-url>"
 ```
 Available presets:
-- `warm-craft` — Warm linen, espresso ink, terracotta/brass, organic editorial warmth (cafes, workshops, artisan brands)
+- `human-care` — Sunlit warm alabaster, deep botanical slate, soft organic curves (16–24px), clean icons, warm hospitality/care calm (boutique hotels, clinics, spas, dining)
+- `warm-craft` — Warm linen, espresso ink, terracotta/brass, organic editorial warmth (cafes, workshops, artisan brands, boutique inns)
 - `sunlit-editorial` — Sunlit chalk, deep pine ink, soft oat stone, calm breathing room (physiotherapy, dental, clinics, wellness, hospitality)
 - `modern-enterprise` — Pure white, cool ice surfaces, maritime navy + brand primary (B2B logistics, finance, SaaS)
 - `swiss-grid` — Stark white, jet black, 1px architectural hairlines, surgical cobalt/vermilion (architecture, engineering, studios)
-- `split-cinema` — Full-bleed atmospheric opening hero transitioning smoothly into crisp daylight content (flagship clinics, hotels, launches)
+- `split-cinema` — Full-bleed atmospheric opening hero transitioning smoothly into crisp daylight content (flagship hotels, retreats, launches)
 - `dark-atelier` — Tinted obsidian `#09090B` -> `#18181B` lightness-stepped elevation + chalk ink (dev tools, AI, hardware, luxury)
 - `bold-zine` — Monumental condensed poster typography, tactile sticker/seal accent, documentary B&W photography (indie shops, events)
+
+Browse curated non-template inspiration references anytime via `npx noslop inspire --category <motion|landing|sections|commerce|typography|mood>`.
 
 ## 1. Anti-Collapse Rules for `/noslop remix`
 

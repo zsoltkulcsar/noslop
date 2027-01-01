@@ -1,0 +1,3051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helios Grid | Regional Renewable Telemetry &amp; Dispatch Console</title>
+  <meta name="description" content="Regional renewable energy telemetry, generation vs. demand analytics, battery storage headroom, and substation dispatch console." />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #09090B;
+      --bg-surface: #18181B;
+      --bg-well: #111114;
+      --bg-hover: #202026;
+      --border-subtle: #27272A;
+      --border-strong: #3F3F46;
+      --ink-primary: #FAFAFA;
+      --ink-secondary: #A1A1AA;
+      --ink-muted: #9898A3;
+      --accent: #38BDF8;
+      --accent-ink: #09090B;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.45);
+
+      /* Telemetry status semantics (always paired with icon + text) */
+      --status-optimal: #34D399;
+      --status-optimal-bg: #0D261E;
+      --status-optimal-border: #174D3B;
+      --status-watch: #FBBF24;
+      --status-watch-bg: #291F09;
+      --status-watch-border: #594312;
+      --status-alert: #FB7185;
+      --status-alert-bg: #2E1117;
+      --status-alert-border: #662230;
+
+      /* Chart series colors (distinct hues + dash/shape encoding) */
+      --series-solar: #F59E0B;
+      --series-wind: #38BDF8;
+      --series-hydro: #2DD4BF;
+      --series-demand: #FAFAFA;
+
+      --font-display: 'Cabinet Grotesk', 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-fast: 110ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Skip Link (>= 44px height for touch/focus accessibility) */
+    .skip-link {
+      position: absolute;
+      top: -64px;
+      left: 16px;
+      z-index: 200;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .skip-link:focus {
+      top: 10px;
+    }
+
+    /* Top Utility Command Bar (strictly 54px single row on desktop and 56px single row on mobile) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 54px;
+      background-color: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 24px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      color: var(--ink-primary);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-secondary);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    .topbar-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .grid-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--status-optimal-border);
+      background: var(--status-optimal-bg);
+      color: var(--status-optimal);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .grid-status-pill[data-level="watch"] {
+      border-color: var(--status-watch-border);
+      background: var(--status-watch-bg);
+      color: var(--status-watch);
+    }
+
+    .grid-status-pill[data-level="alert"] {
+      border-color: var(--status-alert-border);
+      background: var(--status-alert-bg);
+      color: var(--status-alert);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 30px;
+      transition: background-color var(--dur-fast) var(--ease-out),
+                  color var(--dur-fast) var(--ease-out),
+                  border-color var(--dur-fast) var(--ease-out);
+    }
+
+    .seg-btn:hover {
+      color: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-ghost {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      min-height: 34px;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-fast) var(--ease-out),
+                  border-color var(--dur-fast) var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 6px 13px;
+      min-height: 34px;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity var(--dur-fast) var(--ease-out),
+                  transform var(--dur-fast) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .mobile-filter-toggle {
+      display: none;
+    }
+
+    /* Mobile Collapsible Scope Drawer (keeps header strictly 56px single-row on mobile) */
+    .mobile-scope-bar {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-scope-bar[data-open="true"] {
+      display: flex;
+    }
+
+    /* Main Workspace Shell */
+    .workspace {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 24px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Context Telemetry Strip */
+    .context-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .context-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .context-meta strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .context-dot {
+      color: var(--border-strong);
+    }
+
+    .sync-stamp {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* KPI Strip (4 crisp tabular-nums cards with inline SVG sparklines) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color var(--dur-fast) var(--ease-out);
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .kpi-delta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .kpi-delta.positive {
+      color: var(--status-optimal);
+      background: var(--status-optimal-bg);
+      border: 1px solid var(--status-optimal-border);
+    }
+
+    .kpi-delta.watch {
+      color: var(--status-watch);
+      background: var(--status-watch-bg);
+      border: 1px solid var(--status-watch-border);
+    }
+
+    .kpi-delta.alert {
+      color: var(--status-alert);
+      background: var(--status-alert-bg);
+      border: 1px solid var(--status-alert-border);
+    }
+
+    .kpi-delta.neutral {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .kpi-body {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpi-metric {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+
+    .kpi-unit {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .kpi-spark {
+      width: 96px;
+      height: 32px;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+
+    .kpi-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      border-top: 1px solid rgba(39, 39, 42, 0.72);
+      padding-top: 8px;
+    }
+
+    /* Visualization Grid (Asymmetric 1.55 : 1 Telemetry Split) */
+    .viz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .panel-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Interactive Chart Legend */
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .legend-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      min-height: 28px;
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity var(--dur-fast) var(--ease-out),
+                  border-color var(--dur-fast) var(--ease-out);
+    }
+
+    .legend-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .legend-btn[aria-pressed="false"] {
+      opacity: 0.42;
+      color: var(--ink-secondary);
+    }
+
+    /* Chart Canvas Container */
+    .chart-stage {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 286px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .chart-scrubber-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-sm);
+    }
+
+    .chart-scrubber-wrap:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-svg text {
+      user-select: none;
+    }
+
+    .chart-axis-text {
+      fill: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+    }
+
+    .chart-grid-line {
+      stroke: #27272A;
+      stroke-width: 1;
+    }
+
+    .chart-series-path {
+      transition: opacity var(--dur-fast) var(--ease-out);
+    }
+
+    /* Floating Interactive Tooltip */
+    .chart-tooltip {
+      position: absolute;
+      top: 10px;
+      left: 0;
+      z-index: 20;
+      pointer-events: none;
+      background: #0B0B0E;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      min-width: 196px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translate3d(0, 4px, 0);
+      transition: opacity var(--dur-fast) var(--ease-out),
+                  transform var(--dur-fast) var(--ease-out);
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .tooltip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tooltip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11.5px;
+      padding: 2px 0;
+      color: var(--ink-secondary);
+    }
+
+    .tooltip-row-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tooltip-row strong {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .tooltip-row.net {
+      margin-top: 5px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    /* Secondary Substation Load & BESS Chart */
+    .sub-chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      flex-wrap: wrap;
+    }
+
+    .sub-chart-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .sub-bar-group {
+      cursor: pointer;
+    }
+
+    .sub-bar-bg {
+      fill: transparent;
+      transition: fill var(--dur-fast) var(--ease-out);
+    }
+
+    .sub-bar-group:hover .sub-bar-bg {
+      fill: rgba(255, 255, 255, 0.05);
+    }
+
+    .sub-chart-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 10px;
+    }
+
+    /* Telemetry Table Section */
+    .table-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .table-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .table-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .table-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .table-filters {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      color: var(--ink-secondary);
+      pointer-events: none;
+    }
+
+    .search-input {
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      padding: 6px 12px 6px 32px;
+      min-height: 34px;
+      width: 240px;
+      transition: border-color var(--dur-fast) var(--ease-out);
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.telemetry-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .telemetry-table thead th {
+      background: var(--bg-well);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .telemetry-table thead th.num,
+    .telemetry-table tbody td.num {
+      text-align: right;
+    }
+
+    .telemetry-table tbody tr {
+      border-bottom: 1px solid rgba(39, 39, 42, 0.72);
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out);
+    }
+
+    .telemetry-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .telemetry-table tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    .telemetry-table tbody tr[data-selected="true"] {
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .telemetry-table tbody td {
+      padding: 12px 16px;
+      vertical-align: middle;
+      font-size: 13px;
+      color: var(--ink-primary);
+    }
+
+    .row-trigger {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .row-trigger:hover .sub-name {
+      color: var(--accent);
+    }
+
+    .sub-name {
+      font-weight: 600;
+      color: var(--ink-primary);
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+
+    .sub-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    /* WCAG 1.4.1 Status Badge (Icon + Text + Semantic Hue) */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .status-badge.optimal {
+      color: var(--status-optimal);
+      background: var(--status-optimal-bg);
+      border-color: var(--status-optimal-border);
+    }
+
+    .status-badge.watch {
+      color: var(--status-watch);
+      background: var(--status-watch-bg);
+      border-color: var(--status-watch-border);
+    }
+
+    .status-badge.alert {
+      color: var(--status-alert);
+      background: var(--status-alert-bg);
+      border-color: var(--status-alert-border);
+    }
+
+    .load-cell {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .mini-track {
+      width: 52px;
+      height: 5px;
+      background: var(--bg-well);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mini-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .bess-flow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      margin-left: 4px;
+    }
+
+    .incident-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+    }
+
+    .empty-state {
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--ink-secondary);
+      font-size: 13px;
+    }
+
+    /* Footer */
+    .workspace-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 0 4px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--bg-surface);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-primary);
+    }
+
+    /* Slide-Over Telemetry & Dispatch Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.64);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-fast) var(--ease-out);
+    }
+
+    .drawer-backdrop[data-open="true"] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      width: min(490px, 100vw);
+      background: #121215;
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 115ms var(--ease-out), visibility 115ms var(--ease-out);
+    }
+
+    .drawer[data-open="true"] {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .drawer-meta {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .drawer-close {
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      display: grid;
+      place-items: center;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out),
+                  border-color var(--dur-fast) var(--ease-out);
+    }
+
+    .drawer-close:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .drawer-section-title {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .drawer-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .drawer-stat {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+    }
+
+    .drawer-stat-label {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .drawer-stat-val {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .drawer-curve-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .dispatch-control-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dispatch-modes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mode-option {
+      appearance: none;
+      text-align: left;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      min-height: 44px;
+      color: var(--ink-primary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color var(--dur-fast) var(--ease-out),
+                  background-color var(--dur-fast) var(--ease-out);
+    }
+
+    .mode-option:hover {
+      border-color: var(--border-strong);
+    }
+
+    .mode-option[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .mode-option strong {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .mode-option span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .breaker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .breaker-state {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .breaker-state strong {
+      font-size: 12.5px;
+      color: var(--ink-primary);
+    }
+
+    .breaker-state span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .incident-log {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .incident-log li {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .log-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .log-text {
+      font-size: 12.5px;
+      color: var(--ink-primary);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 120;
+      background: #141418;
+      border: 1px solid var(--accent-border);
+      color: var(--ink-primary);
+      border-radius: var(--radius-md);
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity var(--dur-fast) var(--ease-out),
+                  transform var(--dur-fast) var(--ease-out);
+    }
+
+    .toast[data-visible="true"] {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1220px) {
+      .topbar {
+        padding: 0 16px;
+      }
+      .topbar-divider,
+      .grid-status-pill {
+        display: none;
+      }
+      .viz-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      /* Keep header strictly single-row 56px on tablet/mobile (zero header wrap!) */
+      .topbar {
+        height: 56px;
+        padding: 0 14px;
+      }
+      .topbar-controls,
+      #export-csv-btn {
+        display: none;
+      }
+      .mobile-filter-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0 12px;
+      }
+      .btn-primary {
+        min-height: 44px;
+        padding: 0 12px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .mobile-scope-bar {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .workspace {
+        padding: 12px 14px 28px;
+        gap: 12px;
+      }
+      .mobile-scope-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .mobile-tf-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .mobile-tf-row .segmented {
+        flex: 1;
+      }
+      .seg-btn {
+        min-height: 44px;
+        padding: 8px 8px;
+        font-size: 12px;
+        flex: 1 1 0;
+        text-align: center;
+      }
+      .btn-ghost {
+        min-height: 44px;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .panel {
+        padding: 14px;
+      }
+      .chart-stage {
+        min-height: 220px;
+      }
+      .legend-btn {
+        min-height: 44px;
+        padding: 8px 10px;
+      }
+      .table-toolbar {
+        padding: 14px;
+      }
+      .table-filters {
+        width: 100%;
+      }
+      .table-filters .segmented {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .search-wrap, .search-input {
+        width: 100%;
+        min-height: 44px;
+      }
+      /* Mobile card-table transformation: zero horizontal overflow, >=44px tap targets */
+      .telemetry-table thead {
+        display: none;
+      }
+      .telemetry-table,
+      .telemetry-table tbody,
+      .telemetry-table tr,
+      .telemetry-table td {
+        display: block;
+        width: 100%;
+      }
+      .telemetry-table tbody tr {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .telemetry-table tbody td {
+        padding: 5px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: right;
+      }
+      .telemetry-table tbody td::before {
+        content: attr(data-label);
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink-secondary);
+        text-align: left;
+        flex-shrink: 0;
+      }
+      .telemetry-table tbody td:first-child {
+        padding-bottom: 8px;
+        margin-bottom: 4px;
+        border-bottom: 1px solid rgba(39, 39, 42, 0.6);
+        text-align: left;
+      }
+      .telemetry-table tbody td:first-child::before {
+        display: none;
+      }
+      .row-trigger {
+        min-height: 44px;
+        justify-content: center;
+        width: 100%;
+      }
+      .incident-cell {
+        justify-content: flex-end;
+        text-align: right;
+      }
+      .toast {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-workspace" class="skip-link">Skip to telemetry workspace</a>
+
+  <!-- Compact 54px Utility Command Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <a href="#main-workspace" class="brand" aria-label="Helios Grid Telemetry Console">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="5" height="5" rx="1" stroke="#38BDF8" stroke-width="1.5"/>
+            <rect x="9" y="2" width="5" height="5" rx="1" stroke="#FAFAFA" stroke-width="1.4"/>
+            <rect x="2" y="9" width="5" height="5" rx="1" stroke="#FAFAFA" stroke-width="1.4"/>
+            <path d="M9.5 11.5H14M11.75 9.25V13.75" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <h1 class="brand-title">Helios Grid</h1>
+          <span class="brand-sub">Regional Dispatch BA-04</span>
+        </span>
+      </a>
+
+      <span class="topbar-divider" aria-hidden="true"></span>
+
+      <div id="grid-status-pill" class="grid-status-pill" data-level="optimal" aria-live="polite">
+        <svg id="grid-status-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M5.2 8.2L7.1 10.1L11 6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="grid-status-text">Grid Nominal · 50.01 Hz</span>
+      </div>
+    </div>
+
+    <nav class="topbar-controls" aria-label="Telemetry scope filters">
+      <div class="segmented" role="group" aria-label="Region selector" id="region-selector">
+        <button type="button" class="seg-btn" data-region="all" aria-pressed="true">All Regions</button>
+        <button type="button" class="seg-btn" data-region="north-coast" aria-pressed="false">North Coast</button>
+        <button type="button" class="seg-btn" data-region="central-valley" aria-pressed="false">Central Valley</button>
+        <button type="button" class="seg-btn" data-region="alpine-ridge" aria-pressed="false">Alpine Ridge</button>
+      </div>
+
+      <div class="segmented" role="group" aria-label="Timeframe selector" id="timeframe-selector">
+        <button type="button" class="seg-btn mono" data-timeframe="24H" aria-pressed="true">24H</button>
+        <button type="button" class="seg-btn mono" data-timeframe="7D" aria-pressed="false">7D</button>
+        <button type="button" class="seg-btn mono" data-timeframe="30D" aria-pressed="false">30D</button>
+      </div>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn-ghost" id="export-csv-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Export CSV
+      </button>
+      <button type="button" class="btn-ghost mobile-filter-toggle" id="mobile-export-btn" aria-label="Export telemetry CSV">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button type="button" class="btn-primary" id="open-dispatch-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M9.2 1.8L3.5 9H8L6.8 14.2L12.5 7H8L9.2 1.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        Dispatch Action
+      </button>
+    </div>
+  </header>
+
+  <main id="main-workspace" class="workspace">
+    <!-- Responsive Mobile Scope Controls (keeps header 56px single-row with 44px mobile touch targets) -->
+    <section class="mobile-scope-bar" aria-label="Mobile region and timeframe filters">
+      <div class="mobile-scope-grid" role="group" aria-label="Mobile region selector" id="mobile-region-selector">
+        <button type="button" class="seg-btn" data-region="all" aria-pressed="true" style="background:var(--bg-well);border-color:var(--border-subtle)">All Regions</button>
+        <button type="button" class="seg-btn" data-region="north-coast" aria-pressed="false" style="background:var(--bg-well);border-color:var(--border-subtle)">North Coast</button>
+        <button type="button" class="seg-btn" data-region="central-valley" aria-pressed="false" style="background:var(--bg-well);border-color:var(--border-subtle)">Central Valley</button>
+        <button type="button" class="seg-btn" data-region="alpine-ridge" aria-pressed="false" style="background:var(--bg-well);border-color:var(--border-subtle)">Alpine Ridge</button>
+      </div>
+      <div class="mobile-tf-row">
+        <div class="segmented" role="group" aria-label="Mobile timeframe selector" id="mobile-timeframe-selector">
+          <button type="button" class="seg-btn mono" data-timeframe="24H" aria-pressed="true">24H</button>
+          <button type="button" class="seg-btn mono" data-timeframe="7D" aria-pressed="false">7D</button>
+          <button type="button" class="seg-btn mono" data-timeframe="30D" aria-pressed="false">30D</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Operational Context Strip -->
+    <div class="context-strip">
+      <div class="context-meta" id="scope-summary">
+        <strong>All Regions (8 Substations)</strong>
+        <span class="context-dot" aria-hidden="true">/</span>
+        <span>Window: <strong>24H Telemetry</strong></span>
+        <span class="context-dot" aria-hidden="true">/</span>
+        <span id="incident-summary-inline">1 Alert · 2 Watch</span>
+      </div>
+      <div class="sync-stamp tabular" id="sync-stamp">SCADA Sync 14:42:08 UTC · 4s cadence</div>
+    </div>
+
+    <!-- Top 4 KPI Cards -->
+    <section class="kpi-grid" aria-label="Key grid telemetry indicators">
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <h2 class="kpi-label">Total Generation</h2>
+          <span class="kpi-delta positive tabular" id="kpi-gen-delta"></span>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-metric">
+            <span class="kpi-value tabular" id="kpi-gen-val">0</span>
+            <span class="kpi-unit">MW</span>
+          </div>
+          <svg class="kpi-spark" id="spark-gen" viewBox="0 0 96 32" aria-hidden="true"></svg>
+        </div>
+        <div class="kpi-foot tabular">
+          <span id="kpi-gen-sub">Solar + Wind + Hydro</span>
+          <span class="mono" id="kpi-gen-peak">Peak 0 MW</span>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <h2 class="kpi-label">Renewable Share</h2>
+          <span class="kpi-delta positive tabular" id="kpi-ren-delta"></span>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-metric">
+            <span class="kpi-value tabular" id="kpi-ren-val">0</span>
+            <span class="kpi-unit">%</span>
+          </div>
+          <svg class="kpi-spark" id="spark-ren" viewBox="0 0 96 32" aria-hidden="true"></svg>
+        </div>
+        <div class="kpi-foot tabular">
+          <span id="kpi-ren-sub">Zero-carbon load coverage</span>
+          <span class="mono" id="kpi-ren-target">Target 80%</span>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <h2 class="kpi-label">Grid Frequency</h2>
+          <span class="kpi-delta neutral tabular" id="kpi-freq-delta"></span>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-metric">
+            <span class="kpi-value tabular" id="kpi-freq-val">50.01</span>
+            <span class="kpi-unit">Hz</span>
+          </div>
+          <svg class="kpi-spark" id="spark-freq" viewBox="0 0 96 32" aria-hidden="true"></svg>
+        </div>
+        <div class="kpi-foot tabular">
+          <span>Nominal 50.00 Hz ±0.05</span>
+          <span class="mono" id="kpi-freq-inertia">Inertia 4.8s</span>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <h2 class="kpi-label">Reserve Storage</h2>
+          <span class="kpi-delta watch tabular" id="kpi-bess-delta"></span>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-metric">
+            <span class="kpi-value tabular" id="kpi-bess-val">0</span>
+            <span class="kpi-unit">MWh</span>
+          </div>
+          <svg class="kpi-spark" id="spark-bess" viewBox="0 0 96 32" aria-hidden="true"></svg>
+        </div>
+        <div class="kpi-foot tabular">
+          <span id="kpi-bess-soc">Fleet SoC 0%</span>
+          <span class="mono" id="kpi-bess-flow">Net 0 MW</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Primary & Secondary Interactive Data Visualizations -->
+    <section class="viz-grid" aria-label="Generation and substation analytics charts">
+      <!-- Primary Chart: Multi-Series Generation vs. Demand -->
+      <article class="panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title">Generation vs. Regional Demand</h2>
+            <p class="panel-sub" id="gen-chart-subtitle">Stacked renewable output (MW) vs. regional load · Hover or use arrow keys</p>
+          </div>
+          <div class="chart-legend" role="group" aria-label="Toggle generation series">
+            <button type="button" class="legend-btn" data-series="solar" aria-pressed="true">
+              <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true">
+                <line x1="1" y1="5" x2="13" y2="5" stroke="#F59E0B" stroke-width="2"/>
+                <circle cx="7" cy="5" r="2.6" fill="#F59E0B"/>
+              </svg>
+              Solar
+            </button>
+            <button type="button" class="legend-btn" data-series="wind" aria-pressed="true">
+              <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true">
+                <line x1="1" y1="5" x2="13" y2="5" stroke="#38BDF8" stroke-width="2"/>
+                <rect x="4.8" y="2.8" width="4.4" height="4.4" transform="rotate(45 7 5)" fill="#38BDF8"/>
+              </svg>
+              Wind
+            </button>
+            <button type="button" class="legend-btn" data-series="hydro" aria-pressed="true">
+              <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true">
+                <line x1="1" y1="5" x2="13" y2="5" stroke="#2DD4BF" stroke-width="2"/>
+                <rect x="4.8" y="2.8" width="4.4" height="4.4" fill="#2DD4BF"/>
+              </svg>
+              Hydro
+            </button>
+            <button type="button" class="legend-btn" data-series="demand" aria-pressed="true">
+              <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true">
+                <line x1="1" y1="5" x2="13" y2="5" stroke="#FAFAFA" stroke-width="2" stroke-dasharray="3 2"/>
+                <circle cx="7" cy="5" r="2.4" fill="#09090B" stroke="#FAFAFA" stroke-width="1.5"/>
+              </svg>
+              Demand
+            </button>
+          </div>
+        </div>
+
+        <div class="chart-stage" id="gen-chart-stage">
+          <div id="gen-chart-scrubber" class="chart-scrubber-wrap" tabindex="0" role="slider" aria-label="Scrub generation vs. demand timeline" aria-valuemin="0" aria-valuemax="11" aria-valuenow="7" aria-valuetext="14:00 telemetry interval">
+            <svg id="gen-chart-svg" class="chart-svg" viewBox="0 0 760 296" aria-hidden="true"></svg>
+          </div>
+          <div id="gen-tooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
+        </div>
+      </article>
+
+      <!-- Secondary Chart: Substation Load & BESS Charge Balance -->
+      <article class="panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title">Substation Load &amp; Storage Balance</h2>
+            <p class="panel-sub">Thermal utilization vs. 85% ceiling · Click any bar to dispatch</p>
+          </div>
+        </div>
+
+        <div class="sub-chart-legend" aria-hidden="true">
+          <span><i class="swatch" style="background:#34D399"></i>Optimal (&lt;78%)</span>
+          <span><i class="swatch" style="background:#FBBF24"></i>Watch (78-89%)</span>
+          <span><i class="swatch" style="background:#FB7185"></i>Alert (&ge;90%)</span>
+          <span><i class="swatch" style="background:#38BDF8"></i>BESS SoC %</span>
+        </div>
+
+        <div class="chart-stage" id="sub-chart-stage" style="min-height: 264px;">
+          <svg id="sub-chart-svg" class="chart-svg" viewBox="0 0 470 286" aria-label="Substation thermal utilization and battery state of charge bar chart"></svg>
+          <div id="sub-tooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="sub-chart-foot tabular">
+          <span id="sub-headroom-total">Available thermal headroom: 0 MW</span>
+          <span class="mono" id="sub-bess-cap">BESS fleet: 0 MWh</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Interactive Substation & Incident Telemetry Table -->
+    <section class="table-panel" aria-label="Substation and incident telemetry records">
+      <div class="table-toolbar">
+        <div class="table-heading">
+          <h2 class="panel-title">Substation &amp; Incident Telemetry</h2>
+          <span class="table-count tabular" id="table-count">8 substations</span>
+        </div>
+
+        <div class="table-filters">
+          <div class="search-wrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="7.2" cy="7.2" r="4.8" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <label for="telemetry-search" class="sr-only">Filter substations or incidents</label>
+            <input id="telemetry-search" class="search-input" type="search" placeholder="Filter substation, ID, or incident..." autocomplete="off" />
+          </div>
+
+          <div class="segmented" role="group" aria-label="Status filter" id="status-filter">
+            <button type="button" class="seg-btn" data-status="all" aria-pressed="true">All</button>
+            <button type="button" class="seg-btn" data-status="optimal" aria-pressed="false">Optimal</button>
+            <button type="button" class="seg-btn" data-status="watch" aria-pressed="false">Watch</button>
+            <button type="button" class="seg-btn" data-status="alert" aria-pressed="false">Alert</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="telemetry-table">
+          <thead>
+            <tr>
+              <th scope="col">Substation</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="num">Output</th>
+              <th scope="col" class="num">Load / Cap</th>
+              <th scope="col" class="num">BESS SoC &amp; Flow</th>
+              <th scope="col" class="num">Freq</th>
+              <th scope="col">Active Incident / Dispatch Note</th>
+            </tr>
+          </thead>
+          <tbody id="telemetry-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="workspace-footer">
+      <span>Helios Grid Balancing Authority BA-04 · Telemetry units: MW, MWh, Hz, kV</span>
+      <span>Inspect row: <kbd class="kbd">Enter</kbd> · Close drawer: <kbd class="kbd">Esc</kbd> · Scrub chart: <kbd class="kbd">&larr;</kbd> <kbd class="kbd">&rarr;</kbd></span>
+    </footer>
+  </main>
+
+  <!-- Slide-Over Telemetry & Dispatch Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" data-open="false" aria-hidden="true"></div>
+  <aside id="dispatch-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" data-open="false">
+    <div class="drawer-header">
+      <div>
+        <h2 id="drawer-title" class="drawer-title">Substation Telemetry</h2>
+        <div id="drawer-meta" class="drawer-meta"></div>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Close telemetry drawer">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="drawer-body">
+      <section aria-label="Substation bus metrics">
+        <h3 class="drawer-section-title">Bus &amp; Transformer Telemetry</h3>
+        <div class="drawer-metrics" id="drawer-metrics"></div>
+      </section>
+
+      <section aria-label="Substation 24 hour load curve">
+        <h3 class="drawer-section-title">24H Load Profile vs. Rated Ceiling</h3>
+        <div class="drawer-curve-box">
+          <svg id="drawer-curve-svg" class="chart-svg" viewBox="0 0 416 142" aria-label="Substation 24-hour load and thermal ceiling chart"></svg>
+        </div>
+      </section>
+
+      <section aria-label="Dispatch and breaker controls">
+        <h3 class="drawer-section-title">BESS Dispatch &amp; Breaker Control</h3>
+        <div class="dispatch-control-box">
+          <div class="dispatch-modes" role="group" aria-label="Battery dispatch mode" id="drawer-modes">
+            <button type="button" class="mode-option" data-mode="auto" aria-pressed="true">
+              <strong>Auto-AGC</strong>
+              <span>Frequency follow</span>
+            </button>
+            <button type="button" class="mode-option" data-mode="discharge" aria-pressed="false">
+              <strong>Discharge +45 MW</strong>
+              <span>Relieve bus load</span>
+            </button>
+            <button type="button" class="mode-option" data-mode="charge" aria-pressed="false">
+              <strong>Charge -35 MW</strong>
+              <span>Absorb wind surplus</span>
+            </button>
+            <button type="button" class="mode-option" data-mode="reserve" aria-pressed="false">
+              <strong>Spinning Reserve</strong>
+              <span>Hold 15m contingency</span>
+            </button>
+          </div>
+
+          <div class="breaker-row">
+            <div class="breaker-state">
+              <strong id="drawer-breaker-label">Tie-Line Breaker 230kV: CLOSED</strong>
+              <span id="drawer-breaker-sub">Relay protection armed · Auto-reclose enabled</span>
+            </div>
+            <button type="button" class="btn-ghost" id="drawer-breaker-btn">Toggle Reroute</button>
+          </div>
+
+          <button type="button" class="btn-primary" id="drawer-apply-btn" style="width: 100%; justify-content: center; min-height: 44px;">
+            Apply Dispatch Order
+          </button>
+        </div>
+      </section>
+
+      <section aria-label="Substation incident log">
+        <h3 class="drawer-section-title">Incident &amp; Dispatch Log</h3>
+        <ul class="incident-log" id="drawer-log"></ul>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Live Status Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" data-visible="false"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ---------------------------------------------------------------
+         Structured Operational Telemetry Dataset (Editable BA-04 Data)
+         --------------------------------------------------------------- */
+      const REGION_LABELS = {
+        'all': 'All Regions',
+        'north-coast': 'North Coast',
+        'central-valley': 'Central Valley',
+        'alpine-ridge': 'Alpine Ridge'
+      };
+
+      const SUBSTATIONS = [
+        {
+          id: 'SUB-NC-01',
+          name: 'Kestrel Offshore Interconnect',
+          shortName: 'Kestrel Offshore',
+          region: 'north-coast',
+          regionName: 'North Coast',
+          status: 'alert',
+          outputMW: 618,
+          capacityMW: 660,
+          loadPct: 93.6,
+          bessMWh: 184,
+          bessCapMWh: 260,
+          bessSoc: 71,
+          bessFlowMW: -24,
+          freqHz: 49.98,
+          voltageKV: 229.4,
+          tempC: 81.2,
+          breaker: 'CLOSED',
+          mode: 'auto',
+          incident: 'Feeder B2 thermal ceiling warning (>92% rated)',
+          curve24: [460, 472, 495, 518, 534, 560, 588, 602, 610, 615, 622, 618],
+          logs: [
+            { time: '14:38 UTC', text: 'Thermal alarm raised on Autotransformer T2 (81.2 °C / 85 °C limit).' },
+            { time: '14:15 UTC', text: 'Offshore wind ramp +112 MW across Kestrel Array Phase II.' },
+            { time: '13:02 UTC', text: 'BESS Bank A shifted to peak shaving (-24 MW discharge).' }
+          ]
+        },
+        {
+          id: 'SUB-CV-02',
+          name: 'Solstice Solar Collector',
+          shortName: 'Solstice Solar',
+          region: 'central-valley',
+          regionName: 'Central Valley',
+          status: 'watch',
+          outputMW: 742,
+          capacityMW: 860,
+          loadPct: 86.3,
+          bessMWh: 312,
+          bessCapMWh: 380,
+          bessSoc: 82,
+          bessFlowMW: 38,
+          freqHz: 50.03,
+          voltageKV: 231.1,
+          tempC: 72.6,
+          breaker: 'CLOSED',
+          mode: 'charge',
+          incident: 'Midday irradiance surge: inverter headroom tight',
+          curve24: [120, 118, 190, 340, 520, 675, 755, 780, 764, 742, 690, 610],
+          logs: [
+            { time: '14:29 UTC', text: 'Clear-sky irradiance 985 W/m²; BESS absorbing +38 MW surplus.' },
+            { time: '12:50 UTC', text: 'Reactive power compensation stepped +18 MVAR on Bus 2.' }
+          ]
+        },
+        {
+          id: 'SUB-AR-03',
+          name: 'Valkyrie Pumped Hydro',
+          shortName: 'Valkyrie Hydro',
+          region: 'alpine-ridge',
+          regionName: 'Alpine Ridge',
+          status: 'optimal',
+          outputMW: 540,
+          capacityMW: 780,
+          loadPct: 69.2,
+          bessMWh: 220,
+          bessCapMWh: 280,
+          bessSoc: 79,
+          bessFlowMW: 0,
+          freqHz: 50.02,
+          voltageKV: 230.2,
+          tempC: 58.4,
+          breaker: 'CLOSED',
+          mode: 'reserve',
+          incident: 'Nominal: 240 MW spinning hydro reserve armed',
+          curve24: [480, 465, 450, 445, 470, 510, 535, 550, 545, 540, 530, 525],
+          logs: [
+            { time: '14:00 UTC', text: 'Upper reservoir level 88.4%; turbine units 1-3 synchronized.' },
+            { time: '11:20 UTC', text: 'Primary frequency response test passed (180 ms governor ramp).' }
+          ]
+        },
+        {
+          id: 'SUB-CV-04',
+          name: 'Mesa Verde Grid Storage Hub',
+          shortName: 'Mesa Verde BESS',
+          region: 'central-valley',
+          regionName: 'Central Valley',
+          status: 'watch',
+          outputMW: 488,
+          capacityMW: 590,
+          loadPct: 82.7,
+          bessMWh: 248,
+          bessCapMWh: 420,
+          bessSoc: 59,
+          bessFlowMW: -42,
+          freqHz: 50.00,
+          voltageKV: 229.8,
+          tempC: 69.1,
+          breaker: 'CLOSED',
+          mode: 'discharge',
+          incident: 'BESS Rack 4 thermal derate (-12% max C-rate)',
+          curve24: [310, 298, 320, 365, 412, 448, 472, 494, 498, 488, 476, 460],
+          logs: [
+            { time: '14:22 UTC', text: 'HVAC glycol loop delta-T elevated on Container B4; derated 12%.' },
+            { time: '13:40 UTC', text: 'Automated dispatch discharging -42 MW into Central Valley tie.' }
+          ]
+        },
+        {
+          id: 'SUB-NC-05',
+          name: 'Tidewater Wind Terminal',
+          shortName: 'Tidewater Wind',
+          region: 'north-coast',
+          regionName: 'North Coast',
+          status: 'optimal',
+          outputMW: 462,
+          capacityMW: 640,
+          loadPct: 72.2,
+          bessMWh: 152,
+          bessCapMWh: 200,
+          bessSoc: 76,
+          bessFlowMW: 14,
+          freqHz: 50.02,
+          voltageKV: 230.5,
+          tempC: 61.0,
+          breaker: 'CLOSED',
+          mode: 'auto',
+          incident: 'Nominal: steady 11.4 m/s onshore wind corridor',
+          curve24: [410, 425, 438, 442, 455, 470, 478, 472, 468, 462, 458, 450],
+          logs: [
+            { time: '14:05 UTC', text: 'All 48 turbines online; wake steering optimized (+2.1% yield).' }
+          ]
+        },
+        {
+          id: 'SUB-AR-06',
+          name: 'Glacier Crest Tie-Station',
+          shortName: 'Glacier Crest',
+          region: 'alpine-ridge',
+          regionName: 'Alpine Ridge',
+          status: 'optimal',
+          outputMW: 386,
+          capacityMW: 560,
+          loadPct: 68.9,
+          bessMWh: 114,
+          bessCapMWh: 160,
+          bessSoc: 71,
+          bessFlowMW: 6,
+          freqHz: 50.01,
+          voltageKV: 230.0,
+          tempC: 54.3,
+          breaker: 'CLOSED',
+          mode: 'auto',
+          incident: 'Nominal: 174 MW export margin to South Intertie',
+          curve24: [340, 342, 350, 360, 372, 380, 392, 396, 390, 386, 382, 378],
+          logs: [
+            { time: '13:18 UTC', text: 'South intertie schedule updated to +140 MW export.' }
+          ]
+        },
+        {
+          id: 'SUB-CV-07',
+          name: 'Redwood Agro-Solar Bus',
+          shortName: 'Redwood Solar',
+          region: 'central-valley',
+          regionName: 'Central Valley',
+          status: 'optimal',
+          outputMW: 414,
+          capacityMW: 580,
+          loadPct: 71.4,
+          bessMWh: 138,
+          bessCapMWh: 180,
+          bessSoc: 77,
+          bessFlowMW: 18,
+          freqHz: 50.03,
+          voltageKV: 230.7,
+          tempC: 63.8,
+          breaker: 'CLOSED',
+          mode: 'auto',
+          incident: 'Nominal: voltage profile within ±0.4% band',
+          curve24: [85, 82, 140, 240, 345, 412, 438, 442, 428, 414, 380, 310],
+          logs: [
+            { time: '13:45 UTC', text: 'Feeder 11A agricultural pump load balanced smoothly.' }
+          ]
+        },
+        {
+          id: 'SUB-NC-08',
+          name: 'Cape Borealis HVDC Node',
+          shortName: 'Cape Borealis',
+          region: 'north-coast',
+          regionName: 'North Coast',
+          status: 'optimal',
+          outputMW: 492,
+          capacityMW: 710,
+          loadPct: 69.3,
+          bessMWh: 164,
+          bessCapMWh: 220,
+          bessSoc: 75,
+          bessFlowMW: -8,
+          freqHz: 50.01,
+          voltageKV: 230.1,
+          tempC: 59.7,
+          breaker: 'CLOSED',
+          mode: 'auto',
+          incident: 'Nominal: HVDC bipole harmonic filter balanced',
+          curve24: [435, 444, 452, 468, 475, 488, 496, 504, 498, 492, 486, 480],
+          logs: [
+            { time: '12:30 UTC', text: 'HVDC Converter Station Pole 1/2 operating at 99.1% efficiency.' }
+          ]
+        }
+      ];
+
+      /* Physically coherent regional time-series profiles (12 intervals per window) */
+      const TIME_LABELS = {
+        '24H': ['00:00', '02:00', '04:00', '06:00', '08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'],
+        '7D':  ['Mon AM', 'Mon PM', 'Tue AM', 'Tue PM', 'Wed AM', 'Wed PM', 'Thu AM', 'Thu PM', 'Fri AM', 'Fri PM', 'Sat PM', 'Sun PM'],
+        '30D': ['Apr 02', 'Apr 05', 'Apr 08', 'Apr 11', 'Apr 14', 'Apr 17', 'Apr 20', 'Apr 23', 'Apr 26', 'Apr 28', 'Apr 29', 'Apr 30']
+      };
+
+      const SERIES_SHAPES = {
+        '24H': {
+          solar:  [0.01, 0.01, 0.02, 0.18, 0.56, 0.88, 1.00, 0.94, 0.74, 0.34, 0.06, 0.01],
+          wind:   [0.86, 0.90, 0.94, 0.86, 0.78, 0.74, 0.76, 0.82, 0.88, 0.96, 1.00, 0.92],
+          hydro:  [0.68, 0.65, 0.62, 0.66, 0.74, 0.78, 0.76, 0.82, 0.88, 0.94, 0.88, 0.76],
+          demand: [0.64, 0.60, 0.58, 0.66, 0.80, 0.88, 0.90, 0.92, 0.96, 1.00, 0.88, 0.74]
+        },
+        '7D': {
+          solar:  [0.66, 0.90, 0.62, 0.96, 0.70, 0.92, 0.58, 0.84, 0.74, 1.00, 0.94, 0.88],
+          wind:   [0.80, 0.76, 0.90, 0.94, 0.82, 0.72, 0.96, 0.94, 0.78, 0.74, 0.86, 0.88],
+          hydro:  [0.72, 0.76, 0.74, 0.78, 0.80, 0.82, 0.76, 0.80, 0.84, 0.86, 0.78, 0.76],
+          demand: [0.76, 0.88, 0.78, 0.92, 0.80, 0.94, 0.82, 0.90, 0.84, 0.96, 0.86, 0.80]
+        },
+        '30D': {
+          solar:  [0.58, 0.66, 0.72, 0.64, 0.78, 0.84, 0.80, 0.88, 0.92, 0.96, 0.90, 0.98],
+          wind:   [0.88, 0.82, 0.76, 0.92, 0.86, 0.78, 0.90, 0.84, 0.80, 0.88, 0.94, 0.86],
+          hydro:  [0.70, 0.72, 0.74, 0.76, 0.78, 0.76, 0.80, 0.82, 0.80, 0.84, 0.82, 0.80],
+          demand: [0.78, 0.82, 0.84, 0.80, 0.86, 0.89, 0.88, 0.91, 0.90, 0.94, 0.91, 0.93]
+        }
+      };
+
+      const REGION_MIX_SCALE = {
+        'all':            { solar: 1920, wind: 1980, hydro: 1240, demand: 4720, deltaGen: '+6.4%', deltaRen: '+3.1 pt' },
+        'north-coast':    { solar: 260,  wind: 1340, hydro: 310,  demand: 1740, deltaGen: '+8.9%', deltaRen: '+4.2 pt' },
+        'central-valley': { solar: 1420, wind: 320,  hydro: 220,  demand: 1860, deltaGen: '+5.1%', deltaRen: '+2.4 pt' },
+        'alpine-ridge':   { solar: 240,  wind: 320,  hydro: 710,  demand: 1120, deltaGen: '+3.8%', deltaRen: '+1.9 pt' }
+      };
+
+      /* Application State */
+      const state = {
+        region: 'all',
+        timeframe: '24H',
+        statusFilter: 'all',
+        search: '',
+        activeSeries: { solar: true, wind: true, hydro: true, demand: true },
+        scrubIndex: 7,
+        selectedSubId: null,
+        drawerOpen: false,
+        pendingMode: 'auto',
+        dispatchDeltaMW: 0,
+        lastTriggerEl: null
+      };
+
+      /* DOM References */
+      const dom = {
+        regionBtns: Array.from(document.querySelectorAll('[data-region]')),
+        timeframeBtns: Array.from(document.querySelectorAll('[data-timeframe]')),
+        statusBtns: Array.from(document.querySelectorAll('#status-filter .seg-btn')),
+        legendBtns: Array.from(document.querySelectorAll('.legend-btn')),
+        searchInput: document.getElementById('telemetry-search'),
+        exportCsvBtn: document.getElementById('export-csv-btn'),
+        mobileExportBtn: document.getElementById('mobile-export-btn'),
+        openDispatchBtn: document.getElementById('open-dispatch-btn'),
+        gridStatusPill: document.getElementById('grid-status-pill'),
+        gridStatusIcon: document.getElementById('grid-status-icon'),
+        gridStatusText: document.getElementById('grid-status-text'),
+        scopeSummary: document.getElementById('scope-summary'),
+        kpiGenVal: document.getElementById('kpi-gen-val'),
+        kpiGenDelta: document.getElementById('kpi-gen-delta'),
+        kpiGenPeak: document.getElementById('kpi-gen-peak'),
+        kpiRenVal: document.getElementById('kpi-ren-val'),
+        kpiRenDelta: document.getElementById('kpi-ren-delta'),
+        kpiFreqVal: document.getElementById('kpi-freq-val'),
+        kpiFreqDelta: document.getElementById('kpi-freq-delta'),
+        kpiBessVal: document.getElementById('kpi-bess-val'),
+        kpiBessDelta: document.getElementById('kpi-bess-delta'),
+        kpiBessSoc: document.getElementById('kpi-bess-soc'),
+        kpiBessFlow: document.getElementById('kpi-bess-flow'),
+        sparkGen: document.getElementById('spark-gen'),
+        sparkRen: document.getElementById('spark-ren'),
+        sparkFreq: document.getElementById('spark-freq'),
+        sparkBess: document.getElementById('spark-bess'),
+        genChartStage: document.getElementById('gen-chart-stage'),
+        genChartScrubber: document.getElementById('gen-chart-scrubber'),
+        genChartSvg: document.getElementById('gen-chart-svg'),
+        genTooltip: document.getElementById('gen-tooltip'),
+        subChartSvg: document.getElementById('sub-chart-svg'),
+        subTooltip: document.getElementById('sub-tooltip'),
+        subHeadroomTotal: document.getElementById('sub-headroom-total'),
+        subBessCap: document.getElementById('sub-bess-cap'),
+        tableCount: document.getElementById('table-count'),
+        tbody: document.getElementById('telemetry-tbody'),
+        drawerBackdrop: document.getElementById('drawer-backdrop'),
+        drawer: document.getElementById('dispatch-drawer'),
+        drawerTitle: document.getElementById('drawer-title'),
+        drawerMeta: document.getElementById('drawer-meta'),
+        drawerCloseBtn: document.getElementById('drawer-close-btn'),
+        drawerMetrics: document.getElementById('drawer-metrics'),
+        drawerCurveSvg: document.getElementById('drawer-curve-svg'),
+        drawerModes: Array.from(document.querySelectorAll('#drawer-modes .mode-option')),
+        drawerBreakerLabel: document.getElementById('drawer-breaker-label'),
+        drawerBreakerSub: document.getElementById('drawer-breaker-sub'),
+        drawerBreakerBtn: document.getElementById('drawer-breaker-btn'),
+        drawerApplyBtn: document.getElementById('drawer-apply-btn'),
+        drawerLog: document.getElementById('drawer-log'),
+        toast: document.getElementById('toast')
+      };
+
+      const fmtInt = (n) => Math.round(n).toLocaleString('en-US');
+
+      function getRegionSubstations() {
+        if (state.region === 'all') return SUBSTATIONS;
+        return SUBSTATIONS.filter((s) => s.region === state.region);
+      }
+
+      function getFilteredSubstations() {
+        const q = state.search.trim().toLowerCase();
+        return getRegionSubstations().filter((s) => {
+          if (state.statusFilter !== 'all' && s.status !== state.statusFilter) return false;
+          if (!q) return true;
+          return (
+            s.name.toLowerCase().includes(q) ||
+            s.id.toLowerCase().includes(q) ||
+            s.regionName.toLowerCase().includes(q) ||
+            s.incident.toLowerCase().includes(q)
+          );
+        });
+      }
+
+      function buildTimeSeries() {
+        const labels = TIME_LABELS[state.timeframe];
+        const shape = SERIES_SHAPES[state.timeframe];
+        const scale = REGION_MIX_SCALE[state.region];
+        const tfMult = state.timeframe === '24H' ? 1 : (state.timeframe === '7D' ? 1.03 : 0.98);
+        const dispatchBoost = state.dispatchDeltaMW;
+
+        return labels.map((label, i) => {
+          const solar = Math.round(shape.solar[i] * scale.solar * tfMult);
+          const wind = Math.round(shape.wind[i] * scale.wind * tfMult);
+          const hydro = Math.round(shape.hydro[i] * scale.hydro * tfMult + (i >= 7 ? dispatchBoost : 0));
+          const demand = Math.round(shape.demand[i] * scale.demand * tfMult);
+          const total = solar + wind + hydro;
+          return { label, solar, wind, hydro, total, demand, net: total - demand };
+        });
+      }
+
+      function statusIconSvg(status, size = 12) {
+        if (status === 'alert') {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.4 2H10.6L14 5.4V10.6L10.6 14H5.4L2 10.6V5.4L5.4 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 5.2V8.6M8 11H8.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+        }
+        if (status === 'watch') {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2L14 13H2L8 2.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.4V9.4M8 11.4H8.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+        }
+        return `<svg width="${size}" height="${size}" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M5.3 8.1L7.1 9.9L10.8 6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      }
+
+      function statusLabel(status) {
+        return status === 'alert' ? 'Alert' : (status === 'watch' ? 'Watch' : 'Optimal');
+      }
+
+      function statusColor(status) {
+        return status === 'alert' ? '#FB7185' : (status === 'watch' ? '#FBBF24' : '#34D399');
+      }
+
+      function smoothPath(points) {
+        if (points.length < 2) return '';
+        let d = `M ${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
+        for (let i = 0; i < points.length - 1; i++) {
+          const p0 = points[i === 0 ? i : i - 1];
+          const p1 = points[i];
+          const p2 = points[i + 1];
+          const p3 = points[i + 2 < points.length ? i + 2 : i + 1];
+          const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+          const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+          const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+          const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+          d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+        }
+        return d;
+      }
+
+      /* Inline KPI Sparkline */
+      function renderSparkline(svgEl, values, strokeColor, refY = null) {
+        const w = 96;
+        const h = 32;
+        const pad = 4;
+        const min = Math.min(...values);
+        const max = Math.max(...values);
+        const span = max - min || 1;
+        const pts = values.map((v, idx) => {
+          const x = pad + (idx / (values.length - 1)) * (w - pad * 2);
+          const y = h - pad - ((v - min) / span) * (h - pad * 2);
+          return [x, y];
+        });
+        const lineD = smoothPath(pts);
+        const areaD = `${lineD} L ${pts[pts.length - 1][0].toFixed(1)} ${h} L ${pts[0][0].toFixed(1)} ${h} Z`;
+        const last = pts[pts.length - 1];
+        const gradId = `sg-${svgEl.id}`;
+
+        let refLine = '';
+        if (refY !== null) {
+          const ry = h - pad - ((refY - min) / span) * (h - pad * 2);
+          if (ry >= 2 && ry <= h - 2) {
+            refLine = `<line x1="${pad}" y1="${ry.toFixed(1)}" x2="${w - pad}" y2="${ry.toFixed(1)}" stroke="#52525B" stroke-width="1" stroke-dasharray="2 2"/>`;
+          }
+        }
+
+        svgEl.innerHTML = `
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          ${refLine}
+          <path d="${areaD}" fill="url(#${gradId})"/>
+          <path d="${lineD}" fill="none" stroke="${strokeColor}" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.8" fill="${strokeColor}" stroke="#18181B" stroke-width="1.4"/>
+        `;
+      }
+
+      /* Render Top Status Bar & KPI Cards */
+      function renderKPIs(series, subs) {
+        const totalOutput = subs.reduce((a, b) => a + b.outputMW, 0);
+        const totalBess = subs.reduce((a, b) => a + b.bessMWh, 0);
+        const totalBessCap = subs.reduce((a, b) => a + b.bessCapMWh, 0);
+        const netBessFlow = subs.reduce((a, b) => a + b.bessFlowMW, 0);
+        const avgFreq = subs.reduce((a, b) => a + b.freqHz, 0) / subs.length;
+        const avgSoc = Math.round((totalBess / totalBessCap) * 100);
+
+        const peakGen = Math.max(...series.map((p) => p.total), totalOutput + 180);
+        const totalGenSeries = series.map((p) => p.total);
+        const renSeries = series.map((p) => Math.min(98.4, Math.max(72.0, (p.total / p.demand) * 91.5)));
+        const currentRen = renSeries[7];
+
+        const freqSeries = series.map((_, i) => +(avgFreq + Math.sin(i * 1.1) * 0.014).toFixed(3));
+        const bessSeries = series.map((_, i) => Math.round(totalBess * (0.91 + 0.09 * Math.cos((i - 6) * 0.35))));
+
+        const scale = REGION_MIX_SCALE[state.region];
+        const alerts = subs.filter((s) => s.status === 'alert').length;
+        const watches = subs.filter((s) => s.status === 'watch').length;
+
+        const level = alerts > 0 ? 'alert' : (watches > 0 ? 'watch' : 'optimal');
+        dom.gridStatusPill.dataset.level = level;
+        dom.gridStatusIcon.outerHTML = statusIconSvg(level, 13).replace('<svg ', '<svg id="grid-status-icon" ');
+        dom.gridStatusIcon = document.getElementById('grid-status-icon');
+        dom.gridStatusText.textContent =
+          alerts > 0
+            ? `${alerts} Thermal Alert · ${avgFreq.toFixed(2)} Hz`
+            : watches > 0
+              ? `${watches} Watch Bus · ${avgFreq.toFixed(2)} Hz`
+              : `Grid Nominal · ${avgFreq.toFixed(2)} Hz`;
+
+        dom.scopeSummary.innerHTML = `
+          <strong>${REGION_LABELS[state.region]} (${subs.length} Substations)</strong>
+          <span class="context-dot" aria-hidden="true">/</span>
+          <span>Window: <strong>${state.timeframe} Telemetry</strong></span>
+          <span class="context-dot" aria-hidden="true">/</span>
+          <span>${alerts} Alert · ${watches} Watch · ${subs.length - alerts - watches} Optimal</span>
+        `;
+
+        dom.kpiGenVal.textContent = fmtInt(totalOutput);
+        dom.kpiGenDelta.className = 'kpi-delta positive tabular';
+        dom.kpiGenDelta.innerHTML = `&#9650; ${scale.deltaGen}`;
+        dom.kpiGenPeak.textContent = `Peak ${fmtInt(peakGen)} MW`;
+        renderSparkline(dom.sparkGen, totalGenSeries, '#38BDF8');
+
+        dom.kpiRenVal.textContent = currentRen.toFixed(1);
+        dom.kpiRenDelta.className = 'kpi-delta positive tabular';
+        dom.kpiRenDelta.innerHTML = `&#9650; ${scale.deltaRen}`;
+        renderSparkline(dom.sparkRen, renSeries, '#34D399');
+
+        const freqDrift = avgFreq - 50.0;
+        dom.kpiFreqVal.textContent = avgFreq.toFixed(2);
+        dom.kpiFreqDelta.className = `kpi-delta ${Math.abs(freqDrift) > 0.025 ? 'watch' : 'neutral'} tabular`;
+        dom.kpiFreqDelta.innerHTML = `${freqDrift >= 0 ? '+' : ''}${freqDrift.toFixed(2)} Hz`;
+        renderSparkline(dom.sparkFreq, freqSeries, '#2DD4BF', 50.0);
+
+        dom.kpiBessVal.textContent = fmtInt(totalBess);
+        const isDischarging = netBessFlow < 0;
+        dom.kpiBessDelta.className = `kpi-delta ${isDischarging ? 'watch' : 'positive'} tabular`;
+        dom.kpiBessDelta.innerHTML = isDischarging
+          ? `&#9660; ${Math.abs(netBessFlow)} MW disch.`
+          : `&#9650; +${netBessFlow} MW chg.`;
+        dom.kpiBessSoc.textContent = `Fleet SoC ${avgSoc}% (${fmtInt(totalBessCap)} MWh cap)`;
+        dom.kpiBessFlow.textContent = `Net ${netBessFlow >= 0 ? '+' : ''}${netBessFlow} MW`;
+        renderSparkline(dom.sparkBess, bessSeries, '#F59E0B');
+      }
+
+      /* ---------------------------------------------------------------
+         Primary Chart: Interactive Multi-Series Generation vs. Demand
+         --------------------------------------------------------------- */
+      let currentSeriesCache = [];
+
+      function renderGenerationChart(series) {
+        currentSeriesCache = series;
+        const W = 760;
+        const H = 296;
+        const pad = { top: 28, right: 20, bottom: 32, left: 56 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const stacked = series.map((p) => {
+          const hVal = state.activeSeries.hydro ? p.hydro : 0;
+          const wVal = state.activeSeries.wind ? p.wind : 0;
+          const sVal = state.activeSeries.solar ? p.solar : 0;
+          return {
+            ...p,
+            yHydro: hVal,
+            yWind: hVal + wVal,
+            ySolar: hVal + wVal + sVal
+          };
+        });
+
+        const rawMax = Math.max(
+          ...stacked.map((p) => Math.max(p.ySolar, state.activeSeries.demand ? p.demand : 0)),
+          600
+        );
+        const step = rawMax > 4000 ? 1500 : (rawMax > 2200 ? 1000 : 500);
+        const yMax = Math.ceil((rawMax * 1.1) / step) * step;
+
+        const xAt = (i) => pad.left + (i / (series.length - 1)) * plotW;
+        const yAt = (v) => pad.top + plotH - (v / yMax) * plotH;
+        const baseY = pad.top + plotH;
+
+        const tickCount = 4;
+        let gridHtml = '';
+        for (let t = 0; t <= tickCount; t++) {
+          const val = (yMax / tickCount) * t;
+          const y = yAt(val);
+          gridHtml += `
+            <line class="chart-grid-line" x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}"/>
+            <text class="chart-axis-text" x="${pad.left - 10}" y="${(y + 3.5).toFixed(1)}" text-anchor="end">${fmtInt(val)}</text>
+          `;
+        }
+
+        // Clean MW unit badge positioned above the axis with generous clearance
+        gridHtml += `<text class="chart-axis-text" x="${pad.left - 10}" y="12" text-anchor="end" style="fill:#FAFAFA;font-weight:600">MW</text>`;
+
+        let xTicksHtml = '';
+        series.forEach((p, i) => {
+          if (i % 2 === 0 || i === series.length - 1) {
+            xTicksHtml += `<text class="chart-axis-text" x="${xAt(i).toFixed(1)}" y="${H - 8}" text-anchor="middle">${p.label}</text>`;
+          }
+        });
+
+        const hydroPts = stacked.map((p, i) => [xAt(i), yAt(p.yHydro)]);
+        const windPts = stacked.map((p, i) => [xAt(i), yAt(p.yWind)]);
+        const solarPts = stacked.map((p, i) => [xAt(i), yAt(p.ySolar)]);
+        const demandPts = stacked.map((p, i) => [xAt(i), yAt(p.demand)]);
+        const makeArea = (pts) => `${smoothPath(pts)} L ${pts[pts.length - 1][0].toFixed(1)} ${baseY} L ${pts[0][0].toFixed(1)} ${baseY} Z`;
+
+        const solarLayer = state.activeSeries.solar ? `
+          <path class="chart-series-path" d="${makeArea(solarPts)}" fill="url(#grad-solar)"/>
+          <path class="chart-series-path" d="${smoothPath(solarPts)}" fill="none" stroke="#F59E0B" stroke-width="2"/>
+        ` : '';
+
+        const windLayer = state.activeSeries.wind ? `
+          <path class="chart-series-path" d="${makeArea(windPts)}" fill="url(#grad-wind)"/>
+          <path class="chart-series-path" d="${smoothPath(windPts)}" fill="none" stroke="#38BDF8" stroke-width="2"/>
+        ` : '';
+
+        const hydroLayer = state.activeSeries.hydro ? `
+          <path class="chart-series-path" d="${makeArea(hydroPts)}" fill="url(#grad-hydro)"/>
+          <path class="chart-series-path" d="${smoothPath(hydroPts)}" fill="none" stroke="#2DD4BF" stroke-width="2"/>
+        ` : '';
+
+        const demandLayer = state.activeSeries.demand ? `
+          <path class="chart-series-path" d="${smoothPath(demandPts)}" fill="none" stroke="#FAFAFA" stroke-width="2.2" stroke-dasharray="6 4"/>
+        ` : '';
+
+        // Subtle peak surplus callout annotation at the highest net surplus interval
+        let peakIdx = 0;
+        stacked.forEach((p, idx) => {
+          if (p.net > stacked[peakIdx].net) peakIdx = idx;
+        });
+        const peakP = stacked[peakIdx];
+        const peakCallout = (peakP.net > 0 && state.activeSeries.solar && state.activeSeries.demand) ? `
+          <g style="pointer-events:none">
+            <circle cx="${xAt(peakIdx).toFixed(1)}" cy="${yAt(peakP.ySolar).toFixed(1)}" r="3.5" fill="#34D399" stroke="#09090B" stroke-width="1.5"/>
+            <text class="chart-axis-text" x="${xAt(peakIdx).toFixed(1)}" y="${Math.max(14, yAt(peakP.ySolar) - 10).toFixed(1)}" text-anchor="middle" style="fill:#34D399;font-weight:600">Surplus +${fmtInt(peakP.net)} MW (${peakP.label})</text>
+          </g>
+        ` : '';
+
+        dom.genChartSvg.innerHTML = `
+          <defs>
+            <linearGradient id="grad-solar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.30"/>
+              <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.02"/>
+            </linearGradient>
+            <linearGradient id="grad-wind" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.30"/>
+              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.03"/>
+            </linearGradient>
+            <linearGradient id="grad-hydro" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.05"/>
+            </linearGradient>
+          </defs>
+          ${gridHtml}
+          ${solarLayer}
+          ${windLayer}
+          ${hydroLayer}
+          ${demandLayer}
+          ${peakCallout}
+          <g id="gen-crosshair" style="opacity:0;pointer-events:none">
+            <line id="crosshair-line" x1="0" y1="${pad.top}" x2="0" y2="${baseY}" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <circle id="dot-solar" r="4" fill="#F59E0B" stroke="#09090B" stroke-width="1.6"/>
+            <rect id="dot-wind" width="7" height="7" fill="#38BDF8" stroke="#09090B" stroke-width="1.5"/>
+            <rect id="dot-hydro" width="7" height="7" fill="#2DD4BF" stroke="#09090B" stroke-width="1.5"/>
+            <circle id="dot-demand" r="4.5" fill="#09090B" stroke="#FAFAFA" stroke-width="2"/>
+          </g>
+          ${xTicksHtml}
+        `;
+
+        dom.genChartSvg._meta = { stacked, xAt, yAt, W, pad, plotW };
+      }
+
+      function showGenTooltip(idx) {
+        const meta = dom.genChartSvg._meta;
+        if (!meta || idx === null || idx < 0 || idx >= meta.stacked.length) return;
+        state.scrubIndex = idx;
+        const p = meta.stacked[idx];
+        const x = meta.xAt(idx);
+
+        dom.genChartScrubber.setAttribute('aria-valuenow', String(idx));
+        dom.genChartScrubber.setAttribute('aria-valuetext', `${p.label}: Total ${fmtInt(p.total)} MW, Demand ${fmtInt(p.demand)} MW`);
+
+        const crosshair = dom.genChartSvg.querySelector('#gen-crosshair');
+        const line = dom.genChartSvg.querySelector('#crosshair-line');
+        const dSolar = dom.genChartSvg.querySelector('#dot-solar');
+        const dWind = dom.genChartSvg.querySelector('#dot-wind');
+        const dHydro = dom.genChartSvg.querySelector('#dot-hydro');
+        const dDemand = dom.genChartSvg.querySelector('#dot-demand');
+
+        crosshair.style.opacity = '1';
+        line.setAttribute('x1', x.toFixed(1));
+        line.setAttribute('x2', x.toFixed(1));
+
+        dSolar.style.display = state.activeSeries.solar ? '' : 'none';
+        dSolar.setAttribute('cx', x.toFixed(1));
+        dSolar.setAttribute('cy', meta.yAt(p.ySolar).toFixed(1));
+
+        dWind.style.display = state.activeSeries.wind ? '' : 'none';
+        const wy = meta.yAt(p.yWind);
+        dWind.setAttribute('x', (x - 3.5).toFixed(1));
+        dWind.setAttribute('y', (wy - 3.5).toFixed(1));
+        dWind.setAttribute('transform', `rotate(45 ${x.toFixed(1)} ${wy.toFixed(1)})`);
+
+        dHydro.style.display = state.activeSeries.hydro ? '' : 'none';
+        const hy = meta.yAt(p.yHydro);
+        dHydro.setAttribute('x', (x - 3.5).toFixed(1));
+        dHydro.setAttribute('y', (hy - 3.5).toFixed(1));
+
+        dDemand.style.display = state.activeSeries.demand ? '' : 'none';
+        dDemand.setAttribute('cx', x.toFixed(1));
+        dDemand.setAttribute('cy', meta.yAt(p.demand).toFixed(1));
+
+        const netSign = p.net >= 0 ? '+' : '';
+        const netColor = p.net >= 0 ? '#34D399' : '#FB7185';
+        const netWord = p.net >= 0 ? 'Surplus' : 'Deficit';
+
+        dom.genTooltip.innerHTML = `
+          <div class="tooltip-head">
+            <span>${p.label}</span>
+            <span>${REGION_LABELS[state.region]}</span>
+          </div>
+          <div class="tooltip-row">
+            <span class="tooltip-row-label"><span class="swatch" style="background:#F59E0B"></span>Solar</span>
+            <strong>${fmtInt(p.solar)} MW</strong>
+          </div>
+          <div class="tooltip-row">
+            <span class="tooltip-row-label"><span class="swatch" style="background:#38BDF8"></span>Wind</span>
+            <strong>${fmtInt(p.wind)} MW</strong>
+          </div>
+          <div class="tooltip-row">
+            <span class="tooltip-row-label"><span class="swatch" style="background:#2DD4BF"></span>Hydro</span>
+            <strong>${fmtInt(p.hydro)} MW</strong>
+          </div>
+          <div class="tooltip-row">
+            <span class="tooltip-row-label"><span class="swatch" style="background:#FAFAFA"></span>Demand</span>
+            <strong>${fmtInt(p.demand)} MW</strong>
+          </div>
+          <div class="tooltip-row net">
+            <span>Net ${netWord}</span>
+            <strong style="color:${netColor}">${netSign}${fmtInt(p.net)} MW</strong>
+          </div>
+        `;
+
+        const stageW = dom.genChartStage.clientWidth || 720;
+        const pxX = (x / meta.W) * stageW;
+        const tipW = 200;
+        const left = pxX > stageW * 0.56 ? Math.max(8, pxX - tipW - 14) : Math.min(stageW - tipW - 8, pxX + 14);
+        dom.genTooltip.style.left = `${left}px`;
+        dom.genTooltip.classList.add('visible');
+      }
+
+      function hideGenTooltip() {
+        const crosshair = dom.genChartSvg.querySelector('#gen-crosshair');
+        if (crosshair) crosshair.style.opacity = '0';
+        dom.genTooltip.classList.remove('visible');
+      }
+
+      /* Pointer + Keyboard scrubbing on the Primary Chart (zero tiny sub-24px targets) */
+      dom.genChartScrubber.addEventListener('pointermove', (e) => {
+        const meta = dom.genChartSvg._meta;
+        if (!meta) return;
+        const rect = dom.genChartSvg.getBoundingClientRect();
+        const relX = ((e.clientX - rect.left) / rect.width) * meta.W;
+        const norm = Math.max(0, Math.min(1, (relX - meta.pad.left) / meta.plotW));
+        const idx = Math.round(norm * (meta.stacked.length - 1));
+        showGenTooltip(idx);
+      });
+
+      dom.genChartScrubber.addEventListener('mouseleave', hideGenTooltip);
+      dom.genChartScrubber.addEventListener('focus', () => showGenTooltip(state.scrubIndex));
+      dom.genChartScrubber.addEventListener('blur', hideGenTooltip);
+      dom.genChartScrubber.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' && state.scrubIndex < currentSeriesCache.length - 1) {
+          e.preventDefault();
+          showGenTooltip(state.scrubIndex + 1);
+        } else if (e.key === 'ArrowLeft' && state.scrubIndex > 0) {
+          e.preventDefault();
+          showGenTooltip(state.scrubIndex - 1);
+        }
+      });
+
+      /* ---------------------------------------------------------------
+         Secondary Chart: Substation Thermal Load & BESS Headroom SVG
+         --------------------------------------------------------------- */
+      function renderSubstationChart(subs) {
+        const sorted = [...subs].sort((a, b) => b.loadPct - a.loadPct);
+        const W = 470;
+        const rowH = 34;
+        const topPad = 24;
+        const H = Math.max(210, topPad + sorted.length * rowH + 10);
+        dom.subChartSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+        const nameW = 128;
+        const loadX = nameW + 6;
+        const loadW = 170;
+        const pctX = loadX + loadW + 8;
+        const bessX = pctX + 44;
+        const bessW = 72;
+        const socTextX = bessX + bessW + 6;
+        const thresholdX = loadX + loadW * 0.85;
+
+        const headerHtml = `
+          <text class="chart-axis-text" x="4" y="13" style="fill:#A1A1AA;font-weight:600">SUBSTATION</text>
+          <text class="chart-axis-text" x="${loadX}" y="13" style="fill:#A1A1AA;font-weight:600">THERMAL LOAD</text>
+          <text class="chart-axis-text" x="${thresholdX.toFixed(1)}" y="13" text-anchor="middle" style="fill:#FBBF24;font-size:9.5px">85%</text>
+          <text class="chart-axis-text" x="${bessX}" y="13" style="fill:#38BDF8;font-weight:600">BESS SoC</text>
+          <line x1="${thresholdX.toFixed(1)}" y1="${topPad - 4}" x2="${thresholdX.toFixed(1)}" y2="${H - 6}" stroke="#FBBF24" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3"/>
+        `;
+
+        const rowsHtml = sorted.map((s, idx) => {
+          const y = topPad + idx * rowH;
+          const barY = y + 11;
+          const fillW = Math.min(100, s.loadPct) / 100 * loadW;
+          const socW = Math.min(100, s.bessSoc) / 100 * bessW;
+          const fillCol = statusColor(s.status);
+          const flowChar = s.bessFlowMW < 0 ? '↘' : (s.bessFlowMW > 0 ? '↗' : '•');
+
+          return `
+            <g class="sub-bar-group" data-sub-id="${s.id}">
+              <rect class="sub-bar-bg" x="0" y="${y + 1}" width="${W}" height="${rowH - 2}" rx="5"/>
+              <text x="6" y="${y + 20}" fill="#FAFAFA" font-size="11.5" font-weight="500" font-family="Satoshi, sans-serif">${s.shortName}</text>
+              <rect x="${loadX}" y="${barY}" width="${loadW}" height="10" rx="3" fill="#111114" stroke="#27272A" stroke-width="1"/>
+              <rect x="${loadX}" y="${barY}" width="${fillW.toFixed(1)}" height="10" rx="3" fill="${fillCol}"/>
+              <text class="chart-axis-text" x="${pctX + 34}" y="${y + 20}" text-anchor="end" style="fill:#FAFAFA;font-weight:600">${s.loadPct.toFixed(0)}%</text>
+              <rect x="${bessX}" y="${barY}" width="${bessW}" height="10" rx="3" fill="#111114" stroke="#27272A" stroke-width="1"/>
+              <rect x="${bessX}" y="${barY}" width="${socW.toFixed(1)}" height="10" rx="3" fill="#38BDF8" fill-opacity="0.88"/>
+              <text class="chart-axis-text" x="${socTextX}" y="${y + 20}" style="fill:#A1A1AA">${s.bessSoc}%${flowChar}</text>
+            </g>
+          `;
+        }).join('');
+
+        dom.subChartSvg.innerHTML = headerHtml + rowsHtml;
+
+        const totalCap = subs.reduce((a, s) => a + s.capacityMW, 0);
+        const totalOut = subs.reduce((a, s) => a + s.outputMW, 0);
+        const headroom = Math.max(0, totalCap - totalOut);
+        const totalBessMWh = subs.reduce((a, s) => a + s.bessMWh, 0);
+        const totalBessCap = subs.reduce((a, s) => a + s.bessCapMWh, 0);
+        dom.subHeadroomTotal.textContent = `Available thermal headroom: ${fmtInt(headroom)} MW`;
+        dom.subBessCap.textContent = `BESS: ${fmtInt(totalBessMWh)} / ${fmtInt(totalBessCap)} MWh`;
+
+        dom.subChartSvg.querySelectorAll('.sub-bar-group').forEach((g) => {
+          const sub = SUBSTATIONS.find((s) => s.id === g.dataset.subId);
+          if (!sub) return;
+          g.addEventListener('mouseenter', () => {
+            dom.subTooltip.innerHTML = `
+              <div class="tooltip-head">
+                <span>${sub.id}</span>
+                <span style="color:${statusColor(sub.status)}">${statusLabel(sub.status)}</span>
+              </div>
+              <div class="tooltip-row"><span>Output / Cap</span><strong>${sub.outputMW} / ${sub.capacityMW} MW</strong></div>
+              <div class="tooltip-row"><span>Thermal Temp</span><strong>${sub.tempC.toFixed(1)} °C</strong></div>
+              <div class="tooltip-row"><span>BESS Charge</span><strong>${sub.bessMWh} MWh (${sub.bessSoc}%)</strong></div>
+              <div class="tooltip-row"><span>BESS Flow</span><strong>${sub.bessFlowMW >= 0 ? '+' : ''}${sub.bessFlowMW} MW</strong></div>
+            `;
+            dom.subTooltip.style.left = '12px';
+            dom.subTooltip.style.top = 'auto';
+            dom.subTooltip.style.bottom = '10px';
+            dom.subTooltip.classList.add('visible');
+          });
+          g.addEventListener('mouseleave', () => dom.subTooltip.classList.remove('visible'));
+          g.addEventListener('click', () => openDrawer(sub.id, dom.openDispatchBtn));
+        });
+      }
+
+      /* ---------------------------------------------------------------
+         Telemetry Table Rendering
+         --------------------------------------------------------------- */
+      function renderTable() {
+        const rows = getFilteredSubstations();
+        const regionCount = getRegionSubstations().length;
+        dom.tableCount.textContent = `${rows.length} of ${regionCount} substations`;
+
+        if (rows.length === 0) {
+          dom.tbody.innerHTML = `<tr><td colspan="7" class="empty-state">No substations match the active status or search filter.</td></tr>`;
+          return;
+        }
+
+        dom.tbody.innerHTML = rows.map((s) => {
+          const isSelected = state.drawerOpen && state.selectedSubId === s.id;
+          const fillCol = statusColor(s.status);
+          const flowText = s.bessFlowMW === 0 ? 'Idle' : (s.bessFlowMW > 0 ? `↗ +${s.bessFlowMW} MW` : `↘ ${s.bessFlowMW} MW`);
+          return `
+            <tr data-sub-id="${s.id}" data-selected="${isSelected}">
+              <td data-label="Substation">
+                <button type="button" class="row-trigger" data-open-sub="${s.id}">
+                  <span class="sub-name">${s.name}</span>
+                  <span class="sub-meta">${s.id} · ${s.regionName}</span>
+                </button>
+              </td>
+              <td data-label="Status">
+                <span class="status-badge ${s.status}">
+                  ${statusIconSvg(s.status, 12)}
+                  ${statusLabel(s.status)}
+                </span>
+              </td>
+              <td data-label="Output" class="num mono">${fmtInt(s.outputMW)} MW</td>
+              <td data-label="Load / Cap" class="num mono">
+                <span class="load-cell">
+                  <span class="mini-track" aria-hidden="true">
+                    <span class="mini-fill" style="display:block;width:${Math.min(100, s.loadPct).toFixed(0)}%;background:${fillCol}"></span>
+                  </span>
+                  <span>${s.loadPct.toFixed(1)}%</span>
+                </span>
+              </td>
+              <td data-label="BESS SoC" class="num mono">
+                ${s.bessSoc}% <span class="bess-flow">${flowText}</span>
+              </td>
+              <td data-label="Freq" class="num mono">${s.freqHz.toFixed(2)} Hz</td>
+              <td data-label="Incident / Note">
+                <div class="incident-cell">
+                  <span>${s.incident}</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink:0;color:#A1A1AA">
+                    <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        dom.tbody.querySelectorAll('tr[data-sub-id]').forEach((tr) => {
+          const btn = tr.querySelector('button[data-open-sub]');
+          tr.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            openDrawer(tr.dataset.subId, btn);
+          });
+          if (btn) {
+            btn.addEventListener('click', () => openDrawer(tr.dataset.subId, btn));
+          }
+        });
+      }
+
+      /* ---------------------------------------------------------------
+         Slide-Over Telemetry & Dispatch Drawer
+         --------------------------------------------------------------- */
+      function renderDrawerCurve(sub) {
+        const W = 416;
+        const H = 142;
+        const pad = { top: 18, right: 14, bottom: 24, left: 42 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+        const yMax = Math.ceil((sub.capacityMW * 1.1) / 100) * 100;
+
+        const xAt = (i) => pad.left + (i / (sub.curve24.length - 1)) * plotW;
+        const yAt = (v) => pad.top + plotH - (v / yMax) * plotH;
+        const pts = sub.curve24.map((v, i) => [xAt(i), yAt(v)]);
+        const ceilY = yAt(sub.capacityMW * 0.85);
+        const lineD = smoothPath(pts);
+        const areaD = `${lineD} L ${pts[pts.length - 1][0].toFixed(1)} ${pad.top + plotH} L ${pts[0][0].toFixed(1)} ${pad.top + plotH} Z`;
+        const col = statusColor(sub.status);
+
+        dom.drawerCurveSvg.innerHTML = `
+          <defs>
+            <linearGradient id="drawer-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${col}" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="${col}" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <line x1="${pad.left}" y1="${pad.top}" x2="${W - pad.right}" y2="${pad.top}" stroke="#27272A" stroke-width="1"/>
+          <line x1="${pad.left}" y1="${(pad.top + plotH / 2).toFixed(1)}" x2="${W - pad.right}" y2="${(pad.top + plotH / 2).toFixed(1)}" stroke="#27272A" stroke-width="1"/>
+          <line x1="${pad.left}" y1="${pad.top + plotH}" x2="${W - pad.right}" y2="${pad.top + plotH}" stroke="#27272A" stroke-width="1"/>
+          <line x1="${pad.left}" y1="${ceilY.toFixed(1)}" x2="${W - pad.right}" y2="${ceilY.toFixed(1)}" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text class="chart-axis-text" x="${W - pad.right}" y="${(ceilY - 4).toFixed(1)}" text-anchor="end" style="fill:#FBBF24;font-size:9.5px">85% Ceiling (${Math.round(sub.capacityMW * 0.85)} MW)</text>
+          <text class="chart-axis-text" x="${pad.left - 6}" y="${pad.top + 4}" text-anchor="end">${yMax}</text>
+          <text class="chart-axis-text" x="${pad.left - 6}" y="${(pad.top + plotH / 2 + 4).toFixed(1)}" text-anchor="end">${Math.round(yMax / 2)}</text>
+          <text class="chart-axis-text" x="${pad.left - 6}" y="${pad.top + plotH + 4}" text-anchor="end">0</text>
+          <text class="chart-axis-text" x="${pad.left}" y="${H - 6}">00:00</text>
+          <text class="chart-axis-text" x="${(pad.left + plotW / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">12:00</text>
+          <text class="chart-axis-text" x="${W - pad.right}" y="${H - 6}" text-anchor="end">Now</text>
+          <path d="${areaD}" fill="url(#drawer-grad)"/>
+          <path d="${lineD}" fill="none" stroke="${col}" stroke-width="2"/>
+          <circle cx="${pts[pts.length - 1][0].toFixed(1)}" cy="${pts[pts.length - 1][1].toFixed(1)}" r="4" fill="${col}" stroke="#09090B" stroke-width="1.6"/>
+        `;
+      }
+
+      function renderDrawerContent(sub) {
+        dom.drawerTitle.textContent = sub.name;
+        dom.drawerMeta.innerHTML = `
+          <span>${sub.id}</span>
+          <span aria-hidden="true">·</span>
+          <span>${sub.regionName}</span>
+          <span class="status-badge ${sub.status}">${statusIconSvg(sub.status, 11)} ${statusLabel(sub.status)}</span>
+        `;
+
+        dom.drawerMetrics.innerHTML = `
+          <div class="drawer-stat">
+            <div class="drawer-stat-label">Active Output</div>
+            <div class="drawer-stat-val">${fmtInt(sub.outputMW)} / ${fmtInt(sub.capacityMW)} MW</div>
+          </div>
+          <div class="drawer-stat">
+            <div class="drawer-stat-label">Thermal Load</div>
+            <div class="drawer-stat-val" style="color:${statusColor(sub.status)}">${sub.loadPct.toFixed(1)}% · ${sub.tempC.toFixed(1)} °C</div>
+          </div>
+          <div class="drawer-stat">
+            <div class="drawer-stat-label">Bus Voltage</div>
+            <div class="drawer-stat-val">${sub.voltageKV.toFixed(1)} kV</div>
+          </div>
+          <div class="drawer-stat">
+            <div class="drawer-stat-label">BESS Reserve</div>
+            <div class="drawer-stat-val">${sub.bessMWh} MWh (${sub.bessSoc}%)</div>
+          </div>
+        `;
+
+        renderDrawerCurve(sub);
+
+        state.pendingMode = sub.mode;
+        dom.drawerModes.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.mode === state.pendingMode));
+        });
+
+        dom.drawerBreakerLabel.textContent = `Tie-Line Breaker 230kV: ${sub.breaker}`;
+        dom.drawerBreakerSub.textContent = sub.breaker === 'CLOSED'
+          ? 'Relay protection armed · Auto-reclose enabled'
+          : 'Load rerouted via redundant bus tie · Isolated feeder';
+
+        dom.drawerLog.innerHTML = sub.logs.map((entry) => `
+          <li>
+            <span class="log-time">${entry.time}</span>
+            <span class="log-text">${entry.text}</span>
+          </li>
+        `).join('');
+      }
+
+      function openDrawer(subId, triggerEl = null) {
+        const sub = SUBSTATIONS.find((s) => s.id === subId);
+        if (!sub) return;
+        state.selectedSubId = subId;
+        state.drawerOpen = true;
+        state.lastTriggerEl = triggerEl || document.activeElement;
+        renderDrawerContent(sub);
+        dom.drawerBackdrop.dataset.open = 'true';
+        dom.drawerBackdrop.setAttribute('aria-hidden', 'false');
+        dom.drawer.dataset.open = 'true';
+        renderTable();
+        dom.drawerCloseBtn.focus();
+      }
+
+      function closeDrawer() {
+        if (!state.drawerOpen) return;
+        state.drawerOpen = false;
+        dom.drawerBackdrop.dataset.open = 'false';
+        dom.drawerBackdrop.setAttribute('aria-hidden', 'true');
+        dom.drawer.dataset.open = 'false';
+        renderTable();
+        if (state.lastTriggerEl && typeof state.lastTriggerEl.focus === 'function') {
+          state.lastTriggerEl.focus();
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        dom.toast.innerHTML = `
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.5" stroke="#38BDF8" stroke-width="1.5"/>
+            <path d="M5.2 8.1L7.1 10L11 6.1" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>${msg}</span>
+        `;
+        dom.toast.dataset.visible = 'true';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          dom.toast.dataset.visible = 'false';
+        }, 3600);
+      }
+
+      function applyDispatchOrder() {
+        const sub = SUBSTATIONS.find((s) => s.id === state.selectedSubId);
+        if (!sub) return;
+        const mode = state.pendingMode;
+        sub.mode = mode;
+
+        if (mode === 'discharge') {
+          sub.bessFlowMW = -45;
+          sub.outputMW = Math.max(120, sub.outputMW - 52);
+          sub.tempC = Math.max(58, +(sub.tempC - 5.4).toFixed(1));
+          state.dispatchDeltaMW += 45;
+        } else if (mode === 'charge') {
+          sub.bessFlowMW = 35;
+          sub.bessSoc = Math.min(96, sub.bessSoc + 4);
+          sub.bessMWh = Math.round((sub.bessSoc / 100) * sub.bessCapMWh);
+        } else if (mode === 'reserve') {
+          sub.bessFlowMW = 0;
+          sub.outputMW = Math.max(150, sub.outputMW - 24);
+          sub.tempC = Math.max(56, +(sub.tempC - 2.1).toFixed(1));
+        } else {
+          sub.bessFlowMW = -12;
+        }
+
+        sub.loadPct = +((sub.outputMW / sub.capacityMW) * 100).toFixed(1);
+        sub.status = sub.loadPct >= 90 ? 'alert' : (sub.loadPct >= 78 ? 'watch' : 'optimal');
+        sub.curve24[sub.curve24.length - 1] = sub.outputMW;
+
+        if (sub.status === 'optimal') {
+          sub.incident = `Nominal: BESS ${mode.toUpperCase()} dispatch active`;
+        } else if (sub.status === 'watch') {
+          sub.incident = `Elevated bus load (${sub.loadPct}%): ${mode.toUpperCase()} mitigating`;
+        }
+
+        const nowStr = new Date().toISOString().slice(11, 16) + ' UTC';
+        sub.logs.unshift({
+          time: nowStr,
+          text: `Dispatch order committed: BESS mode set to ${mode.toUpperCase()} (${sub.loadPct}% thermal load).`
+        });
+
+        renderAll();
+        renderDrawerContent(sub);
+        showToast(`Dispatch committed for ${sub.id} (mode ${mode.toUpperCase()})`);
+      }
+
+      /* CSV Export */
+      function exportCsv() {
+        const rows = getFilteredSubstations();
+        const header = ['Substation_ID', 'Name', 'Region', 'Status', 'Output_MW', 'Capacity_MW', 'Load_Pct', 'BESS_MWh', 'BESS_SoC_Pct', 'BESS_Flow_MW', 'Freq_Hz', 'Incident'];
+        const csvLines = [
+          header.join(','),
+          ...rows.map((s) => [
+            s.id, `"${s.name}"`, `"${s.regionName}"`, statusLabel(s.status),
+            s.outputMW, s.capacityMW, s.loadPct, s.bessMWh, s.bessSoc, s.bessFlowMW, s.freqHz, `"${s.incident}"`
+          ].join(','))
+        ];
+        const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `helios-grid-${state.region}-${state.timeframe}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Exported ${rows.length} telemetry records (${state.region}, ${state.timeframe})`);
+      }
+
+      /* Master Render Loop */
+      function renderAll() {
+        const subs = getRegionSubstations();
+        const series = buildTimeSeries();
+        renderKPIs(series, subs);
+        renderGenerationChart(series);
+        renderSubstationChart(subs);
+        renderTable();
+      }
+
+      /* Synced Event Wiring (Desktop & Mobile Controls) */
+      dom.regionBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.region = btn.dataset.region;
+          dom.regionBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.region === state.region)));
+          hideGenTooltip();
+          renderAll();
+        });
+      });
+
+      dom.timeframeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.timeframe = btn.dataset.timeframe;
+          dom.timeframeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.timeframe === state.timeframe)));
+          hideGenTooltip();
+          renderAll();
+        });
+      });
+
+      dom.statusBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.statusFilter = btn.dataset.status;
+          dom.statusBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderTable();
+        });
+      });
+
+      dom.legendBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.series;
+          state.activeSeries[key] = !state.activeSeries[key];
+          btn.setAttribute('aria-pressed', String(state.activeSeries[key]));
+          renderGenerationChart(buildTimeSeries());
+        });
+      });
+
+      dom.searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderTable();
+      });
+
+      dom.exportCsvBtn.addEventListener('click', exportCsv);
+      dom.mobileExportBtn.addEventListener('click', exportCsv);
+
+      dom.openDispatchBtn.addEventListener('click', () => {
+        const subs = getRegionSubstations();
+        const priority = subs.find((s) => s.status === 'alert') || subs.find((s) => s.status === 'watch') || subs[0];
+        if (priority) openDrawer(priority.id, dom.openDispatchBtn);
+      });
+
+      dom.drawerModes.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.pendingMode = btn.dataset.mode;
+          dom.drawerModes.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        });
+      });
+
+      dom.drawerBreakerBtn.addEventListener('click', () => {
+        const sub = SUBSTATIONS.find((s) => s.id === state.selectedSubId);
+        if (!sub) return;
+        sub.breaker = sub.breaker === 'CLOSED' ? 'REROUTED' : 'CLOSED';
+        sub.outputMW = sub.breaker === 'REROUTED' ? Math.max(120, sub.outputMW - 38) : Math.min(sub.capacityMW, sub.outputMW + 38);
+        sub.loadPct = +((sub.outputMW / sub.capacityMW) * 100).toFixed(1);
+        sub.status = sub.loadPct >= 90 ? 'alert' : (sub.loadPct >= 78 ? 'watch' : 'optimal');
+        sub.logs.unshift({
+          time: new Date().toISOString().slice(11, 16) + ' UTC',
+          text: `Tie-Line Breaker 230kV switched to ${sub.breaker} (Load ${sub.loadPct}%).`
+        });
+        renderAll();
+        renderDrawerContent(sub);
+        showToast(`${sub.id} breaker switched to ${sub.breaker}`);
+      });
+
+      dom.drawerApplyBtn.addEventListener('click', applyDispatchOrder);
+      dom.drawerCloseBtn.addEventListener('click', closeDrawer);
+      dom.drawerBackdrop.addEventListener('click', closeDrawer);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.drawerOpen) {
+          e.preventDefault();
+          closeDrawer();
+        }
+      });
+
+      /* Initial Render */
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
